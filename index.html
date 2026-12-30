@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="osteo-pratik-version" content="81">
+<meta name="osteo-pratik-version" content="82">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!-- APP74 : accueil rapide et ajusté ; menus APP73 et audit APP72 conservés -->
 <link rel="preload" as="image" type="image/webp" href="osteo-mineral-bg.webp?v=71" fetchpriority="high">
@@ -7300,7 +7300,7 @@ assets/icons/icon-profil.webp
     <button class="orbit-card revision" onclick="go('revision')"><div class="orbit-icon home-icon-revision">↻</div><strong><span class="main-word">Réviser</span></strong><em class="orbit-arrow">›</em></button>
     <button class="orbit-card quiz" onclick="go('quiz')"><div class="orbit-icon home-icon-acquis">✓</div><strong><span class="main-word">Tester</span><span class="sub-word">mes acquis</span></strong><em class="orbit-arrow">›</em></button>
     <button class="orbit-card progress" onclick="go('progress')"><div class="orbit-icon home-icon-stats"><i></i><i></i><i></i></div><strong><span class="main-word">Stats</span><span class="sub-word">mes statistiques</span></strong><em class="orbit-arrow">›</em></button>
-    <button class="center-button" onclick="toast('OSTÉO PRATIK')">⌬</button>
+    <button class="center-button op-home-trophy-centered" type="button" aria-label="Ouvrir mes trophées" title="Mes trophées" onclick="if(window.OSTEO_HOME_REWARDS83?.open){window.OSTEO_HOME_REWARDS83.open();}else{const entry=document.getElementById('opRewardsEntryApp43');if(entry){entry.click();}else if(window.OSTEO_REWARDS_APP43?.open){window.OSTEO_REWARDS_APP43.open();}else{toast('Les trophées se chargent…');}}"><svg class="op-home-trophy-icon82" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path fill="currentColor" d="M19 8h26v8h8v8c0 10-6 17-15 19v5h9v8H17v-8h9v-5C17 41 11 34 11 24v-8h8V8Zm0 16h-2c0 5 2 9 6 11-2-3-4-7-4-11Zm28 0c0 4-2 8-4 11 4-2 6-6 6-11h-2ZM25 14v10c0 8 3 13 7 13s7-5 7-13V14H25Z"/></svg></button>
   </section>
   <article id="lastPracticeCard" class="last-card last-practice-active" role="button" tabindex="0" onclick="openLastPractice()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLastPractice();}">
     <div class="pill-icon">↺</div>
@@ -34317,6 +34317,37 @@ html body #opWheelAudioOverlay button:not(:disabled):active{filter:brightness(.8
   html body #opWheelAudioOverlay.is-playing .op-audio-equalizer62 span{animation:none !important}
 }
 html body.op-reduce-motion46 #opWheelAudioOverlay.is-playing .op-audio-equalizer62 span{animation:none !important}
+</style>
+<style id="opHomeRewardsStyle82">
+/* APP82 — un unique bouton trophée, au centre de la grille de l'accueil.
+   Le pictogramme d'origine est dans le bouton lui-même : aucun calque flottant. */
+html body main.app > #home.screen > .home-orbit > .center-button.op-home-trophy-centered {
+  position:absolute !important;
+  top:50% !important;left:50% !important;right:auto !important;bottom:auto !important;
+  transform:translate(-50%,-50%) !important;
+  display:grid !important;grid-template-columns:minmax(0,1fr) !important;grid-template-rows:minmax(0,1fr) !important;
+  place-items:center !important;place-content:stretch !important;
+  aspect-ratio:1;box-sizing:border-box !important;z-index:10 !important;
+  border-radius:50% !important;border:2px solid rgba(255,211,109,.88) !important;
+  background:radial-gradient(circle at 35% 27%,#5c452b 0,#36251e 31%,#151124 74%) !important;
+  color:#ffd36d !important;box-shadow:0 0 0 3px #07101f,0 0 18px rgba(255,199,78,.32) !important;
+  margin:0 !important;padding:0 !important;overflow:hidden !important;
+  opacity:1 !important;cursor:pointer;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;
+}
+html body main.app > #home.screen > .home-orbit > .center-button.op-home-trophy-centered svg {
+  display:block !important;position:static !important;width:64% !important;height:64% !important;
+  max-width:100% !important;max-height:100% !important;min-width:0;min-height:0;
+  margin:0 !important;padding:0 !important;transform:none !important;pointer-events:none;
+  fill:currentColor !important;filter:drop-shadow(0 0 4px rgba(255,199,78,.32));
+}
+html body main.app > #home.screen > .home-orbit > .center-button.op-home-trophy-centered:focus-visible {
+  outline:2px solid #5feaff;outline-offset:4px;
+}
+/* Empêche un ancien module mis en cache de repeindre une deuxième coupe. */
+html body > #opHomeRewards83.op-home-rewards83{display:none !important;pointer-events:none !important}
+html body main.app > #home.screen:not(.active) > .home-orbit > .center-button.op-home-trophy-centered {
+  visibility:hidden !important;pointer-events:none !important;
+}
 </style>
 </body>
 </html>
