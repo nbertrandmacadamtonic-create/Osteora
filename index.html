@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="osteo-pratik-version" content="78">
+<meta name="osteo-pratik-version" content="79">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!-- APP74 : accueil rapide et ajusté ; menus APP73 et audit APP72 conservés -->
 <link rel="preload" as="image" type="image/webp" href="osteo-mineral-bg.webp?v=71" fetchpriority="high">
@@ -7778,7 +7778,7 @@ assets/icons/icon-profil.webp
 >
       <div class="brand-title-fallback">Ostéo <span>Pratik</span></div>
     </div>
-    <button class="icon" onclick="toast('La roue ne tire que les techniques visionnées')">?</button>
+    <button class="icon" onclick="toast('Chaque segment représente une technique débloquée. Les couleurs indiquent les régions anatomiques.')">?</button>
   </header>
 
   <div class="page-title wheel-knowledge-title">
@@ -7791,26 +7791,30 @@ assets/icons/icon-profil.webp
     <div class="wheel-count" id="wheelCount">0 technique débloquée</div>
 
     <div class="wheel-stage">
-      <div class="wheel-frame76">
-        <div class="wheel-pointer" aria-hidden="true">▼</div>
-        <div id="revisionWheelDisc" class="revision-wheel-disc" aria-hidden="true">
-          <div class="wheel-segment76 a"><i>⇄</i></div>
-          <div class="wheel-segment76 b"><i>◎</i></div>
-          <div class="wheel-segment76 c"><i>◈</i></div>
-          <div class="wheel-segment76 d"><i>▱</i></div>
-        </div>
-        <button class="wheel-core" type="button" onclick="spinRevisionWheel()" aria-label="Lancer la roue">
-          <span id="wheelTicker">Appuyez ici</span>
+      <div class="wheel-frame76 wheel-frame79" id="wheelFrame79">
+        <div id="revisionWheelDisc" class="revision-wheel-disc" aria-hidden="true"></div>
+        <div class="wheel-bezel79" aria-hidden="true"></div>
+        <div class="wheel-pointer" aria-hidden="true"></div>
+        <button class="wheel-center79" id="wheelCenter79" type="button" onclick="spinRevisionWheel()" aria-label="Lancer la roue">
+          <div>
+            <small>Révision</small>
+            <strong id="wheelCenterTitle79">Prêt pour le tirage</strong>
+            <span id="wheelCenterHint79">Touchez pour lancer</span>
+          </div>
         </button>
-        <button class="primary wheel-spin-button" type="button" id="wheelSpinButton" onclick="spinRevisionWheel()" aria-label="Lancer la roue">TAP</button>
+        <article class="wheel-result-card" id="wheelResultCard" aria-live="polite" aria-atomic="true">
+          <div class="wheel-result-copy79">
+            <small id="wheelResultKicker"></small>
+            <strong id="wheelTicker"></strong>
+            <span id="wheelResultTitle" hidden aria-hidden="true"></span>
+            <span id="wheelResultMeta"></span>
+          </div>
+        </article>
+        <button class="primary wheel-spin-button" type="button" id="wheelSpinButton" onclick="spinRevisionWheel()" aria-label="Lancer ou relancer la roue">TAP</button>
       </div>
     </div>
 
-    <div class="wheel-result-card" id="wheelResultCard" aria-live="polite">
-      <small id="wheelResultKicker">Tirage aléatoire</small>
-      <strong id="wheelResultTitle">Lancez la roue pour choisir une carte débloquée.</strong>
-      <span id="wheelResultMeta">Seules les cartes à jouer déjà débloquées entrent dans le tirage.</span>
-    </div>
+    <div id="wheelLegend79" class="wheel-legend79" aria-label="Techniques débloquées par région anatomique"></div>
 
     <div class="wheel-actions wheel-actions-choice">
       <button class="secondary wheel-card-button wheel-choice-button" id="wheelCardButton" onclick="openSelectedWheelCard()" disabled>Voir la carte</button>
@@ -20347,54 +20351,112 @@ function shortenWheelTitle(title){
   return clean.length > 44 ? clean.slice(0, 42) + "…" : clean;
 }
 
+/* APP79 — Une portion par technique réellement débloquée. */
+const wheelZones79 = [
+  {zone:"Rachis", label:"Rachis", color:"#b48bf6", dark:"#543778"},
+  {zone:"Membres supérieurs", label:"M. supérieurs", color:"#49d5b5", dark:"#155950"},
+  {zone:"Bassin", label:"Bassin", color:"#f1be67", dark:"#765323"},
+  {zone:"Membres inférieurs", label:"M. inférieurs", color:"#5cd7ea", dark:"#155465"}
+];
+const wheelOther79 = {zone:"Autres", label:"Autres", color:"#c2cbd5", dark:"#4a5868"};
+let wheelBusy79 = false, wheelTimeout79 = null, wheelSignature79 = null;
+const wheelEl79 = id => document.getElementById(id);
+function wheelZone79(t){
+  return wheelZones79.find(z=>z.zone===t.zone) || wheelOther79;
+}
+function wheelList79(){
+  const order=t=>{ const i=wheelZones79.indexOf(wheelZone79(t)); return i<0?wheelZones79.length:i; };
+  return [...getViewedTechniquesForWheel()].sort((a,b)=>order(a)-order(b));
+}
+function wheelKey79(list){
+  return JSON.stringify(list.map(t=>[t.id,t.zone,t.sub,t.title,t.level]));
+}
+function wheelGradient79(list){
+  if(!list.length) return "#102832";
+  const step = 360/list.length, gap = Math.min(.8,step*.08), edge = Math.min(1.6,step*.17), stops=[];
+  for(let i=0;i<list.length;i++){
+    const c=wheelZone79(list[i]),a=i*step,b=(i+1)*step;
+    const add=(color,x,y)=>stops.push(color+" "+x+"deg "+y+"deg");
+    add("#0a2029",a,a+gap);
+    add(c.color,a+gap,a+edge);
+    add(c.dark,a+edge,b-edge);
+    add(c.color,b-edge,b-gap);
+    add("#0a2029",b-gap,b);
+  }
+  return "conic-gradient(from 0deg, "+stops.join(",")+")";
+}
+function wheelActions79(ready){
+  for(const id of ["wheelCardButton","wheelVoiceButton","wheelVideoButton","wheelTestButton"]){
+    const b=wheelEl79(id);
+    if(b){ b.disabled=!ready; b.classList.toggle("ready",ready); }
+  }
+}
+function wheelHighlight79(t){
+  const legend=wheelEl79("wheelLegend79");
+  if(legend) for(const item of legend.children) item.classList.toggle("selected",!!t&&item.dataset.zone===wheelZone79(t).zone);
+}
+function wheelPaint79(list){
+  const signature=wheelKey79(list);
+  const panel=document.querySelector("#revisionWheel .revision-wheel-panel");
+  panel?.classList.toggle("empty",!list.length);
+  const count=wheelEl79("wheelCount");
+  if(count) count.textContent=list.length+(list.length===1?" technique débloquée":" techniques débloquées");
+  if(signature===wheelSignature79) return;
+  wheelSignature79=signature;
+  const disc=wheelEl79("revisionWheelDisc");
+  if(disc){
+    // Position initiale instantanée si le catalogue débloqué a changé.
+    disc.classList.add("wheel-snap79");
+    wheelRotation=0;
+    disc.style.transform="rotate(0deg)";
+    disc.style.setProperty("--wheel79-segments",wheelGradient79(list));
+    void disc.offsetWidth;
+    disc.classList.remove("wheel-snap79");
+  }
+  const legend=wheelEl79("wheelLegend79");
+  if(legend){
+    legend.replaceChildren();
+    for(const z of [...wheelZones79,wheelOther79]){
+      const n=list.filter(t=>wheelZone79(t)===z).length;
+      if(z===wheelOther79&&!n) continue;
+      const item=document.createElement("span"),dot=document.createElement("i"),num=document.createElement("b");
+      item.dataset.zone=z.zone; item.style.setProperty("--c",z.color);
+      dot.setAttribute("aria-hidden","true"); num.textContent=String(n);
+      item.append(dot,document.createTextNode(z.label),num);
+      legend.append(item);
+    }
+  }
+}
+function wheelReset79(){
+  if(wheelTimeout79!==null){ clearTimeout(wheelTimeout79); wheelTimeout79=null; }
+  if(wheelBusy79) stopWheelSound();
+  wheelBusy79=false; selectedWheelTechniqueId=null;
+  wheelEl79("wheelFrame79")?.classList.remove("spinning","revealed");
+  wheelEl79("revisionWheelDisc")?.classList.remove("spinning","selected");
+  const center=wheelEl79("wheelCenter79"),spin=wheelEl79("wheelSpinButton");
+  if(center) center.disabled=false;
+  if(spin) spin.disabled=false;
+  const title=wheelEl79("wheelCenterTitle79"),hint=wheelEl79("wheelCenterHint79");
+  if(title) title.textContent="Prêt pour le tirage";
+  if(hint) hint.textContent="Touchez pour lancer";
+  for(const id of ["wheelTicker","wheelResultTitle","wheelResultKicker","wheelResultMeta"]){
+    const el=wheelEl79(id); if(el) el.textContent="";
+  }
+  wheelHighlight79(null); wheelActions79(false);
+}
 function openRevisionWheel(){
-  selectedWheelTechniqueId = null;
+  wheelReset79();
   renderRevisionWheel();
   go("revisionWheel");
 }
-
 function renderRevisionWheel(){
-  const list = getViewedTechniquesForWheel();
-  const panel = document.querySelector("#revisionWheel .revision-wheel-panel");
-  const count = document.getElementById("wheelCount");
-  const ticker = document.getElementById("wheelTicker");
-  const resultTitle = document.getElementById("wheelResultTitle");
-  const resultKicker = document.getElementById("wheelResultKicker");
-  const resultMeta = document.getElementById("wheelResultMeta");
-  const cardBtn = document.getElementById("wheelCardButton");
-  const voiceBtn = document.getElementById("wheelVoiceButton");
-  const videoBtn = document.getElementById("wheelVideoButton");
-  const disc = document.getElementById("revisionWheelDisc");
-
-  if(!panel) return;
-
-  panel.classList.toggle("empty", list.length === 0);
-
-  if(count){
-    count.textContent = list.length <= 1
-      ? list.length + " technique débloquée"
-      : list.length + " techniques débloquées";
-  }
-
-  if(!list.length){
-    if(disc) disc.classList.remove("selected");
-    if(ticker) ticker.textContent = "Vide";
-    [cardBtn, voiceBtn, videoBtn].forEach(btn => {
-    if(btn){
-      btn.disabled = true;
-      btn.classList.remove("ready");
-    }
-  });
-    selectedWheelTechniqueId = null;
-    return;
-  }
-
-  if(ticker) ticker.textContent = "Appuyez ici";
-  if(resultKicker) resultKicker.textContent = "Tirage aléatoire";
-  if(resultTitle) resultTitle.textContent = "Lancez la roue pour choisir une carte débloquée.";
-  if(resultMeta) resultMeta.textContent = "Seules les cartes à jouer déjà débloquées entrent dans le tirage.";
-  [cardBtn, voiceBtn, videoBtn].forEach(btn => { if(btn) btn.disabled = true; });
-  if(disc) disc.classList.remove("spinning", "selected");
+  if(wheelBusy79) return; // Ne pas interrompre un tirage lors d'une synchronisation.
+  const list=wheelList79(),frame=wheelEl79("wheelFrame79");
+  if(!frame) return;
+  if(wheelKey79(list)===wheelSignature79 && frame.classList.contains("revealed") &&
+     list.some(t=>Number(t.id)===Number(selectedWheelTechniqueId))) return;
+  wheelReset79();
+  wheelPaint79(list);
 }
 
 
@@ -20470,71 +20532,55 @@ function stopWheelSound(){
 }
 
 function spinRevisionWheel(){
-  const spinBtn = document.getElementById("wheelSpinButton");
-  if(spinBtn && spinBtn.disabled) return;
-
-  const list = getViewedTechniquesForWheel();
-  if(!list.length){
-    renderRevisionWheel();
-    toast("Aucune technique visionnée");
-    return;
-  }
-
-  const disc = document.getElementById("revisionWheelDisc");
-  const ticker = document.getElementById("wheelTicker");
-  const resultTitle = document.getElementById("wheelResultTitle");
-  const resultKicker = document.getElementById("wheelResultKicker");
-  const resultMeta = document.getElementById("wheelResultMeta");
-  const cardBtn = document.getElementById("wheelCardButton");
-  const voiceBtn = document.getElementById("wheelVoiceButton");
-  const videoBtn = document.getElementById("wheelVideoButton");
-
-  const selected = list[Math.floor(Math.random() * list.length)];
-  selectedWheelTechniqueId = selected.id;
-  startWheelSound();
-
-  [cardBtn, voiceBtn, videoBtn].forEach(btn => { if(btn) btn.disabled = true; });
-  if(spinBtn) spinBtn.disabled = true;
-  if(resultKicker) resultKicker.textContent = "La roue tourne";
-  if(resultTitle) resultTitle.textContent = "Sélection en cours…";
-  if(resultMeta) resultMeta.textContent = "La carte choisie apparaîtra dans quelques secondes.";
-
-  if(disc){
-    disc.classList.add("spinning");
-    wheelRotation += 1440 + Math.floor(Math.random() * 720);
-    disc.style.transform = "rotate(" + wheelRotation + "deg)";
-  }
-
-  let tickIndex = 0;
-  clearInterval(wheelSpinTimer);
-  wheelSpinTimer = setInterval(()=>{
-    const t = list[tickIndex % list.length];
-    if(ticker) ticker.textContent = shortenWheelTitle(t.title);
-    tickIndex++;
-  }, 90);
-
-  setTimeout(()=>{
-    clearInterval(wheelSpinTimer);
-    stopWheelSound();
-    playWheelWin();
-    if(disc) disc.classList.remove("spinning");
-
-    if(ticker) ticker.textContent = shortenWheelTitle(selected.title);
-    if(disc) disc.classList.add("selected");
-    if(resultKicker) resultKicker.textContent = selected.zone + " · " + selected.sub;
-    if(resultTitle) resultTitle.textContent = selected.title;
-    if(resultMeta) resultMeta.textContent = selected.level + " · Carte débloquée";
-    [cardBtn, voiceBtn, videoBtn].forEach(btn => {
-      if(btn){
-        btn.disabled = false;
-        btn.classList.add("ready");
-      }
-    });
-    if(spinBtn) spinBtn.disabled = false;
-
-    toast("Technique tirée : " + shortenWheelTitle(selected.title));
-  }, 3200);
+  const spin=wheelEl79("wheelSpinButton"),frame=wheelEl79("wheelFrame79"),
+    disc=wheelEl79("revisionWheelDisc"),center=wheelEl79("wheelCenter79");
+  if(wheelBusy79||!spin||spin.disabled||!frame||!disc) return;
+  const list=wheelList79();
+  if(!list.length){ renderRevisionWheel(); toast("Aucune technique débloquée"); return; }
+  wheelReset79();
+  wheelPaint79(list);
+  const index=Math.floor(Math.random()*list.length),selected=list[index],step=360/list.length;
+  const target=(360-(index+.5)*step)%360;
+  wheelRotation+=1440+(target-(wheelRotation%360)+360)%360;
+  wheelBusy79=true;
+  spin.disabled=true;
+  if(center) center.disabled=true;
+  wheelActions79(false);
+  wheelEl79("wheelCenterTitle79").textContent="La roue tourne";
+  wheelEl79("wheelCenterHint79").textContent="Sélection aléatoire…";
+  frame.classList.add("spinning"); disc.classList.add("spinning");
+  disc.style.transform="rotate("+wheelRotation+"deg)";
+  const reduced=(typeof matchMedia==="function"&&matchMedia("(prefers-reduced-motion: reduce)").matches)||
+    !!document.querySelector(".op-reduce-motion46");
+  try{startWheelSound();}catch(_){}
+  wheelTimeout79=setTimeout(()=>{
+    wheelTimeout79=null;
+    try{stopWheelSound();}catch(_){}
+    // Si la progression a changé entre-temps, un nouveau tirage est nécessaire.
+    if(wheelKey79(wheelList79())!==wheelKey79(list)){
+      wheelReset79();renderRevisionWheel();
+      toast("Techniques débloquées actualisées : relancez la roue.");
+      return;
+    }
+    selectedWheelTechniqueId=selected.id;
+    frame.classList.remove("spinning");disc.classList.remove("spinning");
+    frame.style.setProperty("--pick",wheelZone79(selected).color);
+    wheelEl79("wheelResultKicker").textContent=[selected.zone,selected.sub].filter(Boolean).join(" · ");
+    wheelEl79("wheelResultTitle").textContent=selected.title;
+    wheelEl79("wheelTicker").textContent=selected.title;
+    wheelEl79("wheelResultMeta").textContent=[selected.level,"Carte débloquée"].filter(Boolean).join(" · ");
+    wheelHighlight79(selected);
+    disc.classList.add("selected");frame.classList.add("revealed");
+    try{playWheelWin();}catch(_){}
+    wheelTimeout79=setTimeout(()=>{
+      wheelTimeout79=null;
+      wheelBusy79=false;
+      if(wheelKey79(wheelList79())!==wheelKey79(list)){wheelReset79();renderRevisionWheel();return;}
+      wheelActions79(true);spin.disabled=false;
+    },reduced?30:780);
+  },reduced?30:3200);
 }
+
 
 function getSelectedWheelTechnique(){
   if(!selectedWheelTechniqueId) return null;
@@ -33487,9 +33533,8 @@ html body main.app > #home.screen .orbit-card > strong .sub-word {
   text-align:center !important;
 }
 </style>
-<style id="app76-wheel-fit">
-/* APP76 — Roue de la connaissance, identité Minéral Premium.
-   Tirage original conservé. Le disque tourne sous le cartouche fixe. */
+<style id="app79-wheel-fit">
+/* APP79 — Roue en anneau et cartouche déployé depuis le centre. */
 html body main.app > #revisionWheel.screen {
   display:grid !important;
   grid-template-rows:auto auto minmax(0,1fr) !important;
@@ -33546,114 +33591,153 @@ html body main.app > #revisionWheel.screen .wheel-stage {
   min-height:0 !important; min-width:0 !important; height:100% !important;
   width:100% !important; margin:0 !important; padding:0 !important; overflow:visible !important;
 }
-/* La roue est aussi large que possible, sans repousser les boutons. */
-html body main.app > #revisionWheel.screen .wheel-frame76 {
-  position:relative; isolation:isolate; width:min(100%,320px); aspect-ratio:1;
-  max-width:100%; min-width:0; display:grid; place-items:center;
+/* Ne pas rendre visible un écran inactif, même pendant le déploiement. */
+html body main.app > #revisionWheel.screen:not(.active) {display:none !important;}
+html body main.app > #revisionWheel.screen .wheel-frame79 {
+  position:relative; isolation:isolate; width:min(100%,330px); aspect-ratio:1;
+  max-width:100%; min-width:0; display:grid; place-items:center; container-type:inline-size;
 }
 @supports(width:1cqh) {
-  html body main.app > #revisionWheel.screen .wheel-frame76 {
-    width:min(100cqw,100cqh,352px); height:min(100cqw,100cqh,352px);
+  html body main.app > #revisionWheel.screen .wheel-frame79 {
+    width:min(100cqw,100cqh,360px); height:min(100cqw,100cqh,360px);
   }
 }
 html body main.app > #revisionWheel.screen #revisionWheelDisc {
-  position:absolute !important; inset:3% !important; display:block !important;
+  position:absolute !important; inset:4% !important; display:block !important;
   width:auto !important; height:auto !important; border-radius:50% !important;
-  background:none !important; border:0 !important; box-shadow:none !important;
-  transition:transform 3.1s cubic-bezier(.13,.8,.18,1) !important;
-  overflow:visible !important; z-index:1 !important;
+  background:var(--wheel79-segments,#102832) !important; border:0 !important; box-shadow:none !important;
+  mask:radial-gradient(circle,transparent 58%,#000 58.5% 70%,transparent 71%);
+  -webkit-mask:radial-gradient(circle,transparent 58%,#000 58.5% 70%,transparent 71%);
+  transition:transform 3.1s cubic-bezier(.15,.72,.15,1) !important;
+  overflow:hidden !important; z-index:1 !important; will-change:transform;
 }
-html body main.app > #revisionWheel.screen #revisionWheelDisc::before {display:none !important; content:none !important;}
-html body main.app > #revisionWheel.screen .wheel-segment76 {
-  position:absolute; width:calc(50% - 3px); height:calc(50% - 3px);
-  background:linear-gradient(145deg,rgba(var(--seg),.36),rgba(var(--seg),.16) 58%,rgba(5,16,24,.38)),
-    radial-gradient(ellipse at 68% 17%,rgba(255,255,255,.14),transparent 65%);
-  border:1.5px solid rgba(var(--seg),.85);
-  box-shadow:inset 0 1px 5px rgba(255,255,255,.22),inset 0 0 24px rgba(var(--seg),.18),0 0 14px rgba(var(--seg),.18);
-  overflow:hidden; display:grid; place-items:center;
-  text-shadow:0 2px 6px rgba(0,0,0,.65);
+html body main.app > #revisionWheel.screen #revisionWheelDisc.wheel-snap79 {transition:none !important;}
+html body main.app > #revisionWheel.screen #revisionWheelDisc::before {display:none !important;content:none !important;}
+html body main.app > #revisionWheel.screen #revisionWheelDisc::after {
+  content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,transparent 58%,#0004 59%,transparent 61%,#fff3 66%,#fff4 70%,transparent 71%);
 }
-html body main.app > #revisionWheel.screen .wheel-segment76::after {
-  content:""; position:absolute; inset:1px; border-radius:inherit; pointer-events:none;
-  background:linear-gradient(145deg,rgba(255,255,255,.055),transparent 55%,rgba(0,0,0,.13));
+html body main.app > #revisionWheel.screen .wheel-bezel79 {
+  position:absolute;inset:4%;border:1px solid #d5f3f775;border-radius:50%;z-index:2;
+  box-shadow:0 0 0 3px #142b3370,0 8px 26px #0007,inset 0 1px 5px #c9fdff1c;pointer-events:none;
 }
-html body main.app > #revisionWheel.screen .wheel-segment76.a {--seg:168,85,255;left:0;top:0;border-radius:100% 12px 8px 12px;}
-html body main.app > #revisionWheel.screen .wheel-segment76.b {--seg:0,230,167;right:0;top:0;border-radius:12px 100% 12px 8px;}
-html body main.app > #revisionWheel.screen .wheel-segment76.c {--seg:255,176,32;left:0;bottom:0;border-radius:12px 8px 12px 100%;}
-html body main.app > #revisionWheel.screen .wheel-segment76.d {--seg:0,229,255;right:0;bottom:0;border-radius:8px 12px 100% 12px;}
-html body main.app > #revisionWheel.screen .wheel-segment76 i {
-  position:absolute; color:#e7f6f7; font-style:normal; font-size:clamp(19px,9cqh,31px);
-  line-height:1; font-weight:700; opacity:.9;
+html body main.app > #revisionWheel.screen .wheel-bezel79::before {
+  content:"";position:absolute;inset:9%;border:1px solid #d7f0f04f;border-radius:50%;box-shadow:0 0 0 3px #142b3488;
 }
-html body main.app > #revisionWheel.screen .wheel-segment76.a i {top:27%;left:44%;}
-html body main.app > #revisionWheel.screen .wheel-segment76.b i {top:27%;right:44%;}
-html body main.app > #revisionWheel.screen .wheel-segment76.c i {bottom:27%;left:44%;}
-html body main.app > #revisionWheel.screen .wheel-segment76.d i {bottom:27%;right:44%;}
+html body main.app > #revisionWheel.screen .wheel-bezel79::after {
+  content:"";position:absolute;inset:15%;border:1px solid #9cdae335;border-radius:50%;
+}
 html body main.app > #revisionWheel.screen .wheel-pointer {
-  position:absolute !important; top:0 !important; left:50% !important;
-  transform:translateX(-50%) !important; z-index:5 !important;
-  color:#60eef6 !important; font-size:clamp(18px,6.1vw,25px) !important; line-height:1 !important;
-  text-shadow:0 3px 7px #03161d,0 0 12px rgba(0,229,255,.5) !important;
+  position:absolute !important;top:0 !important;left:50% !important;transform:translateX(-50%) !important;
+  width:19px !important;height:27px !important;z-index:4 !important;
+  clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(#c0ffff,#47dde6) !important;
+  filter:drop-shadow(0 3px 4px #041018);pointer-events:none;
 }
-/* Cartouche horizontal fixe, exactement dans le style des panneaux minéraux. */
-html body main.app > #revisionWheel.screen .wheel-frame76 > .wheel-core {
-  position:relative !important; inset:auto !important; z-index:4 !important;
-  width:94% !important; min-width:0 !important; max-width:100% !important;
-  height:auto !important; min-height:32% !important; max-height:none !important;
-  display:flex !important; align-items:center !important; justify-content:center !important;
-  margin:0 !important; padding:12px 13px !important; border-radius:clamp(20px,7vw,32px) !important;
-  border:1.5px solid rgba(118,210,226,.82) !important;
-  background:linear-gradient(150deg,rgba(24,49,61,.98),rgba(7,22,32,.98)) !important;
-  box-shadow:0 10px 24px rgba(0,0,0,.38),inset 0 1px 0 rgba(230,250,255,.16),0 0 14px rgba(0,229,255,.12) !important;
-  transform:none !important; overflow:visible !important;
+html body main.app > #revisionWheel.screen .wheel-frame79.revealed .wheel-pointer {background:var(--pick,#6fe9e8) !important;}
+html body main.app > #revisionWheel.screen .wheel-center79 {
+  position:absolute !important;inset:17% !important;z-index:3;display:grid !important;place-items:center;
+  width:auto !important;height:auto !important;min-width:0;min-height:0;
+  background:radial-gradient(circle at 48% 25%,#203b45b8,#081b25e3 65%,#081820e8) !important;
+  border:1px solid #96cbd54d !important;border-radius:50% !important;
+  box-shadow:inset 0 0 20px #0005,0 0 14px #0002 !important;
+  text-align:center;padding:clamp(8px,4cqw,15px) !important; margin:0 !important;
+  opacity:1 !important;transform:none !important;transition:opacity .32s ease,visibility .32s;
 }
-html body main.app > #revisionWheel.screen .wheel-frame76 > .wheel-core::after {display:none !important; content:none !important;}
-html body main.app > #revisionWheel.screen .wheel-frame76 #wheelTicker {
-  display:block !important; width:100% !important; max-width:100% !important;
-  min-height:0 !important; max-height:none !important; margin:0 !important; padding:0 !important;
-  color:#f3f8fa !important; font-size:clamp(17px,5.35vw,23px) !important; line-height:1.16 !important;
-  font-weight:800 !important; letter-spacing:-.025em !important;
-  text-align:center !important; white-space:normal !important; overflow-wrap:anywhere !important; word-break:normal !important;
-  text-wrap:balance; overflow:visible !important; text-overflow:clip !important;
-  -webkit-line-clamp:unset !important; -webkit-box-orient:unset !important;
-  transform:none !important; animation:none !important; transition:none !important;
+html body main.app > #revisionWheel.screen .wheel-center79 > div {width:100%;min-width:0;}
+html body main.app > #revisionWheel.screen .wheel-center79 small {
+  display:block;color:#7ce6ee;font-size:10px;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;margin:0 0 8px;line-height:1.15;
 }
-html body main.app > #revisionWheel.screen .wheel-frame76 #wheelTicker[data-size76="medium"] {font-size:clamp(15px,4.7vw,20px) !important;}
-html body main.app > #revisionWheel.screen .wheel-frame76 #wheelTicker[data-size76="long"] {font-size:clamp(13px,3.9vw,17px) !important;}
-html body main.app > #revisionWheel.screen .wheel-frame76 #wheelTicker[data-size76="verylong"] {font-size:clamp(12px,3.6vw,15px) !important; line-height:1.15 !important;}
-/* TAP est un vrai bouton : il garde le même ID et la désactivation du tirage d'origine. */
-html body main.app > #revisionWheel.screen .wheel-frame76 > #wheelSpinButton {
-  position:absolute !important; z-index:6 !important; right:0 !important; bottom:0 !important;
-  top:auto !important; left:auto !important; transform:none !important;
-  display:grid !important; place-items:center !important;
-  width:52px !important; height:52px !important; min-height:52px !important; min-width:52px !important;
-  padding:0 !important; margin:0 !important; border-radius:50% !important;
-  border:1.5px solid #6be9ed !important; color:#e3fcff !important;
-  background:radial-gradient(circle at 35% 20%,rgba(30,85,94,.96),rgba(6,23,32,.97) 72%) !important;
-  box-shadow:0 4px 11px #0008,0 0 18px rgba(0,229,255,.23),inset 0 1px 0 #d9ffff30 !important;
-  font-size:13px !important; font-weight:900 !important; letter-spacing:.04em !important;
+html body main.app > #revisionWheel.screen .wheel-center79 strong {
+  display:block;color:#f2f8f9;font-size:clamp(15px,6.6cqw,24px);font-weight:770;
+  letter-spacing:-.03em;line-height:1.18;text-wrap:balance;
 }
-html body main.app > #revisionWheel.screen .wheel-frame76 > #wheelSpinButton:disabled {opacity:.55 !important; cursor:wait !important;}
-/* L'intitulé complet est dans la roue; la carte inférieure ne répète que les métadonnées. */
+html body main.app > #revisionWheel.screen .wheel-center79 span {
+  display:block;color:#b1c6ce;font-size:clamp(10px,3.2cqw,11px);margin:8px 0 0;line-height:1.3;
+}
+html body main.app > #revisionWheel.screen .wheel-frame79.spinning .wheel-center79 strong {animation:wheelBreathe79 1s ease-in-out infinite;}
+@keyframes wheelBreathe79 {50%{opacity:.55}}
+html body main.app > #revisionWheel.screen .wheel-frame79.revealed .wheel-center79 {opacity:0 !important;visibility:hidden;pointer-events:none;}
 html body main.app > #revisionWheel.screen #wheelResultCard {
-  display:flex !important; align-items:center !important; flex-direction:column !important;
-  justify-content:center !important; gap:3px !important; text-align:center !important;
-  min-height:0 !important; height:auto !important; margin:0 !important; padding:0 4px !important;
-  background:transparent !important; border:0 !important; box-shadow:none !important;
+  position:absolute !important;z-index:5;left:1% !important;right:1% !important;top:50% !important;bottom:auto !important;
+  width:auto !important;min-width:0 !important;height:auto !important;min-height:35% !important;max-height:80%;
+  display:flex !important;align-items:center !important;justify-content:center !important;flex-direction:column !important;
+  text-align:center !important;margin:0 !important;padding:clamp(8px,4cqw,15px) clamp(8px,3.7cqw,13px) !important;
+  border-radius:25px !important;border:1.5px solid var(--pick,#68d2dd) !important;
+  background:linear-gradient(145deg,#193441f7,#081b26fc) !important;
+  box-shadow:0 16px 31px #000a,0 0 22px #38dbe633,inset 0 1px 0 #dcfcff26 !important;
+  transform:translateY(-50%) scale(.055);transform-origin:center;
+  opacity:0;visibility:hidden;pointer-events:none;overflow-y:auto;
 }
+html body main.app > #revisionWheel.screen .wheel-result-copy79 {
+  display:flex;flex-direction:column;justify-content:center;align-items:center;gap:7px;
+  min-width:0;width:100%;opacity:0;transform:translateY(6px);
+}
+html body main.app > #revisionWheel.screen .wheel-frame79.revealed #wheelResultCard {
+  visibility:visible;pointer-events:auto;
+  opacity:1;transform:translateY(-50%) scale(1);
+  animation:wheelAppear79 .76s cubic-bezier(.18,.75,.22,1) both;
+}
+@keyframes wheelAppear79 {
+  0% {transform:translateY(-50%) scale(.055,.055);opacity:0;}
+  34% {transform:translateY(-50%) scale(1,.17);opacity:1;}
+  100% {transform:translateY(-50%) scale(1,1);opacity:1;}
+}
+html body main.app > #revisionWheel.screen .wheel-frame79.revealed .wheel-result-copy79 {animation:wheelCopy79 .38s ease .39s both;}
+@keyframes wheelCopy79 {to{opacity:1;transform:translateY(0)}}
 html body main.app > #revisionWheel.screen #wheelResultKicker {
-  margin:0 !important; padding:0 !important; color:#eaf4f5 !important;
-  text-transform:none !important; letter-spacing:0 !important; font-size:clamp(13px,4vw,16px) !important;
-  line-height:1.14 !important; font-weight:800 !important;
+  margin:0 !important;padding:0 !important;color:var(--pick,#77e9ed) !important;
+  text-transform:none !important;letter-spacing:.015em !important;font-size:clamp(10px,3.8cqw,13px) !important;
+  line-height:1.2 !important;font-weight:750 !important;white-space:normal !important;overflow-wrap:anywhere;
 }
-html body main.app > #revisionWheel.screen #wheelResultTitle {
-  position:absolute !important; width:1px !important; height:1px !important; padding:0 !important;
-  overflow:hidden !important; clip:rect(0,0,0,0) !important; clip-path:inset(50%) !important; white-space:nowrap !important;
+html body main.app > #revisionWheel.screen .wheel-frame79 #wheelTicker {
+  display:block !important;width:100% !important;max-width:100% !important;min-width:0 !important;
+  min-height:0 !important;max-height:none !important;margin:0 !important;padding:0 !important;
+  color:#f6fafb !important;font-size:clamp(16px,6.1cqw,23px) !important;line-height:1.16 !important;
+  font-weight:790 !important;letter-spacing:-.027em !important;text-align:center !important;
+  white-space:normal !important;overflow-wrap:anywhere !important;word-break:normal !important;
+  text-wrap:balance;overflow:visible !important;text-overflow:clip !important;
+  -webkit-line-clamp:unset !important;-webkit-box-orient:unset !important;
+  transform:none !important;animation:none !important;transition:none !important;text-shadow:none !important;
 }
+html body main.app > #revisionWheel.screen .wheel-frame79 #wheelTicker[data-size76="medium"] {font-size:clamp(14px,5.3cqw,19px) !important;}
+html body main.app > #revisionWheel.screen .wheel-frame79 #wheelTicker[data-size76="long"] {font-size:clamp(13px,4.7cqw,17px) !important;}
+html body main.app > #revisionWheel.screen .wheel-frame79 #wheelTicker[data-size76="verylong"] {font-size:clamp(12px,4.3cqw,16px) !important;line-height:1.15 !important;}
+html body main.app > #revisionWheel.screen #wheelResultTitle {display:none !important;}
 html body main.app > #revisionWheel.screen #wheelResultMeta {
-  margin:0 !important; padding:0 !important; color:#aabfc7 !important;
-  font-size:11px !important; line-height:1.12 !important; font-weight:600 !important;
+  margin:0 !important;padding:0 !important;color:#9fbdc6 !important;
+  font-size:clamp(10px,3.2cqw,11px) !important;line-height:1.2 !important;font-weight:600 !important;
 }
+html body main.app > #revisionWheel.screen .wheel-legend79 {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px;padding:0 10px;
+}
+html body main.app > #revisionWheel.screen .wheel-legend79 span {
+  display:flex;align-items:center;gap:6px;min-width:0;color:#c4d6db;font-size:clamp(10px,3.15vw,12px);
+  font-weight:650;line-height:1.2;white-space:nowrap;
+}
+html body main.app > #revisionWheel.screen .wheel-legend79 i {
+  width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 6px var(--c);flex:none;
+}
+html body main.app > #revisionWheel.screen .wheel-legend79 b {
+  margin-left:auto;color:var(--c);font-weight:800;font-variant-numeric:tabular-nums;
+}
+html body main.app > #revisionWheel.screen .wheel-legend79 span.selected {color:#fff;font-weight:800;}
+/* Le bouton TAP persiste après le résultat et relance le tirage. */
+html body main.app > #revisionWheel.screen .wheel-frame76 > #wheelSpinButton {
+  position:absolute !important;z-index:6 !important;right:0 !important;bottom:0 !important;top:auto !important;left:auto !important;
+  transform:none !important;display:grid !important;place-items:center !important;
+  width:52px !important;height:52px !important;min-height:52px !important;min-width:52px !important;
+  padding:0 !important;margin:0 !important;border-radius:50% !important;border:1.5px solid #55dfeb !important;color:#e5fcff !important;
+  background:radial-gradient(circle at 37% 23%,#245465,#071e29 74%) !important;
+  box-shadow:0 4px 12px #000a,0 0 14px #38dbe633,inset 0 1px 0 #e5ffff35 !important;
+  font-size:13px !important;font-weight:900 !important;letter-spacing:.06em !important;
+}
+html body main.app > #revisionWheel.screen .wheel-frame76 > #wheelSpinButton:disabled {opacity:.5 !important;cursor:wait !important;}
+html body.op-reduce-motion46 main.app > #revisionWheel.screen #revisionWheelDisc {transition-duration:.01ms !important;}
+html body.op-reduce-motion46 main.app > #revisionWheel.screen .wheel-frame79.revealed #wheelResultCard,
+html body.op-reduce-motion46 main.app > #revisionWheel.screen .wheel-frame79.revealed .wheel-result-copy79 {animation-duration:.01ms !important;animation-delay:0ms !important;}
+html body.op-reduce-motion46 main.app > #revisionWheel.screen .wheel-frame79.spinning .wheel-center79 strong {animation:none !important;}
+
 /* Quatre actions : les IDs et handlers d'origine restent les mêmes. */
 html body main.app > #revisionWheel.screen .wheel-actions-choice {
   display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:7px !important;
@@ -33683,7 +33767,7 @@ html body main.app > #revisionWheel.screen .wheel-actions-choice .wheel-choice-b
 html body main.app > #revisionWheel.screen .revision-wheel-panel.empty {
   grid-template-rows:auto minmax(0,1fr) !important;
 }
-html body main.app > #revisionWheel.screen .revision-wheel-panel.empty :is(.wheel-stage,#wheelResultCard,.wheel-actions-choice) {display:none !important;}
+html body main.app > #revisionWheel.screen .revision-wheel-panel.empty :is(.wheel-stage,#wheelResultCard,.wheel-legend79,.wheel-actions-choice) {display:none !important;}
 html body main.app > #revisionWheel.screen .revision-wheel-panel.empty #wheelEmptyMessage {
   align-self:center !important; justify-self:stretch !important;margin:0 !important;
   background:var(--mineral-glass,rgba(10,26,38,.85)) !important; border-color:rgba(150,205,216,.35) !important;
@@ -33696,7 +33780,7 @@ html body main.app > #revisionWheel.screen .revision-wheel-panel.empty #wheelEmp
   html body main.app > #revisionWheel.screen .wheel-actions-choice {gap:5px !important;}
   html body main.app > #revisionWheel.screen .wheel-actions-choice .wheel-choice-button {height:44px !important; min-height:44px !important;}
   html body main.app > #revisionWheel.screen .wheel-frame76 > #wheelSpinButton {width:44px !important;height:44px !important;min-width:44px !important;min-height:44px !important;}
-  html body main.app > #revisionWheel.screen .wheel-frame76 > .wheel-core {padding:8px !important;}
+  html body main.app > #revisionWheel.screen .wheel-center79 {padding:8px !important;}
 }
 /* En paysage/zoom exceptionnel, défilement de secours plutôt que contenu inaccessible. */
 @media(max-height:515px) {
@@ -33705,6 +33789,8 @@ html body main.app > #revisionWheel.screen .revision-wheel-panel.empty #wheelEmp
 }
 @media(prefers-reduced-motion:reduce) {
   html body main.app > #revisionWheel.screen #revisionWheelDisc {transition-duration:.01ms !important;}
+  #revisionWheel .wheel-frame79.revealed #wheelResultCard, #revisionWheel .wheel-frame79.revealed .wheel-result-copy79 {animation-duration:.01ms !important;animation-delay:0ms !important;}
+  #revisionWheel .wheel-frame79.spinning .wheel-center79 strong {animation:none !important;}
 }
 </style>
 <script id="app76-wheel-title-fit">
