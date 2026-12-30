@@ -145,3 +145,259 @@ html body #player .player-title-frame {
 @media (prefers-contrast: more) {
   :root { --mineral-glass:linear-gradient(145deg,#172832,#071017); --mineral-stroke:rgba(195,232,240,.55); }
 }
+
+/* === APP70 : menu Vidéos, une seule vue mobile ===
+   Adaptation de la hauteur au téléphone, sans modification HTML/JS.
+   Défilement de secours seulement pour une fenêtre exceptionnellement basse
+   ou lorsque le navigateur agrandit fortement le texte. */
+html body #videoMap.video-map-screen {
+  display: grid !important;
+  grid-template-rows: auto auto minmax(246px,1fr) auto !important;
+  grid-template-columns: minmax(0,1fr) !important;
+  gap: 7px !important;
+  align-content: start !important;
+  align-items: stretch !important;
+  padding: calc(8px + var(--safe-top)) 12px calc(81px + var(--safe-bottom)) !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  overscroll-behavior-y: contain;
+}
+/* Header compact, logo et boutons d'origine préservés. */
+html body #videoMap .top {
+  min-height: 52px !important;
+  height: 52px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+html body #videoMap .top .brand-title-webp {
+  width: min(190px,52vw) !important;
+  max-height: 49px !important;
+  height: auto !important;
+}
+html body #videoMap .top > .icon {
+  width: 42px !important;
+  height: 42px !important;
+}
+html body #videoMap .video-page-title {
+  margin: 0 !important;
+  padding: 2px 6px 5px !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  text-align: center !important;
+}
+html body #videoMap .video-page-title h1 {
+  font-size: clamp(24px,3.8vh,30px) !important;
+  line-height: 1.05 !important;
+  text-align: center !important;
+}
+html body #videoMap .video-page-title p {
+  margin: 4px 0 0 !important;
+  font-size: 13px !important;
+  line-height: 1.2 !important;
+  text-align: center !important;
+}
+/* Tout l'espace disponible restant est consacré au corps et aux zones. */
+html body #videoMap .video-zone-layout {
+  container-type: size;
+  position: relative !important;
+  height: 100% !important;
+  width: 100% !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 22px !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+}
+html body #videoMap .video-zone-person {
+  position: absolute !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  left: 50% !important;
+  right: auto !important;
+  height: 100% !important;
+  width: auto !important;
+  aspect-ratio: 360 / 747;
+  max-width: 90% !important;
+  transform: translateX(-50%) !important;
+  opacity: 1 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html body #videoMap .video-zone-person img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+}
+html body #videoMap .video-zone-card {
+  position: absolute !important;
+  display: grid !important;
+  grid-template-columns: clamp(25px,7vw,34px) minmax(0,1fr) 9px !important;
+  align-items: center !important;
+  gap: 4px !important;
+  width: 45% !important;
+  max-width: 180px !important;
+  min-height: 60px !important;
+  height: auto !important;
+  padding: 7px 5px 7px 6px !important;
+  margin: 0 !important;
+  border-radius: 15px !important;
+  transform: translateY(-50%) !important;
+  box-shadow: var(--mineral-shadow) !important;
+  overflow: hidden !important;
+}
+html body #videoMap .video-zone-card > div:nth-child(2) {
+  min-width: 0 !important;
+}
+html body #videoMap .video-zone-card > div:nth-child(2)::before,
+html body #videoMap .video-zone-card::after {
+  display: none !important; /* décorations redondantes, sans fonction */
+}
+html body #videoMap .video-zone-card strong {
+  font-size: clamp(12px,3.45vw,15px) !important;
+  line-height: 1.08 !important;
+  letter-spacing: -.025em !important;
+  white-space: normal !important;
+  overflow-wrap: normal;
+}
+html body #videoMap .video-zone-card small {
+  margin-top: 3px !important;
+  font-size: clamp(9px,2.6vw,11px) !important;
+  line-height: 1.15 !important;
+  white-space: normal !important;
+  overflow-wrap: normal;
+}
+html body #videoMap .video-zone-card em {
+  font-size: 17px !important;
+  justify-self: center !important;
+}
+html body #videoMap .video-zone-card .zone-card-icon {
+  width: clamp(25px,7vw,34px) !important;
+  height: clamp(25px,7vw,34px) !important;
+  margin: 0 !important;
+}
+html body #videoMap .video-zone-card .zone-card-icon img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+}
+/* Les cartes gardent la disposition alternée gauche-droite.
+   Coordonnées verticales proportionnelles à l'image, et non en pixels. */
+html body #videoMap .video-zone-card.card-rachis {
+  left: 0 !important; right: auto !important; top: 19% !important;
+}
+html body #videoMap .video-zone-card.card-msup {
+  right: 0 !important; left: auto !important; top: 35% !important;
+}
+html body #videoMap .video-zone-card.card-bassin {
+  left: 0 !important; right: auto !important; top: 52% !important;
+}
+html body #videoMap .video-zone-card.card-minf {
+  right: 0 !important; left: auto !important; top: 79% !important;
+}
+/* Les points de repère suivent la mise à l'échelle du personnage.
+   cqh représente 1% de la hauteur utile de la carte, si pris en charge. */
+html body #videoMap .video-hotspot-dot {
+  width: 12px !important;
+  height: 12px !important;
+  transform: translate(-50%,-50%) !important;
+  pointer-events: none !important;
+}
+html body #videoMap .dot-rachis { left: 50% !important; top: 19% !important; }
+html body #videoMap .dot-msup { left: 58% !important; top: 35% !important; }
+html body #videoMap .dot-bassin { left: 48% !important; top: 52% !important; }
+html body #videoMap .dot-minf { left: 55% !important; top: 79% !important; }
+@supports (width:1cqh) {
+  html body #videoMap .dot-msup { left: calc(50% + 10cqh) !important; }
+  html body #videoMap .dot-bassin { left: calc(50% - 1cqh) !important; }
+  html body #videoMap .dot-minf { left: calc(50% + 4cqh) !important; }
+}
+/* Liaison discrète : de la carte vers le repère anatomique. */
+html body #videoMap .video-link {
+  height: 2px !important;
+  transform: translateY(-50%) !important;
+  pointer-events: none !important;
+}
+html body #videoMap .video-link::after { display: none !important; }
+html body #videoMap .link-rachis { left: 44% !important; top: 19% !important; width: 6% !important; }
+html body #videoMap .link-msup { left: 55% !important; top: 35% !important; width: 3% !important; }
+html body #videoMap .link-bassin { left: 44% !important; top: 52% !important; width: 4% !important; }
+html body #videoMap .link-minf { left: 55% !important; top: 79% !important; width: 2% !important; }
+@supports (width:1cqh) {
+  html body #videoMap .link-msup { left: min(55%,calc(50% + 10cqh)) !important; width: max(0px,calc(max(55%,calc(50% + 10cqh)) - min(55%,calc(50% + 10cqh)))) !important; }
+  html body #videoMap .link-bassin { width: max(0px,calc(6% - 1cqh)) !important; }
+  html body #videoMap .link-minf { left: min(55%,calc(50% + 4cqh)) !important; width: max(0px,calc(max(55%,calc(50% + 4cqh)) - min(55%,calc(50% + 4cqh)))) !important; }
+}
+/* Les 4 compteurs restent cliquables et visibles sur une seule rangée. */
+html body #videoMap .video-helper-card.video-stats-card {
+  display: block !important;
+  margin: 0 !important;
+  padding: 7px 8px 8px !important;
+  min-height: 0 !important;
+  border-radius: 17px !important;
+  background: var(--mineral-glass) !important;
+}
+html body #videoMap .video-stats-head {
+  display: grid !important;
+  grid-template-columns: 24px minmax(0,1fr) !important;
+  gap: 6px !important;
+  margin: 0 0 6px !important;
+}
+html body #videoMap .video-stats-head .pill-icon {
+  width: 24px !important;
+  height: 24px !important;
+  font-size: 14px !important;
+}
+html body #videoMap .video-stats-head strong {
+  display: block !important;
+  font-size: 14px !important;
+  line-height: 1.1 !important;
+}
+html body #videoMap .video-stats-head small {
+  display: block !important;
+  margin: 2px 0 0 !important;
+  font-size: 10px !important;
+  line-height: 1.1 !important;
+}
+html body #videoMap .video-stats-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4,minmax(0,1fr)) !important;
+  gap: 4px !important;
+}
+html body #videoMap .video-stats-grid .stat-pill {
+  min-width: 0 !important;
+  min-height: 44px !important;
+  height: auto !important;
+  padding: 4px 2px !important;
+  gap: 3px !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+html body #videoMap .video-stats-grid .stat-num {
+  font-size: 19px !important;
+  line-height: 1 !important;
+}
+html body #videoMap .video-stats-grid .stat-label {
+  font-size: clamp(8.5px,2.5vw,10.5px) !important;
+  line-height: 1.1 !important;
+  white-space: normal !important;
+  text-align: center !important;
+}
+@media (max-height:700px) {
+  html body #videoMap.video-map-screen { gap: 5px !important; padding-top: calc(5px + var(--safe-top)) !important; }
+  html body #videoMap .top { min-height: 46px !important; height: 46px !important; }
+  html body #videoMap .top .brand-title-webp { max-height: 44px !important; }
+  html body #videoMap .video-page-title { padding: 0 2px 3px !important; }
+  html body #videoMap .video-stats-head small { display: none !important; }
+}
+/* Respecte le zoom/les très petites fenêtres : ne masque jamais de zone. */
+@media (max-height:540px) {
+  html body #videoMap.video-map-screen { grid-template-rows: auto auto minmax(246px,1fr) auto !important; }
+}
