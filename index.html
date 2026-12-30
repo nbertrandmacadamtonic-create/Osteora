@@ -33381,5 +33381,86 @@ html body main.app > #home.screen #lastPracticeCard::after {right:7px !important
 }
 
 </style>
+<style id="app75-home-centering">
+/* APP75 — centrage symétrique des pictogrammes et libellés de l'accueil.
+   Les quatre cartouches partagent exactement les mêmes lignes de grille,
+   y compris Réviser (qui possède un seul mot). */
+html body main.app > #home.screen .orbit-card {
+  --home-icon-size:clamp(38px,13vw,60px);
+  --home-title-size:clamp(17px,5.6vw,24px);
+  --home-subtitle-size:clamp(10.5px,3.2vw,13.3px);
+  --home-label-height:calc(var(--home-title-size) * 1.03 + var(--home-subtitle-size) * 1.12 + 5px);
+  grid-template-rows:var(--home-icon-size) var(--home-label-height) !important;
+  grid-template-columns:minmax(0,1fr) !important;
+  place-content:center !important;
+  place-items:center !important;
+  text-align:center !important;
+  padding:6px !important;
+}
+@supports(width:1cqh) {
+  html body main.app > #home.screen .orbit-card {
+    --home-icon-size:clamp(34px,13cqh,60px);
+  }
+}
+@media (max-height:680px) {
+  html body main.app > #home.screen .orbit-card {
+    --home-title-size:clamp(16px,5.2vw,21px);
+    --home-subtitle-size:clamp(10px,3.05vw,12px);
+  }
+}
+html body main.app > #home.screen .orbit-card > .orbit-icon {
+  grid-area:1 / 1 !important;
+  display:grid !important;
+  place-items:center !important;
+  place-self:center !important;
+  box-sizing:border-box !important;
+  width:var(--home-icon-size) !important;
+  height:var(--home-icon-size) !important;
+  top:auto !important;
+  bottom:auto !important;
+  left:auto !important;
+  right:auto !important;
+  margin:0 !important;
+  padding:0 !important;
+  transform:none !important;
+}
+html body main.app > #home.screen .orbit-card > .orbit-icon.home-icon-stats {
+  display:grid !important;
+  grid-auto-flow:column !important;
+  grid-auto-columns:max-content !important;
+  justify-content:center !important;
+  align-content:center !important;
+  align-items:end !important;
+  padding:0 !important;
+}
+html body main.app > #home.screen .orbit-card > strong {
+  grid-area:2 / 1 !important;
+  width:100% !important;
+  height:var(--home-label-height) !important;
+  align-self:center !important;
+  justify-self:center !important;
+  justify-content:flex-start !important;
+  align-items:center !important;
+  top:auto !important;
+  bottom:auto !important;
+  left:auto !important;
+  right:auto !important;
+  padding:0 !important;
+  margin:0 !important;
+  text-align:center !important;
+}
+html body main.app > #home.screen .orbit-card > strong .main-word {
+  font-size:var(--home-title-size) !important;
+  margin:0 !important;
+  padding:0 !important;
+  text-align:center !important;
+}
+html body main.app > #home.screen .orbit-card > strong .sub-word {
+  font-size:var(--home-subtitle-size) !important;
+  margin:0 !important;
+  padding:0 !important;
+  text-align:center !important;
+}
+</style>
 </body>
 </html>
