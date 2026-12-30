@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="osteo-pratik-version" content="82">
+<meta name="osteo-pratik-version" content="83">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!-- APP74 : accueil rapide et ajusté ; menus APP73 et audit APP72 conservés -->
 <link rel="preload" as="image" type="image/webp" href="osteo-mineral-bg.webp?v=71" fetchpriority="high">
@@ -7153,6 +7153,207 @@ button[data-tech-id="12"]{
 }
 </style>
 
+<style id="app83-cards-profile">
+/* APP83 — Album et cartes : graphite minéral, couleurs anatomiques préservées. */
+:root{
+ --op83-glass:linear-gradient(145deg,rgba(29,48,54,.96),rgba(7,19,26,.97));
+ --op83-mineral:linear-gradient(160deg,rgba(7,17,23,.66),rgba(5,13,19,.86)),url("osteo-mineral-bg.webp?v=71");
+ --op83-line:rgba(151,204,215,.27);
+}
+html body :is(#seenCollections,#seenCards,#revisionCard) :is(.collection-summary,.collection-empty,.intro){
+ background:var(--op83-glass)!important;border:1px solid var(--op83-line)!important;
+ border-radius:19px!important;box-shadow:0 6px 20px #0004,inset 0 1px 0 #e7fbff10!important;
+}
+html body #seenCollections .collection-grid{gap:9px}
+html body #seenCollections .collection-grid .collection-card{
+ min-height:94px;padding:12px;gap:8px 11px;border-radius:20px!important;
+ border:1px solid color-mix(in srgb,currentColor 36%,#2b424b)!important;
+ background:linear-gradient(116deg,color-mix(in srgb,currentColor 10%,#14262d),#0b171f 72%)!important;
+ box-shadow:0 7px 16px #0004,inset 0 1px 0 #e6fbff13!important;backdrop-filter:none!important;
+}
+html body #seenCollections .collection-card .collection-badge{
+ border:1px solid color-mix(in srgb,currentColor 40%,transparent)!important;
+ background:color-mix(in srgb,currentColor 10%,#101e25)!important;
+ box-shadow:none!important;border-radius:15px!important;
+}
+html body #seenCollections .collection-card h3{color:#f2f8f8!important;font-size:16px;line-height:1.2}
+html body #seenCollections .collection-card p{color:#a9bec4!important;font-size:11px;line-height:1.25}
+html body #seenCollections .collection-card .collection-progress{
+ border:1px solid color-mix(in srgb,currentColor 26%,transparent)!important;
+ border-radius:11px!important;background:#07161cb3!important;box-shadow:none!important;
+}
+html body #seenCollections .collection-card .collection-bar{height:4px;background:#d5eff61c!important}
+html body #seenCollections .collection-card .collection-bar i{box-shadow:none!important}
+html body #seenCollections .collection-card.locked{
+ color:#89a0a9!important;filter:none!important;opacity:.76;
+ border-color:#68828d40!important;background:linear-gradient(145deg,#17242b,#0d181e)!important;
+}
+html body #seenCards .album-chip{background:#10232dcb!important;border-color:#a6d9e12f!important;color:#c0d4d7!important}
+html body #seenCards .album-chip.active{background:#12414a!important;border-color:#68c8cf85!important;color:#b4f7f7!important}
+html body #seenCards #seenCardGrid{gap:11px}
+html body #seenCards #seenCardGrid .play-card:not(.locked) .play-card-face{
+ color:var(--tech-circle-color,currentColor)!important;
+ background:linear-gradient(155deg,color-mix(in srgb,currentColor 9%,#1b3037),#091820 53%,#101d23)!important;
+ border:1px solid color-mix(in srgb,currentColor 48%,#263e46)!important;
+ border-radius:19px!important;
+ box-shadow:0 7px 18px #0005,inset 0 1px 0 #e6fbff1c!important;
+}
+html body #seenCards #seenCardGrid .play-card .card-front{padding:10px;gap:6px}
+html body #seenCards #seenCardGrid .play-card .card-image{
+ border:1px solid #aacfd54a!important;border-radius:12px!important;background:#182a32!important;box-shadow:none!important;
+}
+html body #seenCards #seenCardGrid .play-card:not(.locked) .card-image img{
+ mix-blend-mode:normal!important;opacity:1!important;filter:none!important;
+}
+html body #seenCards #seenCardGrid .play-card .card-kicker{font-size:9px;letter-spacing:.045em}
+html body #seenCards #seenCardGrid .play-card .card-title{font-size:13px;font-weight:760;line-height:1.18}
+html body #seenCards #seenCardGrid .play-card .card-status{
+ background:#10252d!important;color:#b4dce0!important;border:1px solid #8cc9ce36!important;
+ font-size:9px;white-space:normal;line-height:1.18;padding:4px 6px;border-radius:8px!important;
+}
+html body #seenCards #seenCardGrid .play-card.locked .play-card-face{
+ color:#8799a0!important;filter:grayscale(1)!important;opacity:.66!important;
+ border:1px solid #8499a644!important;border-radius:19px!important;
+ background:linear-gradient(155deg,#202c32,#101c22)!important;box-shadow:none!important;
+}
+html body #seenCards #seenCardGrid .play-card.locked .card-status{color:#b4bfc3!important}
+html body #seenCards #seenCardGrid .play-card .lock-overlay{border-radius:19px;opacity:.78}
+html body #op22AppCardOverlay{
+ background:#091720!important;background-image:var(--op83-mineral)!important;
+ background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important;
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+html body #op22AppCardOverlay .op22-app-head-text small{color:#8ed6d9!important;letter-spacing:.1em!important}
+html body #op22AppCardOverlay .op22-app-head-text strong{font-weight:750!important}
+html body #op22AppCardOverlay .op22-app-close{
+ background:#122830!important;border:1px solid #a4d5dc55!important;box-shadow:none!important;
+}
+html body #op22AppCardOverlay .op22-app-actions button{
+ border-radius:13px!important;font-weight:750!important;box-shadow:inset 0 1px 0 #ffffff12!important;
+}
+html body #op22AppCardOverlay .op22-app-actions .op22-app-secondary{
+ background:var(--op83-glass)!important;border:1px solid #82c1c84f!important;color:#e3f2f3!important;
+}
+html body #op22AppCardOverlay .op22-app-actions .op22-app-primary{
+ background:linear-gradient(135deg,#82e4e6,#37aeb9)!important;color:#082129!important;border:1px solid #a6ecec!important;
+}
+html body #op22AppCardOverlay .op22-card .op22-face{
+ border-radius:25px!important;background:#11252d!important;
+ border:1px solid rgba(var(--op-card-electric-rgb,57,231,255),.58)!important;
+ box-shadow:0 12px 35px #0007,inset 0 1px 0 #ffffff26!important;
+}
+html body #op22AppCardOverlay .op22-card .op22-face::after{
+ inset:6px!important;border-radius:19px!important;border:1px solid rgba(201,235,237,.18)!important;
+}
+html body #op22AppCardOverlay .op22-card .op22-front-photo{
+ background:var(--op83-mineral) center/cover no-repeat!important;
+}
+html body #op22AppCardOverlay .op22-card .op22-front-photo>img.op-app-main-card-photo{
+ background:transparent!important;object-fit:contain!important;
+ filter:brightness(.98) contrast(1.02) saturate(.98)!important;transform:none!important;
+}
+html body #op22AppCardOverlay .op22-card .op22-photo-filter{
+ background:linear-gradient(180deg,rgba(6,16,23,.36),transparent 30%,transparent 48%,rgba(8,21,28,.76) 78%,#08151d 100%)!important;
+ box-shadow:none!important;
+}
+html body #op22AppCardOverlay .op22-card .op22-code{
+ background:#0a1c24c4!important;border:1px solid #b0dce05c!important;box-shadow:none!important;border-radius:9px!important;
+}
+html body #op22AppCardOverlay .op22-card .op222-kicker{color:var(--op-card-electric,#8de8eb)!important}
+html body #op22AppCardOverlay .op22-card .op22-front h2{color:#f6faf8!important;text-shadow:0 2px 6px #000!important;letter-spacing:-.02em!important}
+html body #op22AppCardOverlay .op22-card .op222-meta-line{color:#c8dde0!important;border-color:#bdd8dd44!important}
+html body #op22AppCardOverlay .op22-card .op-app-electric-layer{
+ inset:7px;animation:none!important;opacity:.8!important;background:none!important;
+ border-color:rgba(var(--op-card-electric-rgb,57,231,255),.18)!important;box-shadow:none!important;
+}
+html body #op22AppCardOverlay .op22-card .op-app-electric-layer::before,
+html body #op22AppCardOverlay .op22-card .op-app-electric-layer::after{width:24px;height:24px;filter:none!important;border-width:2px!important}
+html body #op22AppCardOverlay .op22-card .op-app-modern-back{
+ background:var(--op83-mineral) center/cover no-repeat!important;
+ color:#f1f8f8!important;
+ border:1px solid rgba(var(--op-card-electric-rgb,57,231,255),.58)!important;
+ box-shadow:0 12px 35px #0007,inset 0 1px 0 #ffffff26!important;
+}
+html body #op22AppCardOverlay .op22-card .op-app-modern-back :is(.op-app-back-section,.op22-step){
+ background:linear-gradient(145deg,#24373d,#13252d)!important;color:#eef6f6!important;
+ border:1px solid rgba(165,211,217,.24)!important;border-radius:11px!important;
+ box-shadow:0 4px 9px #0003,inset 0 1px 0 #ffffff0d!important;
+}
+html body #op22AppCardOverlay .op22-card .op-app-modern-back :is(.op-app-back-section-title,.op22-step h3){
+ color:var(--op-card-electric,#83e6e9)!important;letter-spacing:.035em!important;font-weight:850!important;
+}
+html body #op22AppCardOverlay .op22-card .op-app-modern-back .op22-step p{color:#eaf2f3!important}
+html body #op22AppCardOverlay .op22-card .op-app-modern-back :is(.op-app-step-photo,.op22-step-photo){
+ border:1px solid #a7ced363!important;border-radius:8px!important;box-shadow:none!important;
+}
+html body #op22AppCardOverlay .op22-card .op22-back-chip{background:#13262e!important;border-color:#a7ced349!important}
+html body #op22AppCardOverlay .op22-card .op22-flip{background:#17343b!important;border-color:#a6d9dc70!important;box-shadow:none!important}
+/* APP83 — Profil indépendant : menu intégré au flux de la page, sans dialog. */
+html body #profile :is(#opProfilePage83,#opProfileFooter83){display:block;width:100%;min-width:0}
+html body #profile :is(#opProfilePage83,#opProfileFooter83) .op-profile-content83{padding:0!important;margin:0!important;background:none!important;border:0!important;display:grid;gap:7px}
+html body #profile :is(#opProfilePage83,#opProfileFooter83) .op-profile-content83 h2:not(.op-profile-detail-head83 h2){
+ margin:8px 3px 1px;font-size:11px;letter-spacing:.1em;color:#a8bec3;text-transform:uppercase;font-weight:750;
+}
+html body #profile :is(#opProfilePage83,#opProfileFooter83) .op-profile-identity83{
+ display:grid;grid-template-columns:42px minmax(0,1fr);align-items:center;gap:11px;margin:0 0 3px;
+ padding:12px;border:1px solid var(--op83-line);border-radius:16px;background:var(--op83-glass);overflow-wrap:anywhere;
+}
+html body #profile :is(#opProfilePage83,#opProfileFooter83) .op-profile-avatar83{
+ display:grid;place-items:center;width:42px;height:42px;border-radius:14px;
+ font-size:21px;font-weight:850;color:#9be7e9;background:#123d46;border:1px solid #86dfe36a;
+}
+html body #profile :is(#opProfilePage83,#opProfileFooter83) .op-profile-identity83 strong{display:block;color:#f2f8f9;font-size:15px}
+html body #profile :is(#opProfilePage83,#opProfileFooter83) .op-profile-identity83 small{display:block;margin-top:3px;color:#b1c7ce;font-size:12px}
+html body #profile :is(#opProfilePage83,#opProfileFooter83) .op46-row{
+ display:grid!important;grid-template-columns:34px minmax(0,1fr) 15px;grid-template-rows:auto auto;
+ gap:3px 10px;align-items:center;text-align:left;width:100%;min-height:53px;margin:0!important;padding:9px 11px!important;
+ color:#edf7f6!important;border:1px solid var(--op83-line)!important;border-radius:14px!important;
+ background:var(--op83-glass)!important;box-shadow:0 4px 10px #0003,inset 0 1px 0 #ffffff0b;
+}
+html body #profile :is(#opProfilePage83,#opProfileFooter83) .op47-icon{
+ grid-column:1;grid-row:1/span 2;display:grid;place-items:center;width:32px;height:32px;
+ color:#91e4e7;background:#18404a;border:1px solid #78c6cd45;border-radius:11px;font-size:19px;line-height:1;
+}
+html body #profile :is(#opProfilePage83,#opProfileFooter83) .op46-row strong{
+ grid-column:2;grid-row:1;color:#eef7f7;font-size:13.5px;line-height:1.2;font-weight:750;overflow-wrap:anywhere;
+}
+html body #profile :is(#opProfilePage83,#opProfileFooter83) .op46-row small{
+ grid-column:2;grid-row:2;margin:0;color:#aabfc5;font-size:11px;line-height:1.2;overflow-wrap:anywhere;
+}
+html body #profile :is(#opProfilePage83,#opProfileFooter83) .op47-chevron{grid-column:3;grid-row:1/span 2;color:#86c0c6;font-size:22px;text-align:right}
+html body #profile :is(#opProfilePage83,#opProfileFooter83) .op46-row[data-account-exit] strong{color:#e5b7b7}
+html body #profile :is(#opProfilePage83,#opProfileFooter83) .op46-row[data-account-exit] .op47-icon{color:#e5b7b7;background:#432b30;border-color:#d9949440}
+html body #profile :is(#opProfilePage83,#opProfileFooter83) .op46-row:focus-visible{outline:2px solid #93eded;outline-offset:2px}
+html body #profile :is(#opProfilePage83,#opProfileFooter83) .op-profile-detail-head83{display:grid;align-items:center;grid-template-columns:max-content minmax(0,1fr);gap:10px;margin-bottom:5px}
+html body #profile :is(#opProfilePage83,#opProfileFooter83) .op-profile-detail-head83 h2{margin:0;color:#f0f8f8;font-size:19px;line-height:1.2}
+html body #profile :is(#opProfilePage83,#opProfileFooter83) .op-profile-detail-head83 button{
+ color:#d5edf0;background:#142b34;border:1px solid #85c6cb59;padding:10px 12px;min-height:44px;font-size:13px;font-weight:750;
+}
+html body #profile :is(#opProfilePage83,#opProfileFooter83) form{
+ padding:13px;border:1px solid var(--op83-line);border-radius:18px;background:var(--op83-glass);margin:0;
+}
+html body #profile :is(#opProfilePage83,#opProfileFooter83) form label{display:block;margin:10px 0;color:#c9dcdf;font-size:13px}
+html body #profile :is(#opProfilePage83,#opProfileFooter83) form input:not([type=checkbox]){background:#091b23;border:1px solid #a5d7dd4d;border-radius:10px;color:#f4fbfb}
+html body #profile :is(#opProfilePage83,#opProfileFooter83) form button{width:100%;min-height:44px;color:#07232a;background:linear-gradient(135deg,#8de6e7,#49bbc3);font-weight:800}
+html body #profile :is(#opProfilePage83,#opProfileFooter83) .op46-check{padding:11px;border:1px solid var(--op83-line);border-radius:12px;background:var(--op83-glass);margin:0}
+html body #profile :is(#opProfilePage83,#opProfileFooter83) .op46-data{padding:14px;border:1px solid var(--op83-line);border-radius:14px;background:var(--op83-glass);margin:0}
+html body #profile :is(#opProfilePage83,#opProfileFooter83) .op46-status{margin:0;font-size:13px;line-height:1.3}
+html body #profile :is(#opProfilePage83,#opProfileFooter83) .op46-status:empty{display:none!important}
+html body #profile :is(#opProfilePage83,#opProfileFooter83) .op-profile-content83>p{margin:0;font-size:13px;color:#d0e3e5;line-height:1.5}
+html body #profile #opVersionCard[hidden]{display:none!important}
+/* Le bouton natif de secours reste disponible si la page de profil n'est pas chargée. */
+html body #profile[data-op-profile-bound83="1"] #authV18Logout{display:none!important}
+@media(max-width:350px){
+ html body #seenCollections .collection-grid .collection-card{grid-template-columns:48px minmax(0,1fr) 48px;padding:10px}
+ html body #seenCards #seenCardGrid .play-card .card-front{padding:8px}
+ html body #seenCards #seenCardGrid .play-card .card-title{font-size:12px}
+ html body #profile :is(#opProfilePage83,#opProfileFooter83) .op46-row{padding:8px 9px!important}
+}
+
+
+html body #profile #opProfileFooter83{margin-top:11px}
+html body #profile #opProfileFooter83[hidden]{display:none!important}
+</style>
 </head>
 <body>
 
@@ -8303,7 +8504,7 @@ assets/icons/icon-profil.webp
 </section>
 
 <section id="favorites" class="screen"><header class="top"><button class="icon round" onclick="go('home')">‹</button><div class="brand"><h1 class="logo">Favoris</h1><p class="subtitle">Techniques sauvegardées</p></div><button class="icon">♡</button></header><div class="empty">Aucun favori pour l’instant.</div></section>
-<section id="profile" class="screen"><header class="top"><button class="icon round" onclick="go('home')">‹</button><div class="brand"><h1 class="logo">Profil</h1><p class="subtitle">Compte étudiant</p></div><button class="icon">⚙</button></header><article class="profile"><div>RA</div><h2>Étudiant Ostéo Pratik</h2><p>Parcours structurel et énergie musculaire</p></article>
+<section id="profile" class="screen" data-op-profile-view83="root"><header class="top"><button class="icon round" onclick="go('home')">‹</button><div class="brand"><h1 class="logo">Mon profil</h1><p class="subtitle">Compte et préférences</p></div><span aria-hidden="true"></span></header><div id="opProfilePage83"></div>
 <article id="opVersionCard" class="op-version-card" aria-labelledby="opVersionTitle">
   <div class="op-version-heading">
     <span class="op-version-icon" aria-hidden="true">↻</span>
@@ -8318,6 +8519,7 @@ assets/icons/icon-profil.webp
   <button id="opVersionRefresh" type="button" class="op-version-secondary">Actualiser l’application</button>
   <p class="op-version-note">Vos acquis, favoris et votre compte sont conservés.</p>
 </article>
+<div id="opProfileFooter83"></div>
 </section>
 
 

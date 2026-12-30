@@ -129,10 +129,36 @@
   function applyPreferences46(){const p=preferences46();document.documentElement.classList.toggle('op-reduce-motion46',p.reduceMotion===true);document.documentElement.style.setProperty('--op-reading46',p.largeText?'18px':'16px');}
   function navigateLogin46(){const d=$('opSettingsDialog45');if(d?.open)d.close();if(typeof window.go==='function')window.go('login');}
   let menuMode49='settings';
+  /* APP83 : le profil est un écran normal, et ses rubriques restent dans cet écran. */
+  function profileShell83(title){
+    const screen=$('profile'),mount=$('opProfilePage83'),version=$('opVersionCard'),footer=$('opProfileFooter83');
+    if(!screen||!mount)throw Error('Écran Mon profil indisponible.');
+    const root=title==='Mon profil';
+    screen.dataset.opProfileView83=root?'root':'detail';
+    if(version)version.hidden=!root;
+    if(footer){footer.replaceChildren();footer.hidden=!root;}
+    const wrap=node('article',null,'op-content-page op-profile-content83');
+    if(root){
+      wrap.classList.add('op-profile-root83');
+      const session=window.OSTEO_AUTH?.getSession?.();
+      const email=session?.user?.email;
+      if(email){
+        const identity=node('div',null,'op-profile-identity83'),avatar=node('span',(email.trim()[0]||'P').toUpperCase(),'op-profile-avatar83'),copy=node('div');
+        avatar.setAttribute('aria-hidden','true');
+        copy.append(node('strong','Compte connecté'),node('small',email));
+        identity.append(avatar,copy);wrap.append(identity);
+      }
+    }else{
+      const head=node('div',null,'op-profile-detail-head83'),back=node('button','← Profil','op-content-close'),h=node('h2',title);
+      back.type='button';back.onclick=openProfile49;head.append(back,h);wrap.append(head);
+    }
+    mount.replaceChildren(wrap);screen.scrollTop=0;return wrap;
+  }
   function openCurrentMenu49(){if(menuMode49==='profile')openProfile49();else openSettings();}
   function settingsShell46(title){
+    if(menuMode49==='profile')return profileShell83(title);
     let dialog=$('opSettingsDialog45');
-    if(!dialog){dialog=node('dialog');dialog.id='opSettingsDialog45';document.body.appendChild(dialog);dialog.addEventListener('close',()=>{++settingsRun46;dialog.replaceChildren();document.documentElement.classList.remove('op-settings-open47');document.querySelectorAll('[data-op-settings45],[data-op-profile49]').forEach(b=>b.setAttribute('aria-expanded','false'));});dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();});}
+    if(!dialog){dialog=node('dialog');dialog.id='opSettingsDialog45';document.body.appendChild(dialog);dialog.addEventListener('close',()=>{if(menuMode49!=='profile')++settingsRun46;dialog.replaceChildren();document.documentElement.classList.remove('op-settings-open47');document.querySelectorAll('[data-op-settings45]').forEach(b=>b.setAttribute('aria-expanded','false'));});dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();});}
     const root=title==='Réglages'||title==='Mon profil';
     dialog.setAttribute('aria-labelledby','opSettingsTitle45');dialog.dataset.menuMode49=menuMode49;
     const wrap=node('article',null,'op-content-page'),head=node('div',null,'op46-head'),back=node('button',root?'×':menuMode49==='profile'?'← Profil':'← Réglages','op-content-close'),h=node('h1',title);
@@ -197,7 +223,7 @@
       form.onsubmit=async e=>{e.preventDefault();if(confirmation.value.trim()!=='SUPPRIMER'){status.textContent='Saisissez exactement SUPPRIMER.';return;}send.disabled=true;try{const active=await session46();if(active.user.id!==user.id)throw Error('Session modifiée. Recommencez.');const {error}=await c.from('osteo_account_requests').insert({user_id:user.id,kind:'delete_account'});if(error)throw Error('Demande non enregistrée ou déjà existante. Rouvrez cette rubrique pour vérifier.');if(run===settingsRun46){form.remove();status.textContent='Demande enregistrée. Elle est visible dans le back-office pour traitement.';}}catch(e){if(run===settingsRun46)status.textContent=e.message;send.disabled=false;}};
     }catch(e){if(run===settingsRun46)status.textContent=e.message;}
   }
-  async function logout46(button){button.disabled=true;try{const {c}=await session46();const {error}=await c.auth.signOut();if(error)throw error;$('opSettingsDialog45')?.close();if(typeof window.go==='function')window.go('welcome');}catch(e){button.disabled=false;const s=$('op46MenuStatus');if(s)s.textContent='Déconnexion impossible. Vérifiez votre connexion et réessayez.';}}
+  async function logout46(button){button.disabled=true;try{const {c}=await session46();const {error}=await c.auth.signOut();if(error)throw error;const dialog=$('opSettingsDialog45');if(dialog?.open)dialog.close();if(typeof window.go==='function')window.go('welcome');}catch(e){button.disabled=false;const s=$('op46MenuStatus');if(s)s.textContent='Déconnexion impossible. Vérifiez votre connexion et réessayez.';}}
   function openSettings(){
     menuMode49='settings';++settingsRun46;const wrap=settingsShell46('Réglages');
     settingButton46(wrap,'Préférences','Langue, affichage et animations',prefs46);
@@ -205,37 +231,54 @@
     for(const slug of ['about','cgu','privacy'])settingButton46(wrap,defaults[slug].title,'Consulter',()=>{$('opSettingsDialog45').close();openPage(slug,true);});
   }
   function openProfile49(){
+    const screen=$('profile');if(!screen)return;
+    const dialog=$('opSettingsDialog45');if(dialog?.open)dialog.close();
+    if(!screen.classList.contains('active')&&typeof window.go==='function')window.go('profile');
+    if(!screen.classList.contains('active'))return;
     menuMode49='profile';++settingsRun46;const wrap=settingsShell46('Mon profil');
     settingButton46(wrap,'Mon compte','Mes informations personnelles',account46);
     settingButton46(wrap,'Modifier mon mot de passe','Sécuriser mon compte',password46);
     settingButton46(wrap,'Mon abonnement','Formule, statut et échéance',subscription46);
-    wrap.append(node('h2','Informations'));
-    settingButton46(wrap,'Conditions générales d’utilisation','Consulter la version bêta acceptée',()=>{$('opSettingsDialog45')?.close();openPage('cgu');});
-    wrap.append(node('h2','Compte'));
-    settingButton46(wrap,'Suppression du compte','Enregistrer une demande de suppression',deletion46);
-    const logout=settingButton46(wrap,'Se déconnecter','Fermer votre session',()=>logout46(logout));
-    const status=status46(wrap);status.id='op46MenuStatus';
-    if(!window.OSTEO_AUTH?.isAuthenticated?.())settingButton46(wrap,'Se connecter','Accéder à votre compte',navigateLogin46);
+    settingButton46(wrap,'Préférences','Langue, affichage et animations',prefs46);
+    const footer=node('article',null,'op-content-page op-profile-content83');
+    ($('opProfileFooter83')||wrap).append(footer);
+    footer.append(node('h2','Informations'));
+    settingButton46(footer,'Conditions générales d’utilisation','Consulter la version bêta acceptée',()=>openPage('cgu'));
+    settingButton46(footer,'Confidentialité','Consulter',()=>openPage('privacy'));
+    footer.append(node('h2','Compte'));
+    settingButton46(footer,'Suppression du compte','Enregistrer une demande de suppression',deletion46);
+    const logout=settingButton46(footer,'Se déconnecter','Fermer votre session',()=>logout46(logout));
+    const status=status46(footer);status.id='op46MenuStatus';
+    if(!window.OSTEO_AUTH?.isAuthenticated?.())settingButton46(footer,'Se connecter','Accéder à votre compte',navigateLogin46);
   }
   function watchSession46(){
     if(/backoffice\.html$/i.test(location.pathname))return;
     let bound=false;
     function attach(){const c=window.OSTEO_APP_AUTH_CLIENT;if(bound||!c)return;bound=true;let previous=window.OSTEO_AUTH?.getSession?.()?.user?.id||null;
-      c.auth.onAuthStateChange((_event,session)=>{const id=session?.user?.id||null;if(id!==previous){previous=id;++settingsRun46;setTimeout(()=>{const d=$('opSettingsDialog45');if(d?.open)openCurrentMenu49();else d?.replaceChildren();},0);}});
+      c.auth.onAuthStateChange((_event,session)=>{const id=session?.user?.id||null;if(id!==previous){previous=id;++settingsRun46;setTimeout(()=>{const d=$('opSettingsDialog45');if(d?.open)openCurrentMenu49();else if($('profile')?.classList.contains('active'))openProfile49();else d?.replaceChildren();},0);}});
     }
     attach();const timer=setInterval(()=>{attach();if(bound)clearInterval(timer);},500);setTimeout(()=>clearInterval(timer),30000);
   }
   function app(){
     function install(){
       document.querySelectorAll('#home > .op-content-links,#profile > .op-content-links').forEach(n=>n.remove());
-      const profileLaunchers=[...document.querySelectorAll('[data-target="profile"]')];
       const profileScreen=$('profile');
-      if(profileScreen && !$('opProfileEntry49')){
-        const entry=node('button','Gérer mon profil','op46-row');entry.id='opProfileEntry49';entry.type='button';profileScreen.appendChild(entry);profileLaunchers.push(entry);
-      }else if($('opProfileEntry49'))profileLaunchers.push($('opProfileEntry49'));
-      for(const button of profileLaunchers){
-        if(button.dataset.opProfile49)continue;button.dataset.opProfile49='1';button.removeAttribute('onclick');button.type='button';
-        button.onclick=()=>openProfile49();button.setAttribute('aria-label','Mon profil');button.setAttribute('aria-haspopup','dialog');button.setAttribute('aria-controls','opSettingsDialog45');button.setAttribute('aria-expanded','false');
+      if(profileScreen&&$('opProfilePage83')&&!profileScreen.dataset.opProfileBound83){
+        profileScreen.dataset.opProfileBound83='1';
+        let wasActive=false;
+        const sync=()=>{
+          const active=profileScreen.classList.contains('active');
+          if(active&&!wasActive&&!$('opProfilePage83').firstElementChild)openProfile49();
+          if(!active&&wasActive){++settingsRun46;$('opProfilePage83').replaceChildren();$('opProfileFooter83')?.replaceChildren();profileScreen.dataset.opProfileView83='root';const version=$('opVersionCard');if(version)version.hidden=false;}
+          wasActive=active;
+        };
+        new MutationObserver(sync).observe(profileScreen,{attributes:true,attributeFilter:['class']});
+        sync();
+      }
+      for(const button of document.querySelectorAll('[data-target="profile"]')){
+        if(button.dataset.opProfileNav83)continue;button.dataset.opProfileNav83='1';
+        button.removeAttribute('onclick');button.type='button';button.onclick=openProfile49;
+        button.setAttribute('aria-label','Mon profil');button.removeAttribute('aria-haspopup');button.removeAttribute('aria-expanded');button.removeAttribute('data-op-profile49');button.setAttribute('aria-controls','profile');
       }
       const backoffice=document.querySelector('#home .home-top .home-notifications');
       if(backoffice && backoffice.dataset.opBackoffice48!=='1'){
@@ -244,7 +287,7 @@
         backoffice.setAttribute('aria-label','Ouvrir le back-office');backoffice.title='Back-office';
         backoffice.onclick=()=>{window.location.href=new URL('backoffice.html',window.location.href).href;};
       }
-      const launchers=[document.querySelector('#home .home-settings'),document.querySelector('#profile > header > button.icon:last-child')].filter(Boolean);
+      const launchers=[document.querySelector('#home .home-settings')].filter(Boolean);
       for(const button of launchers){
         if(button.dataset.opSettings45)continue;
         button.dataset.opSettings45='1';button.removeAttribute('onclick');button.onclick=openSettings;button.type='button';
