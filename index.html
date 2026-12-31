@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="osteo-pratik-version" content="83">
+<meta name="osteo-pratik-version" content="84">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!-- APP74 : accueil rapide et ajusté ; menus APP73 et audit APP72 conservés -->
 <link rel="preload" as="image" type="image/webp" href="osteo-mineral-bg.webp?v=71" fetchpriority="high">
@@ -19083,6 +19083,8 @@ let currentBack = "rachis";
 let currentFilters = null;
 
 function go(id){
+  let op84Transition=null;
+  try{op84Transition=window.OSTEO_VIDEO_TRANSITION_APP84?.before(id);}catch(_){}
   document.body.classList.toggle("onboarding-open", ["welcome","signup"].includes(id));
 
   document.querySelectorAll(".screen").forEach(s=>{
@@ -19094,6 +19096,7 @@ function go(id){
     const active=t===id || (t==="zones"&&["zones","rachis","techniques","player"].includes(id)) || (t==="revision"&&["revision","revisionWheel","revisionCard","seenCollections","seenCards"].includes(id)) || (t==="home"&&["quiz","progress","videoMap","rachisMenu","msupMenu","minfMenu","bassinMenu"].includes(id));
     b.classList.toggle("active",active);
   });
+  try{window.OSTEO_VIDEO_TRANSITION_APP84?.after(op84Transition);}catch(_){}
 }
 
 function toast(message){
@@ -34551,5 +34554,240 @@ html body main.app > #home.screen:not(.active) > .home-orbit > .center-button.op
   visibility:hidden !important;pointer-events:none !important;
 }
 </style>
+<style id="app84-video-transition">
+/* APP84 — Transition anatomique : les deux panneaux restent visibles uniquement
+   pendant l'effet. L'état .active et l'historique restent gérés par go(). */
+html body main.app > :is(#videoMap,#rachisMenu,#msupMenu,#minfMenu,#bassinMenu).screen.op84-morph-layer{
+  visibility:visible!important;
+  opacity:var(--op84-opacity,1)!important;
+  transform:none!important;
+  transition:none!important;
+  pointer-events:none!important;
+  z-index:5!important;
+}
+html body main.app > :is(#videoMap,#rachisMenu,#msupMenu,#minfMenu,#bassinMenu).screen.op84-morph-layer.op84-morph-target{z-index:6!important;}
+html body main.app .op84-morph-art img{visibility:hidden!important;}
+html body main.app > #op84MorphCanvas{
+  position:absolute;inset:0;width:100%;height:100%;z-index:8;pointer-events:none;
+  display:none; background:transparent!important;
+}
+html body main.app > #op84MorphCanvas.op84-visible{display:block;}
+@media (prefers-reduced-motion: reduce){
+  html body main.app > #op84MorphCanvas{display:none!important;}
+}
+/* Le menu vidéo occupe la même surface sur les petits écrans.
+   Positions proportionnelles, sans modifier les illustrations ni les intitulés. */
+html body main.app #videoMap .video-zone-person{
+ left:34%!important;top:50%!important;width:62%!important;height:97%!important;
+ transform:translate(-50%,-50%)!important;border:0!important;background:transparent!important;
+ box-shadow:none!important;opacity:1!important;filter:none!important;
+}
+html body main.app #videoMap .video-zone-person img{
+ width:100%!important;height:100%!important;object-fit:contain!important;mix-blend-mode:normal!important;
+}
+html body main.app #videoMap .video-zone-card{
+ right:0!important;left:auto!important;width:54%!important;min-height:0!important;height:auto!important;
+ padding:8px 7px!important;display:grid!important;grid-template-columns:clamp(28px,9vw,40px) minmax(0,1fr) 10px!important;
+ align-items:center!important;gap:6px!important;transform:translateY(-50%)!important;border-radius:17px!important;
+}
+html body main.app #videoMap .video-zone-card strong{font-size:clamp(12px,3.8vw,15px)!important;line-height:1.13!important;white-space:normal!important;}
+html body main.app #videoMap .video-zone-card small{font-size:clamp(9px,2.4vw,11px)!important;line-height:1.15!important;white-space:normal!important}
+html body main.app #videoMap .video-zone-card .zone-card-icon{height:clamp(28px,9vw,40px)!important;width:clamp(28px,9vw,40px)!important;}
+html body main.app #videoMap .video-zone-card.card-rachis{top:17%!important}
+html body main.app #videoMap .video-zone-card.card-msup{top:38%!important}
+html body main.app #videoMap .video-zone-card.card-bassin{top:59%!important}
+html body main.app #videoMap .video-zone-card.card-minf{top:80%!important}
+html body main.app #videoMap .video-hotspot-dot,html body main.app #videoMap .video-link{display:none!important}
+</style>
+<script id="app84-video-transition-script">
+/* APP84 — Dématérialisation et recomposition anatomique.
+   Aucun changement de route, de compte, de listes de techniques ni de lecteur.
+   L'appelant (go) effectue sa navigation habituelle, puis l'effet est dessiné. */
+(()=>{
+ 'use strict';
+ if(window.OSTEO_VIDEO_TRANSITION_APP84)return;
+ const app=document.querySelector('main.app');
+ if(!app)return;
+ const ids=['videoMap','rachisMenu','msupMenu','minfMenu','bassinMenu'],regions=new Set(ids.slice(1));
+ const colors={rachisMenu:[75,218,250],msupMenu:[173,112,255],minfMenu:[71,246,193],bassinMenu:[255,168,75]};
+ const screens=Object.fromEntries(ids.map(id=>[id,document.getElementById(id)]));
+ if(ids.some(id=>!screens[id]))return;
+ const arts=Object.fromEntries(ids.map(id=>[id,screens[id].querySelector('.video-zone-person,.rachis-side-image,.module-side-image')]));
+ if(ids.some(id=>!arts[id]?.querySelector('img')))return;
+ const imgs=Object.fromEntries(ids.map(id=>[id,arts[id].querySelector('img')]));
+ const canvas=document.createElement('canvas');
+ canvas.id='op84MorphCanvas';canvas.setAttribute('aria-hidden','true');
+ canvas.setAttribute('role','presentation');app.appendChild(canvas);
+ const ctx=canvas.getContext('2d',{alpha:true});if(!ctx){canvas.remove();return;}
+ const sampleCache=new Map();
+ let run=null,raf=0,watchdog=0;
+ const clamp=x=>Math.max(0,Math.min(1,x)),smooth=x=>{x=clamp(x);return x*x*(3-2*x);},ease=(x,a,b)=>smooth((x-a)/(b-a)),lerp=(a,b,t)=>a+(b-a)*t;
+ const seedRand=n=>{let s=n>>>0;return ()=>{s=(Math.imul(1664525,s)+1013904223)>>>0;return s/4294967296;}};
+ const active=()=>app.querySelector(':scope > .screen.active')?.id;
+ const imgReady=img=>img?.complete&&img.naturalWidth>0&&img.naturalHeight>0;
+ const reduced=()=>document.documentElement.classList.contains('op-reduce-motion46')||
+    (typeof window.matchMedia==='function'&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+ const pair=(from,to)=>(from==='videoMap'&&regions.has(to))||(to==='videoMap'&&regions.has(from));
+ function actualRect(img){
+  const r=img.getBoundingClientRect(),a=app.getBoundingClientRect(),fit=getComputedStyle(img).objectFit;
+  let w=r.width,h=r.height;
+  if(fit==='contain'||fit==='scale-down'||fit==='cover'){
+   let ratio=(fit==='cover'?Math.max:Math.min)(w/img.naturalWidth,h/img.naturalHeight);
+   if(fit==='scale-down')ratio=Math.min(ratio,1);
+   w=img.naturalWidth*ratio;h=img.naturalHeight*ratio;
+  }
+  return{x:r.left-a.left+(r.width-w)/2,y:r.top-a.top+(r.height-h)/2,w,h};
+ }
+ const valid=r=>r&&Number.isFinite(r.x)&&Number.isFinite(r.y)&&Number.isFinite(r.w)&&Number.isFinite(r.h)&&r.w>6&&r.h>6;
+ function sample(id){
+  const img=imgs[id],key=img.currentSrc||img.src,cached=sampleCache.get(id);
+  if(cached?.key===key)return cached.points;
+  if(!imgReady(img))return [];
+  const off=document.createElement('canvas'),s=off.getContext('2d',{willReadFrequently:true});if(!s)return [];
+  const ratio=Math.min(1,420/Math.max(img.naturalWidth,img.naturalHeight));
+  off.width=Math.max(1,Math.round(img.naturalWidth*ratio));off.height=Math.max(1,Math.round(img.naturalHeight*ratio));
+  s.drawImage(img,0,0,off.width,off.height);
+  const data=s.getImageData(0,0,off.width,off.height).data,r=seedRand(371+ids.indexOf(id)*19),points=[];
+  for(let y=1;y<off.height;y+=2)for(let x=1;x<off.width;x+=2){
+    const xx=Math.min(off.width-1,x+Math.floor(r()*2)),yy=Math.min(off.height-1,y+Math.floor(r()*2)),i=(yy*off.width+xx)*4;
+    const red=data[i],green=data[i+1],blue=data[i+2],a=data[i+3];
+    if(a<28||Math.max(red,green,blue)<24)continue;
+    if(r()>Math.min(.95,.16+Math.max(red,green,blue)/270)*a/255)continue;
+    points.push({x:xx/off.width,y:yy/off.height,c:[red,green,blue],order:r()});
+  }
+  points.sort((a,b)=>a.order-b.order);
+  const out=points.slice(0,2200).sort((a,b)=>Math.floor(a.y*26)-Math.floor(b.y*26)||a.x-b.x);
+  sampleCache.set(id,{key,points:out});
+  return out;
+ }
+ function pointPairs(from,to){
+  const pa=sample(from),pb=sample(to),cpus=navigator.hardwareConcurrency||6;
+  if(pa.length<50||pb.length<50)return [];
+  const n=Math.min(cpus<=4?1150:1850,Math.max(pa.length,pb.length)),r=seedRand(1484+ids.indexOf(to)*37),points=[];
+  for(let i=0;i<n;i++){
+   const src=pa[Math.floor(i*pa.length/n)],dst=pb[Math.floor(i*pb.length/n)];
+   points.push({src,dst,curve:(r()-.5)*95,dy:(r()-.5)*70,delay:r()*.15,size:.52+r()*1.34,twinkle:r()});
+  }
+  return points;
+ }
+ function finish(){
+  const m=run;run=null;
+  if(raf)cancelAnimationFrame(raf);raf=0;
+  if(watchdog)clearTimeout(watchdog);watchdog=0;
+  // Only transient classes and the custom property owned by this effect are touched.
+  for(const id of ids){
+   const el=screens[id];
+   el.classList.remove('op84-morph-layer','op84-morph-target');
+   el.style.removeProperty('--op84-opacity');
+   arts[id].classList.remove('op84-morph-art');
+  }
+  if(m?.inert){
+   for(const [el,previous] of m.inert)if(!previous)el.removeAttribute('inert');
+  }
+  canvas.classList.remove('op84-visible');
+  ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+ }
+ function before(to){
+  try{
+   if(run)finish();
+   const from=active();
+   if(!pair(from,to)||reduced()||document.hidden||app.clientHeight<480||!imgReady(imgs[from])||!imgReady(imgs[to]))return null;
+   // The old view is still active here; capture its actual anatomical image geometry.
+   const a=actualRect(imgs[from]);if(!valid(a))return null;
+   const points=pointPairs(from,to);if(!points.length)return null;
+   return{from,to,a,points};
+  }catch(_){try{finish();}catch(__){}return null;}
+ }
+ function drawImage(id,rect,opacity,scale=1){
+  if(opacity<.003)return;
+  ctx.globalAlpha=clamp(opacity);const w=rect.w*scale,h=rect.h*scale;
+  ctx.drawImage(imgs[id],rect.x+(rect.w-w)/2,rect.y+(rect.h-h)/2,w,h);
+ }
+ function anchor(id){return id==='rachisMenu'?[.50,.34]:id==='msupMenu'?[.50,.35]:id==='minfMenu'?[.50,.74]:[.50,.54];}
+ function frame(p){
+  const m=run;if(!m)return;
+  p=clamp(p);const {from,to,a,b,points,w,h,accent}=m;
+  ctx.clearRect(0,0,w,h);
+  screens[from].style.setProperty('--op84-opacity',(1-ease(p,0,.25)).toFixed(3));
+  screens[to].style.setProperty('--op84-opacity',ease(p,.58,.96).toFixed(3));
+  drawImage(from,a,1-ease(p,.09,.43),1+.018*ease(p,0,.25));
+  drawImage(to,b,ease(p,.52,.88),.97+.03*ease(p,.50,.95));
+  const forward=from==='videoMap',reg=anchor(forward?to:from),ar=forward?a:b;
+  const gl=forward?Math.sin(Math.PI*clamp(p/.48))*.32:Math.sin(Math.PI*clamp((p-.50)/.5))*.15;
+  if(gl>.003){
+   const gx=ar.x+ar.w*reg[0],gy=ar.y+ar.h*reg[1],radius=Math.max(26,ar.w*.36);
+   const g=ctx.createRadialGradient(gx,gy,0,gx,gy,radius);
+   g.addColorStop(0,'rgba('+accent.join(',')+','+gl+')');g.addColorStop(1,'rgba('+accent.join(',')+',0)');
+   ctx.globalAlpha=1;ctx.fillStyle=g;ctx.fillRect(gx-radius,gy-radius,radius*2,radius*2);
+  }
+  ctx.globalCompositeOperation='lighter';
+  const env=ease(p,.05,.27)*(1-ease(p,.68,.99));
+  if(env>.002)for(const v of points){
+   const t=ease(p,.16+v.delay,.74+v.delay*.45),arc=Math.sin(Math.PI*t);
+   const px=lerp(a.x+v.src.x*a.w,b.x+v.dst.x*b.w,t)+v.curve*arc+Math.sin(v.twinkle*14+p*5)*arc*5;
+   const py=lerp(a.y+v.src.y*a.h,b.y+v.dst.y*b.h,t)+v.dy*arc;
+   const alpha=env*(.36+.55*v.twinkle),tint=.42+arc*.16;
+   const c=v.src.c.map((q,i)=>Math.round(Math.min(255,lerp(lerp(q,v.dst.c[i],t),accent[i],tint)+38*arc)));
+   ctx.fillStyle='rgb('+c.join(',')+')';
+   const rad=v.size*(1+arc*.35);
+   ctx.globalAlpha=alpha*.26;ctx.beginPath();ctx.arc(px,py,rad*2.35,0,Math.PI*2);ctx.fill();
+   ctx.globalAlpha=alpha;ctx.beginPath();ctx.arc(px,py,rad,0,Math.PI*2);ctx.fill();
+  }
+  ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;
+ }
+ function after(token){
+  if(!token)return;
+  try{
+   const {from,to,a,points}=token;
+   if(active()!==to||reduced()||document.hidden)return;
+   const w=app.clientWidth,h=app.clientHeight,dpr=Math.min(1.75,window.devicePixelRatio||1);
+   run={from,to,a,points,w,h,accent:colors[to==='videoMap'?from:to],inert:[],b:null};
+   // Never assign .active: navigation, authentication and browser history keep their normal state.
+   for(const id of [from,to]){
+    const el=screens[id];
+    run.inert.push([el,el.hasAttribute('inert')]);
+    el.setAttribute('inert','');
+    el.style.setProperty('--op84-opacity',id===from?'1':'0');
+    el.classList.add('op84-morph-layer');if(id===to)el.classList.add('op84-morph-target');
+    arts[id].classList.add('op84-morph-art');
+   }
+   const b=actualRect(imgs[to]);if(!valid(b))return finish();run.b=b;
+   canvas.width=Math.max(1,Math.round(w*dpr));canvas.height=Math.max(1,Math.round(h*dpr));
+   ctx.setTransform(dpr,0,0,dpr,0,0);canvas.classList.add('op84-visible');
+   const start=performance.now(),duration=1250,currentRun=run;
+   frame(0);
+   function tick(now){
+    if(run!==currentRun)return;
+    try{
+     if(active()!==to||document.hidden||reduced())return finish();
+     const p=clamp((now-start)/duration);
+     // A late layout change (titles or statistics) may alter the image's final frame.
+     if(p>.60&&!currentRun.measured){const rect=actualRect(imgs[to]);if(valid(rect))currentRun.b=rect;currentRun.measured=true;}
+     if(p>=1)return finish();
+     frame(p);raf=requestAnimationFrame(tick);
+    }catch(_){finish();}
+   }
+   raf=requestAnimationFrame(tick);
+   watchdog=setTimeout(()=>{if(run===currentRun)finish();},duration+450);
+  }catch(_){try{finish();}catch(__){}}
+ }
+ // Drop the visual effect immediately when another navigation occurs or the viewport changes.
+ window.addEventListener('resize',()=>{if(run)finish();});
+ window.addEventListener('pagehide',()=>{if(run)finish();});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&run)finish();});
+ // Precompute samples at low priority; no network requests and no artificial loading time.
+ let warmIndex=0;
+ const warm=()=>{
+  if(warmIndex>=ids.length)return;
+  const id=ids[warmIndex++];
+  try{if(imgReady(imgs[id]))sample(id);else imgs[id].addEventListener('load',()=>{try{sample(id)}catch(_){}},{once:true});}catch(_){}
+  if(warmIndex<ids.length)scheduleWarm();
+ };
+ function scheduleWarm(){if(typeof window.requestIdleCallback==='function')window.requestIdleCallback(warm,{timeout:1600});else setTimeout(warm,180);}
+ scheduleWarm();
+ window.OSTEO_VIDEO_TRANSITION_APP84={version:'84.0',before,after,cancel:finish,get running(){return !!run;}};
+})();
+</script>
 </body>
 </html>
