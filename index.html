@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="osteo-pratik-version" content="84">
+<meta name="osteo-pratik-version" content="85">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!-- APP74 : accueil rapide et ajusté ; menus APP73 et audit APP72 conservés -->
 <link rel="preload" as="image" type="image/webp" href="osteo-mineral-bg.webp?v=71" fetchpriority="high">
@@ -7500,7 +7500,7 @@ assets/icons/icon-profil.webp
     <button class="orbit-card videos" onclick="go('videoMap')"><div class="orbit-icon home-icon-video">▶</div><strong><span class="main-word">Vidéos</span><span class="sub-word">des techniques</span></strong><em class="orbit-arrow">›</em></button>
     <button class="orbit-card revision" onclick="go('revision')"><div class="orbit-icon home-icon-revision">↻</div><strong><span class="main-word">Réviser</span></strong><em class="orbit-arrow">›</em></button>
     <button class="orbit-card quiz" onclick="go('quiz')"><div class="orbit-icon home-icon-acquis">✓</div><strong><span class="main-word">Tester</span><span class="sub-word">mes acquis</span></strong><em class="orbit-arrow">›</em></button>
-    <button class="orbit-card progress" onclick="go('progress')"><div class="orbit-icon home-icon-stats"><i></i><i></i><i></i></div><strong><span class="main-word">Stats</span><span class="sub-word">mes statistiques</span></strong><em class="orbit-arrow">›</em></button>
+    <button class="orbit-card progress" onclick="go('progress')"><div class="orbit-icon home-icon-stats"><i></i><i></i><i></i></div><strong><span class="main-word">Mon suivi</span></strong><em class="orbit-arrow">›</em></button>
     <button class="center-button op-home-trophy-centered" type="button" aria-label="Ouvrir mes trophées" title="Mes trophées" onclick="if(window.OSTEO_HOME_REWARDS83?.open){window.OSTEO_HOME_REWARDS83.open();}else{const entry=document.getElementById('opRewardsEntryApp43');if(entry){entry.click();}else if(window.OSTEO_REWARDS_APP43?.open){window.OSTEO_REWARDS_APP43.open();}else{toast('Les trophées se chargent…');}}"><svg class="op-home-trophy-icon82" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path fill="currentColor" d="M19 8h26v8h8v8c0 10-6 17-15 19v5h9v8H17v-8h9v-5C17 41 11 34 11 24v-8h8V8Zm0 16h-2c0 5 2 9 6 11-2-3-4-7-4-11Zm28 0c0 4-2 8-4 11 4-2 6-6 6-11h-2ZM25 14v10c0 8 3 13 7 13s7-5 7-13V14H25Z"/></svg></button>
   </section>
   <article id="lastPracticeCard" class="last-card last-practice-active" role="button" tabindex="0" onclick="openLastPractice()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLastPractice();}">
@@ -7592,7 +7592,7 @@ assets/icons/icon-profil.webp
     <div class="video-stats-head">
       <div class="pill-icon">#</div>
       <div>
-        <strong>Techniques par zone</strong>
+        <strong>Techniques disponibles par zone</strong>
         <small>Accès rapide au volume de contenu</small>
       </div>
     </div>
@@ -7690,7 +7690,7 @@ assets/icons/icon-profil.webp
     <div class="rachis-stats-head">
       <div class="pill-icon">#</div>
       <div>
-        <strong>Techniques par région</strong>
+        <strong>Techniques disponibles</strong>
         <small>Nombre de techniques disponibles dans chaque zone du rachis</small>
       </div>
     </div>
@@ -8173,9 +8173,9 @@ assets/icons/icon-profil.webp
       <span>/ 15</span>
     </div>
     <h2 id="quizResultTitle">Quiz terminé</h2>
-    <p id="quizResultText">Vos résultats seront envoyés dans la page Stats.</p>
+    <p id="quizResultText">Retrouvez vos résultats dans Mon suivi.</p>
     <button class="primary" onclick="restartGeneralQuiz()">Recommencer</button>
-    <button class="secondary" onclick="go('progress')">Voir mes stats</button>
+    <button class="secondary" onclick="go('progress')">Ouvrir mon suivi</button>
   </article>
 </section>
 
@@ -8191,19 +8191,42 @@ assets/icons/icon-profil.webp
       >
       <div class="brand-title-fallback">Ostéo <span>Pratik</span></div>
     </div>
-    <button class="icon" onclick="toast('Statistiques')">▥</button>
+    <span class="icon" aria-hidden="true">▥</span>
   </header>
 
-  <div class="stats-page-title">
-    <div>
-      <h1>Statistiques</h1>
-      <p>Votre progression en un coup d’œil</p>
-    </div>
-    <div class="stats-title-visual" aria-hidden="true">
-      <span></span>
-    </div>
+<div class="op85-followup" id="op85Followup">
+  <div class="op85-heading"><h1>Mon suivi</h1><p>Votre progression dans les techniques ostéopathiques.</p></div>
+  <nav class="op85-tabs" role="tablist" aria-label="Mon suivi">
+    <button type="button" class="op85-tab" role="tab" data-op85-view="global" aria-selected="true" aria-controls="op85Global">Synthèse</button>
+    <button type="button" class="op85-tab" role="tab" data-op85-view="techniques" aria-selected="false" aria-controls="op85Techniques">Techniques</button>
+    <button type="button" class="op85-tab" role="tab" data-op85-view="quiz" aria-selected="false" aria-controls="op85Quiz">Quiz</button>
+  </nav>
+  <div class="op85-panel op85-pending" id="op85Pending" aria-live="polite"><span class="op85-spinner" aria-hidden="true"></span><p id="op85Status">Chargement de votre suivi…</p><button class="op85-action" id="op85Retry" type="button" hidden>Réessayer</button></div>
+  <div class="op85-views" id="op85Views" hidden>
+    <section class="op85-view" id="op85Global" role="tabpanel" data-op85-panel="global">
+      <article class="op85-panel op85-hero">
+        <div class="op85-ring" id="op85CatalogRing" aria-label="Progression du catalogue" style="--pct:0%;--accent:var(--op85-cyan)"><div class="op85-ring-inner"><strong class="op85-ring-num" id="op85CatalogPercent">—</strong><small>du catalogue</small></div></div>
+        <div class="op85-hero-copy"><h2>Techniques visionnées</h2><p class="op85-metric"><strong id="op85Viewed">—</strong> <small id="op85CatalogTotal">/ —</small></p><p class="op85-muted">Vidéos distinctes regardées jusqu’au bout.</p><p class="op85-highlight" id="op85Remaining">— techniques à découvrir</p></div>
+      </article>
+      <article class="op85-panel op85-regions"><div class="op85-panel-head"><div><h2>Par région anatomique</h2><p class="op85-muted">Techniques visionnées / disponibles</p></div><button type="button" class="op85-link" data-op85-jump="techniques">Détails <span aria-hidden="true">›</span></button></div><div class="op85-zone-list" id="op85OverviewZones"></div></article>
+      <button class="op85-panel op85-last-quiz" type="button" data-op85-jump="quiz"><span class="op85-quiz-icon" aria-hidden="true">✓</span><span class="op85-quiz-info"><strong>Dernier quiz</strong><small id="op85QuizOverviewCaption">Aucun quiz enregistré</small></span><span class="op85-quiz-value" id="op85QuizOverviewScore">—</span><span class="op85-chevron" aria-hidden="true">›</span></button>
+      <p class="op85-footnote">Visionner n’est pas maîtriser. Le quiz mesure séparément les connaissances.</p>
+    </section>
+    <section class="op85-view" id="op85Techniques" role="tabpanel" data-op85-panel="techniques" hidden>
+      <article class="op85-panel op85-anatomy"><figure class="op85-anatomy-image"><img id="op85AnatomyImage" alt="Illustration anatomique d’Ostéo Pratik" decoding="async" loading="lazy"></figure><div class="op85-anatomy-content"><p class="op85-muted">Choisir une région</p><h2>Mon parcours</h2><div id="op85RegionChoices" class="op85-region-choices"></div></div></article>
+      <article class="op85-panel op85-region-stat"><div class="op85-panel-head"><div><h2 id="op85RegionName">Rachis</h2><p class="op85-muted">Techniques visionnées</p></div><strong class="op85-region-large" id="op85RegionPercent">—%</strong></div><div class="op85-track op85-region-track" id="op85RegionTrack" style="--zone:var(--op85-cyan);--w:0%"><i class="op85-fill"></i></div><div class="op85-split"><div><strong id="op85RegionSeen">—</strong><span>vidéos visionnées</span></div><div><strong id="op85RegionRemain">—</strong><span>à découvrir sur <b id="op85RegionTotal">—</b></span></div></div></article>
+      <article class="op85-panel op85-learning"><h2>Apprentissage</h2><p class="op85-muted">Pour la région sélectionnée</p><div class="op85-learning-grid"><div><strong id="op85RegionSheets">—</strong><span>Cartes consultées</span></div><div><strong id="op85RegionMastered">—</strong><span>Maîtrisées</span></div><div><strong id="op85RegionReview">—</strong><span>À revoir</span></div></div></article>
+      <p class="op85-footnote">Une technique visionnée ne compte qu’une fois.</p>
+    </section>
+    <section class="op85-view" id="op85Quiz" role="tabpanel" data-op85-panel="quiz" hidden>
+      <article class="op85-panel op85-quiz-hero"><h2>Dernier quiz</h2><p class="op85-muted" id="op85LatestQuizTitle">Aucun résultat enregistré</p><div class="op85-ring op85-quiz-ring" id="op85LatestQuizRing" style="--pct:0%;--accent:var(--op85-mint)"><div class="op85-ring-inner"><strong class="op85-ring-num" id="op85LatestQuizPercent">—</strong><small>de réussite</small></div></div><strong class="op85-quiz-total" id="op85LatestQuizScore">Aucun quiz terminé</strong><p class="op85-muted" id="op85LatestQuizDate"></p><button type="button" class="op85-action" id="op85StartQuiz">Ouvrir les quiz <span aria-hidden="true">›</span></button></article>
+      <article class="op85-panel op85-answer-card" id="op85AnswerCard" hidden><h2>Résultat détaillé</h2><p class="op85-muted">Répartition des réponses</p><div class="op85-answer-grid" id="op85Answers" role="img" aria-label="Répartition des réponses"></div><div class="op85-answer-legend"><span><i></i><b id="op85GoodCount">0</b> bonnes</span><span><i></i><b id="op85BadCount">0</b> incorrectes</span></div></article>
+      <article class="op85-panel op85-history"><div class="op85-panel-head"><div><h2>Évolution des scores</h2><p class="op85-muted" id="op85HistoryCaption">Historique réel des quiz</p></div><span class="op85-history-number" id="op85HistoryCount">—</span></div><div id="op85HistoryList" class="op85-history-list"></div></article>
+    </section>
   </div>
+</div>
 
+<div id="op85Legacy" hidden aria-hidden="true">
   <section class="stats-global-card">
     <div class="stats-card-head">
       <div class="stats-head-icon">↗</div>
@@ -8279,7 +8302,7 @@ assets/icons/icon-profil.webp
         <h2>Série</h2>
       </div>
       <div class="stats-streak">
-        <b>14</b>
+        <b>0</b>
         <div>
           <strong>jours actifs</strong>
           <p>Continuez comme ça !</p>
@@ -8338,22 +8361,15 @@ assets/icons/icon-profil.webp
           <line x1="0" y1="65" x2="320" y2="65"></line>
           <line x1="0" y1="100" x2="320" y2="100"></line>
           <line x1="0" y1="135" x2="320" y2="135"></line>
-          <polyline points="10,108 60,92 110,28 160,104 210,56 260,92 310,62"></polyline>
-          <circle cx="10" cy="108" r="5"></circle>
-          <circle cx="60" cy="92" r="5"></circle>
-          <circle cx="110" cy="28" r="5"></circle>
-          <circle cx="160" cy="104" r="5"></circle>
-          <circle cx="210" cy="56" r="5"></circle>
-          <circle cx="260" cy="92" r="5"></circle>
-          <circle cx="310" cy="62" r="5"></circle>
+          <polyline points=""></polyline>
         </svg>
-        <div class="stats-chart-labels"><span>04/06</span><span>05/06</span><span>06/06</span><span>07/06</span><span>08/06</span><span>09/06</span><span>10/06</span></div>
+        <div class="stats-chart-labels"></div>
       </div>
 
       <div class="stats-quiz-score">
-        <strong>76<span>%</span></strong>
+        <strong>—</strong>
         <p>taux de réussite moyen</p>
-        <em>↥ +12%<small>vs semaine précédente</small></em>
+        <em></em>
       </div>
     </div>
   </section>
@@ -8362,15 +8378,15 @@ assets/icons/icon-profil.webp
     <div class="pill-icon">↺</div>
     <div>
       <small>Votre dernière pratique</small>
-      <strong>Dysfonction facettaire des dorsales</strong>
-      <span>Rachis</span>
-      <div class="bar"><i style="width:58%"></i></div>
+      <strong>Aucune activité récente</strong>
+      <span></span>
+      <div class="bar"><i style="width:0%"></i></div>
     </div>
-    <b>128<small>points</small></b>
+    <b>—<small>score</small></b>
     <button onclick="go('revision')">›</button>
   </article>
+</div>
 </section>
-
 
 <section id="msupMenu" class="screen module-menu-screen">
   <header class="top">
@@ -8407,7 +8423,7 @@ assets/icons/icon-profil.webp
     </button>
   </section>
   <section class="module-stats-card">
-    <div class="module-stats-head"><div class="hash">#</div><div><strong>Techniques par région</strong><p>Retrouvez le volume de techniques de chaque zone du membre supérieur.</p></div></div>
+    <div class="module-stats-head"><div class="hash">#</div><div><strong>Techniques disponibles</strong><p>Retrouvez le volume de techniques de chaque zone du membre supérieur.</p></div></div>
     <div class="module-counts">
       <div class="module-count-pill purple-card"><b id="msupCountShoulder">7</b><span>Épaule</span></div>
       <div class="module-count-pill cyan-card"><b id="msupCountElbow">5</b><span>Coude</span></div>
@@ -8452,7 +8468,7 @@ assets/icons/icon-profil.webp
     </button>
   </section>
   <section class="module-stats-card">
-    <div class="module-stats-head"><div class="hash">#</div><div><strong>Techniques par région</strong><p>Retrouvez le volume de techniques de chaque zone du membre inférieur.</p></div></div>
+    <div class="module-stats-head"><div class="hash">#</div><div><strong>Techniques disponibles</strong><p>Retrouvez le volume de techniques de chaque zone du membre inférieur.</p></div></div>
     <div class="module-counts">
       <div class="module-count-pill purple-card"><b id="minfCountHip">8</b><span>Hanche</span></div>
       <div class="module-count-pill cyan-card"><b id="minfCountKnee">11</b><span>Genou</span></div>
@@ -8494,7 +8510,7 @@ assets/icons/icon-profil.webp
     </button>
   </section>
   <section class="module-stats-card">
-    <div class="module-stats-head"><div class="hash">#</div><div><strong>Techniques par région</strong><p>Retrouvez le volume de techniques de chaque zone du bassin.</p></div></div>
+    <div class="module-stats-head"><div class="hash">#</div><div><strong>Techniques disponibles</strong><p>Retrouvez le volume de techniques de chaque zone du bassin.</p></div></div>
     <div class="module-counts three">
       <div class="module-count-pill purple-card"><b id="bassinCountIlium">10</b><span>Sacro-iliaques</span></div>
       <div class="module-count-pill cyan-card"><b id="bassinCountSacrum">7</b><span>Sacrum</span></div>
@@ -33219,7 +33235,7 @@ if(!window.__osteoVimeoEventsPatched){
 }
 </style>
 
-<script src="backoffice-bridge.js?v=72-video-audit"></script>
+<script src="backoffice-bridge.js?v=85-mon-suivi"></script>
 <script src="revision-cards-v22_2-integration.js?v=22.2-app-81"></script>
 <!-- APP69 — habillage Minéral Premium uniquement -->
 <link rel="stylesheet" href="osteo-mineral-premium.css?v=71" />
@@ -34787,6 +34803,207 @@ html body main.app #videoMap .video-hotspot-dot,html body main.app #videoMap .vi
  function scheduleWarm(){if(typeof window.requestIdleCallback==='function')window.requestIdleCallback(warm,{timeout:1600});else setTimeout(warm,180);}
  scheduleWarm();
  window.OSTEO_VIDEO_TRANSITION_APP84={version:'84.0',before,after,cancel:finish,get running(){return !!run;}};
+})();
+</script>
+<style id="app85-mon-suivi-style">
+/* APP85 • Mon suivi. Les anciens nœuds de statistiques restent invisibles pour les récompenses. */
+html body main.app > #progress.stats-screen{padding:calc(10px + var(--safe-top)) 16px calc(88px + var(--safe-bottom)) !important;max-width:430px!important;overflow-y:auto!important;overflow-x:hidden!important;background:transparent!important;}
+html body main.app > #progress #op85Legacy,html body main.app > #progress #op85Legacy *,html body main.app > #progress .op-stats-group,html body main.app > #progress #opRewardsEntryApp43{display:none!important;visibility:hidden!important;pointer-events:none!important}
+html body main.app > #progress .op85-followup [hidden]{display:none!important;}
+html body main.app > #progress > .top{margin:0 0 9px!important;min-height:44px!important;height:44px!important;}
+html body main.app > #progress .op85-followup{--op85-cyan:#6fdbec;--op85-violet:#b8a2f0;--op85-orange:#f2b779;--op85-mint:#79d9be;--op85-muted:#b0c1c8;--op85-text:#f2f7f8;width:100%;min-width:0;display:block;color:var(--op85-text);font-family:inherit;}
+#progress .op85-followup h1,#progress .op85-followup h2,#progress .op85-followup p,#progress .op85-followup figure{margin:0;}
+#progress .op85-heading{margin:3px 1px 13px;}
+#progress .op85-heading h1{font-size:clamp(25px,7vw,32px);font-weight:750;line-height:1.04;letter-spacing:-.8px;color:#fff;}
+#progress .op85-heading p{margin-top:5px;font-size:12px;line-height:1.35;color:var(--op85-muted);}
+#progress .op85-tabs{display:grid;grid-template-columns:1.05fr 1fr .83fr;border:1px solid #5b778174;background:#0d191eac;border-radius:16px;padding:4px;gap:4px;margin:0 0 11px;}
+#progress .op85-tab{appearance:none;min-width:0;min-height:35px;border:0;border-radius:11px;background:transparent;box-shadow:none;padding:7px 3px;color:#b1c2c9;font:inherit;font-size:12px;font-weight:700;white-space:nowrap;cursor:pointer;}
+#progress .op85-tab[aria-selected="true"]{background:linear-gradient(145deg,#34545c,#233941);color:#e2fbfc;box-shadow:inset 0 0 0 1px #7cb2b859,0 3px 8px #0004;}
+#progress .op85-view{display:flex;flex-direction:column;gap:10px;min-width:0;}
+#progress .op85-panel{min-width:0;width:100%;border:1px solid rgba(126,161,171,.32);border-radius:20px;background:linear-gradient(152deg,rgba(43,61,67,.83),rgba(17,30,37,.92) 80%);box-shadow:0 10px 24px #0003,inset 0 1px 0 #e9ffff0b;overflow:hidden;}
+#progress .op85-followup h2{color:#f3f8f9;font-size:14px;font-weight:720;letter-spacing:-.15px;line-height:1.22;}
+#progress .op85-muted{font-size:11px;line-height:1.35;color:var(--op85-muted);font-weight:450;}
+#progress .op85-panel-head{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-bottom:11px;min-width:0;}
+#progress .op85-panel-head>div{min-width:0;}
+#progress .op85-panel-head .op85-muted{margin-top:3px;}
+#progress .op85-link{border:0;background:transparent;color:var(--op85-cyan);box-shadow:none;padding:5px 0;font:inherit;font-size:11px;font-weight:750;white-space:nowrap;cursor:pointer;}
+#progress .op85-link span{font-size:15px;line-height:1;}
+#progress .op85-hero{padding:13px 15px;min-height:137px;display:grid;grid-template-columns:114px minmax(0,1fr);align-items:center;gap:13px;}
+#progress .op85-ring{width:114px;aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--accent) 0%,var(--accent) var(--pct),#3b5059 var(--pct),#3b5059 100%);padding:7px;display:grid;place-items:center;box-shadow:0 0 20px #5fe7ff13;position:relative;flex:none;}
+#progress .op85-ring::after{content:"";position:absolute;inset:0;border:1px solid #c1e6e31b;border-radius:50%;pointer-events:none;}
+#progress .op85-ring-inner{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 50% 25%,#263d45,#122128 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:inset 0 0 18px #04191d70;}
+#progress .op85-ring-num{font-size:31px;font-weight:720;letter-spacing:-1.6px;line-height:1;font-variant-numeric:tabular-nums;color:#f5fbfb;white-space:nowrap;}
+#progress .op85-ring-num span{font-size:16px;color:#c6e7ea;margin-left:1px;letter-spacing:-.3px;}
+#progress .op85-ring-inner small{font-size:10px;color:#b0c4ca;margin-top:4px;}
+#progress .op85-hero-copy h2{font-size:13px;line-height:1.2;color:#deeaed;}
+#progress .op85-metric{font-size:30px;font-weight:740;letter-spacing:-1px;margin:5px 0 3px!important;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums;}
+#progress .op85-metric small{font-size:17px;font-weight:500;letter-spacing:-.4px;color:var(--op85-muted);}
+#progress .op85-highlight{font-size:11px;color:var(--op85-cyan);font-weight:650;margin-top:8px!important;line-height:1.2;}
+#progress .op85-regions{padding:13px 15px;}
+#progress .op85-zone-list{display:grid;gap:10px;}
+#progress .op85-zone-row{display:grid;grid-template-columns:minmax(0,1fr) 47px;column-gap:9px;row-gap:5px;align-items:center;}
+#progress .op85-zone-label{display:flex;align-items:center;gap:6px;min-width:0;color:#e5edef;font-size:12px;line-height:1.15;font-weight:650;}
+#progress .op85-zone-dot{display:block;width:7px;height:7px;background:var(--zone);border-radius:50%;flex:none;}
+#progress .op85-zone-value{font-size:11px;color:#d0dee2;text-align:right;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap;}
+#progress .op85-track{height:5px;border-radius:10px;background:#6478804b;overflow:hidden;}
+#progress .op85-fill{display:block;height:100%;width:var(--w);border-radius:10px;background:var(--zone);transition:width .25s ease;}
+#progress .op85-zone-percent{font-size:10px;text-align:right;color:var(--zone);font-weight:650;line-height:1;}
+#progress .op85-last-quiz{padding:12px 13px;display:flex;align-items:center;gap:10px;text-align:left;color:inherit;font:inherit;cursor:pointer;}
+#progress .op85-quiz-icon{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border:1px solid #9edbca58;background:#79d9be14;border-radius:13px;color:var(--op85-mint);font-size:22px;line-height:1;}
+#progress .op85-quiz-info{flex:1;min-width:0;}
+#progress .op85-quiz-info strong{display:block;font-size:13px;font-weight:750;line-height:1.2;}
+#progress .op85-quiz-info small{color:var(--op85-muted);font-size:11px;line-height:1.25;display:block;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#progress .op85-quiz-value{font-size:22px;font-weight:720;letter-spacing:-.4px;white-space:nowrap;font-variant-numeric:tabular-nums;}
+#progress .op85-quiz-value small{font-size:12px;font-weight:500;color:var(--op85-muted);}
+#progress .op85-chevron{color:#a1b7c1;font-size:21px;line-height:1;}
+#progress p.op85-footnote{font-size:10px;color:#aabdc6;text-align:center;line-height:1.4;margin:0 5px;padding:0;}
+#progress .op85-anatomy{padding:12px 13px;display:grid;grid-template-columns:100px minmax(0,1fr);gap:10px;align-items:center;}
+#progress .op85-anatomy-image{margin:0;width:100px;height:177px;display:grid;place-items:center;overflow:hidden;border-radius:14px;background:radial-gradient(ellipse at center,#7a99a41b,transparent 75%);}
+#progress .op85-anatomy-image img{width:100%;height:100%;object-fit:contain;display:block;}
+#progress .op85-anatomy-content{min-width:0;align-self:stretch;display:flex;flex-direction:column;justify-content:center;}
+#progress .op85-anatomy-content h2{font-size:18px;margin:3px 0 6px;}
+#progress .op85-region-choices{display:grid;gap:2px;}
+#progress .op85-region-choice{display:flex;min-width:0;align-items:center;gap:6px;min-height:31px;width:100%;padding:5px 6px;border-radius:8px;border:1px solid transparent;color:#c0d0d6;background:transparent;text-align:left;font:inherit;font-size:11px;font-weight:600;white-space:nowrap;cursor:pointer;box-shadow:none;}
+#progress .op85-region-choice .op85-region-name{overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0;}
+#progress .op85-region-choice b{font-size:10px;font-weight:650;color:var(--zone);}
+#progress .op85-region-choice[aria-pressed="true"]{background:#263c45;border-color:#7899a55e;color:#f1fafb;}
+#progress .op85-region-stat{padding:13px 15px;}
+#progress .op85-region-large{font-size:30px;letter-spacing:-.9px;line-height:1;font-weight:740;white-space:nowrap;}
+#progress .op85-region-track{height:7px;margin:0 0 10px;}
+#progress .op85-split{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+#progress .op85-split>div{background:#101f26ad;border:1px solid #647c8540;border-radius:13px;padding:9px 10px;min-width:0;}
+#progress .op85-split strong{font-size:23px;letter-spacing:-.4px;line-height:1;display:block;}
+#progress .op85-split span{display:block;font-size:11px;color:var(--op85-muted);margin-top:5px;line-height:1.2;}
+#progress .op85-learning{padding:12px 14px;}
+#progress .op85-learning>.op85-muted{margin-top:3px;}
+#progress .op85-learning-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:10px;}
+#progress .op85-learning-grid>div{background:#101f26ad;border:1px solid #647c8540;border-radius:12px;padding:9px 5px;text-align:center;}
+#progress .op85-learning-grid strong{display:block;font-size:22px;line-height:1;font-weight:720;color:var(--op85-cyan);}
+#progress .op85-learning-grid>div:nth-child(2) strong{color:var(--op85-mint);}
+#progress .op85-learning-grid>div:nth-child(3) strong{color:var(--op85-orange);}
+#progress .op85-learning-grid span{display:block;font-size:10px;line-height:1.16;color:var(--op85-muted);margin-top:5px;}
+#progress .op85-quiz-hero{text-align:center;padding:15px 15px 12px;}
+#progress .op85-quiz-hero h2{font-size:15px;}
+#progress .op85-quiz-hero>.op85-muted{margin-top:4px;overflow-wrap:anywhere;}
+#progress .op85-quiz-ring{width:119px;margin:11px auto;}
+#progress .op85-quiz-total{font-size:18px;font-weight:720;line-height:1.2;}
+#progress .op85-action{border:1px solid #77b9c15c;background:linear-gradient(145deg,#34545c,#203943);border-radius:11px;padding:9px 13px;font:inherit;font-size:12px;font-weight:700;color:#e1f8fb;cursor:pointer;box-shadow:none;}
+#progress .op85-quiz-hero .op85-action{margin-top:10px;}
+#progress .op85-answer-card{padding:12px 15px;}
+#progress .op85-answer-card>.op85-muted{margin-top:4px;}
+#progress .op85-answer-grid{display:flex;align-items:stretch;gap:4px;margin:11px 0 9px;height:15px;}
+#progress .op85-answer-grid i{display:block;flex:1;border-radius:4px;background:var(--op85-mint);min-width:0;}
+#progress .op85-answer-grid i.op85-wrong{background:#e8a96b;}
+#progress .op85-answer-legend{display:flex;justify-content:space-between;gap:7px;font-size:11px;color:#d0dfe4;}
+#progress .op85-answer-legend span{display:flex;align-items:center;gap:4px;}
+#progress .op85-answer-legend i{width:8px;height:8px;border-radius:50%;background:var(--op85-mint);}
+#progress .op85-answer-legend span:last-child i{background:var(--op85-orange);}
+#progress .op85-history{padding:12px 14px;}
+#progress .op85-history-number{color:var(--op85-cyan);font-size:14px;font-weight:730;white-space:nowrap;}
+#progress .op85-history-list{display:grid;gap:8px;}
+#progress .op85-history-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;align-items:center;}
+#progress .op85-history-row strong{font-size:11px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:650;color:#dce9ec;}
+#progress .op85-history-row b{font-size:11px;color:var(--op85-cyan);font-weight:650;white-space:nowrap;}
+#progress .op85-history-row .op85-history-date{font-size:10px;line-height:1.15;color:var(--op85-muted);}
+#progress .op85-history-row .op85-track{width:90px;max-width:100%;justify-self:end;}
+#progress .op85-pending{padding:28px 16px;text-align:center;color:var(--op85-muted);display:flex;flex-direction:column;align-items:center;gap:12px;font-size:13px;}
+#progress .op85-spinner{width:27px;height:27px;border:2px solid #92b8c139;border-top-color:var(--op85-cyan);border-radius:50%;animation:op85Spin .85s linear infinite;}
+#progress .op85-pending[data-state="error"] .op85-spinner{display:none;}
+@keyframes op85Spin{to{transform:rotate(360deg)}}
+#progress .op85-followup button:focus-visible{outline:2px solid var(--op85-cyan);outline-offset:2px;}
+html body main.app > #home.screen .orbit-card.progress .main-word{font-size:clamp(13px,3.8vw,16px)!important;white-space:nowrap!important;}
+html body main.app > #home.screen #homeCount{display:none!important;}
+@media (max-width:365px){#progress .op85-hero{grid-template-columns:96px minmax(0,1fr);gap:10px;padding:12px;}#progress .op85-ring{width:96px;}#progress .op85-ring-num{font-size:27px;}#progress .op85-metric{font-size:27px;}#progress .op85-regions{padding:12px;}#progress .op85-anatomy{grid-template-columns:82px minmax(0,1fr);gap:7px;}#progress .op85-anatomy-image{width:82px;height:166px;}#progress .op85-tab{font-size:11px;}}
+@media (max-height:700px){#progress .op85-heading{margin-bottom:9px;}#progress .op85-tabs{margin-bottom:8px;}#progress .op85-view{gap:8px;}#progress .op85-hero{min-height:116px;padding:10px 12px;}#progress .op85-ring{width:99px;}#progress .op85-hero{grid-template-columns:99px minmax(0,1fr);gap:10px;}#progress .op85-regions{padding:11px 12px;}#progress .op85-zone-list{gap:8px;}#progress .op85-anatomy-image{height:152px;}#progress .op85-quiz-hero{padding:12px;}}
+@media (prefers-reduced-motion:reduce){#progress .op85-followup *{animation:none!important;transition:none!important;}}
+html body main.app > #home.screen > #lastPracticeCard.last-card{grid-template-columns:36px minmax(0,1fr) 12px!important;}
+html body main.app > #home.screen #lastPracticeCard #homeCount{display:none!important;}
+</style>
+<script id="app85-mon-suivi-script">
+/* APP85 • Un seul tableau de bord, alimenté par l’état du compte Supabase V19. */
+(()=>{
+ 'use strict';
+ const screen=document.getElementById('progress'),root=document.getElementById('op85Followup');
+ if(!root||!screen)return;
+ const $=id=>document.getElementById(id);
+ const regions=[{name:'Rachis',color:'#6fdbec'},{name:'Membres supérieurs',color:'#b8a2f0'},{name:'Membres inférieurs',color:'#f2b779'},{name:'Bassin',color:'#79d9be'}];
+ const tabs=[...root.querySelectorAll('[data-op85-view]')],panels=[...root.querySelectorAll('[data-op85-panel]')];
+ const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const num=value=>Math.max(0,Math.floor(Number(value)||0));
+ const pct=(seen,total)=>total?Math.round(Math.min(1,Math.max(0,seen/total))*100):0;
+ let snapshot=null,activeRegion='Rachis',missingSince=0,lastHTMLSignature='',loadingTimer=0;
+ function setText(id,value){const el=$(id);if(el)el.textContent=String(value);}
+ function setPercent(id,value){const el=$(id);if(el)el.innerHTML=num(value)+'<span>%</span>';}
+ function setRing(id,n){$(id)?.style.setProperty('--pct',Math.max(0,Math.min(100,n))+'%');}
+ function selectView(id){
+  if(!['global','techniques','quiz'].includes(id))id='global';
+  tabs.forEach(el=>{el.setAttribute('aria-selected',String(el.dataset.op85View===id));el.tabIndex=el.dataset.op85View===id?0:-1;});
+  panels.forEach(el=>{el.hidden=el.dataset.op85Panel!==id;});
+  if(id==='techniques'){
+   const target=$('op85AnatomyImage');if(target&&!target.getAttribute('src')){
+    const source=document.querySelector('#videoMap .video-zone-person img');
+    const url=source&&(source.currentSrc||source.getAttribute('src')||source.dataset.lazySrc);
+    if(url)target.setAttribute('src',url);
+   }
+  }
+  screen.scrollTop=0;
+ }
+ function getRegions(data){return regions.map(info=>{const r=(data.zones||[]).find(z=>z.name===info.name)||{};const total=num(r.total),seen=Math.min(total,num(r.viewed));return {...info,total,seen,pct:pct(seen,total),sheets:Math.min(seen,num(r.sheets)),mastered:Math.min(seen,num(r.mastered)),review:Math.min(seen,num(r.review))};});}
+ function drawRegions(data){
+  const rows=getRegions(data);
+  $('op85OverviewZones').innerHTML=rows.map(r=>`<div class="op85-zone-row" style="--zone:${r.color};--w:${r.pct}%"><span class="op85-zone-label"><i class="op85-zone-dot"></i>${esc(r.name)}</span><b class="op85-zone-value">${r.seen}/${r.total}</b><div class="op85-track" aria-hidden="true"><i class="op85-fill"></i></div><b class="op85-zone-percent">${r.pct}%</b></div>`).join('');
+  $('op85RegionChoices').innerHTML=rows.map(r=>`<button class="op85-region-choice" type="button" data-op85-region="${esc(r.name)}" aria-pressed="${activeRegion===r.name}" style="--zone:${r.color}"><i class="op85-zone-dot"></i><span class="op85-region-name">${esc(r.name)}</span><b>${r.pct}%</b></button>`).join('');
+  drawRegion(rows);
+ }
+ function selectRegion(name){if(!regions.some(r=>r.name===name))return;activeRegion=name;if(snapshot)drawRegion(getRegions(snapshot));}
+ function drawRegion(rows){const r=rows.find(x=>x.name===activeRegion)||rows[0];if(!r)return;activeRegion=r.name;root.querySelectorAll('[data-op85-region]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.op85Region===r.name)));setText('op85RegionName',r.name);setText('op85RegionPercent',r.pct+'%');setText('op85RegionSeen',r.seen);setText('op85RegionRemain',r.total-r.seen);setText('op85RegionTotal',r.total);setText('op85RegionSheets',r.sheets);setText('op85RegionMastered',r.mastered);setText('op85RegionReview',r.review);$('op85RegionTrack')?.style.setProperty('--zone',r.color);$('op85RegionTrack')?.style.setProperty('--w',r.pct+'%');}
+ function dateLabel(value){if(!value)return '';const d=new Date(value);return Number.isNaN(d.getTime())?'':d.toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit',year:'numeric'});}
+ function quizRows(data){return (Array.isArray(data.quizzes)?data.quizzes:[]).filter(q=>num(q.total)>0).map(q=>{const total=num(q.total),score=Math.min(total,num(q.score));return {title:String(q.title||'Quiz Ostéo Pratik'),total,score,percent:pct(score,total),date:q.date||null};});}
+ function drawQuiz(data){
+  const history=quizRows(data),last=history[0];
+  const unavailable=!last&&data.quizAvailable===false;
+  setText('op85HistoryCount',history.length?history.length+' quiz':'—');
+  setText('op85HistoryCaption',history.length>1?'Derniers résultats enregistrés':history.length===1?'Un premier résultat enregistré':'Historique réel des quiz');
+  const list=$('op85HistoryList');
+  if(history.length<2){list.innerHTML='<p class="op85-muted">'+(history.length?'L’évolution sera visible après un prochain quiz.':unavailable?'Historique momentanément indisponible.':'Terminez un quiz pour suivre votre progression.')+'</p>';}
+  else{list.innerHTML=history.slice(0,4).map(q=>`<div class="op85-history-row"><strong title="${esc(q.title)}">${esc(q.title)}</strong><b>${q.score}/${q.total} · ${q.percent}%</b><span class="op85-history-date">${esc(dateLabel(q.date)||'Date non renseignée')}</span><div class="op85-track" style="--zone:#6fdbec;--w:${q.percent}%"><i class="op85-fill"></i></div></div>`).join('');}
+  $('op85AnswerCard').hidden=!last;
+  if(!last){setText('op85QuizOverviewCaption',unavailable?'Résultats indisponibles':'Aucun quiz enregistré');setText('op85QuizOverviewScore','—');setText('op85LatestQuizTitle',unavailable?'Résultats momentanément indisponibles':'Aucun résultat enregistré');setText('op85LatestQuizPercent','—');setRing('op85LatestQuizRing',0);setText('op85LatestQuizScore',unavailable?'Réessayez plus tard':'Aucun quiz terminé');setText('op85LatestQuizDate','');$('op85Answers').replaceChildren();return;}
+  setText('op85QuizOverviewCaption',last.percent+' % · '+last.title);$('op85QuizOverviewScore').innerHTML=last.score+'<small>/'+last.total+'</small>';
+  setText('op85LatestQuizTitle',last.title);setPercent('op85LatestQuizPercent',last.percent);setRing('op85LatestQuizRing',last.percent);setText('op85LatestQuizScore',last.score+' / '+last.total+' bonnes réponses');setText('op85LatestQuizDate',dateLabel(last.date));setText('op85GoodCount',last.score);setText('op85BadCount',last.total-last.score);
+  const answers=$('op85Answers');answers.setAttribute('aria-label',`${last.score} bonnes réponses ; ${last.total-last.score} incorrectes`);
+  if(last.total<=24)answers.innerHTML=Array.from({length:last.total},(_,i)=>`<i class="${i>=last.score?'op85-wrong':''}"></i>`).join('');
+  else answers.innerHTML=(last.score?`<i style="flex:${last.score}"></i>`:'')+(last.total-last.score?`<i class="op85-wrong" style="flex:${last.total-last.score}"></i>`:'');
+ }
+ function draw(data){
+  const total=num(data.total),seen=Math.min(total,num(data.viewed)),p=pct(seen,total);
+  setPercent('op85CatalogPercent',p);setRing('op85CatalogRing',p);setText('op85Viewed',seen);setText('op85CatalogTotal','/ '+total);const remaining=total-seen;setText('op85Remaining',remaining+' technique'+(remaining>1?'s':'')+' à découvrir');
+  drawRegions(data);drawQuiz(data);
+ }
+ function loading(data){
+  snapshot=null;lastHTMLSignature='';$('op85Views').hidden=true;$('op85Pending').hidden=false;
+  const failed=data?.status==='unavailable'||data?.status==='signed-out'||(missingSince&&Date.now()-missingSince>12000);
+  $('op85Pending').dataset.state=failed?'error':'loading';$('op85Retry').hidden=!failed;
+  setText('op85Status',data?.status==='signed-out'?'Connectez-vous pour retrouver votre suivi.':failed?'Votre suivi est temporairement indisponible.':'Chargement de votre suivi…');
+ }
+ function refresh(){
+  if(!screen.classList.contains('active'))return;
+  let data=null;try{data=window.OSTEO_USER_DATA_V19?.getFollowupSnapshot?.()||null;}catch(_){}
+  if(!data?.ready){if(!missingSince)missingSince=Date.now();loading(data);if(loadingTimer)clearTimeout(loadingTimer);if($('op85Pending').dataset.state!=='error')loadingTimer=setTimeout(refresh,1000);return;}
+  missingSince=0;if(loadingTimer)clearTimeout(loadingTimer);$('op85Pending').hidden=true;$('op85Views').hidden=false;
+  const signature=JSON.stringify(data);snapshot=data;
+  if(signature!==lastHTMLSignature){lastHTMLSignature=signature;draw(data);}
+ }
+ root.addEventListener('click',event=>{
+  const tab=event.target.closest('[data-op85-view]');if(tab){selectView(tab.dataset.op85View);refresh();return;}
+  const link=event.target.closest('[data-op85-jump]');if(link){selectView(link.dataset.op85Jump);refresh();return;}
+  const region=event.target.closest('[data-op85-region]');if(region){selectRegion(region.dataset.op85Region);return;}
+ });
+ root.querySelector('.op85-tabs')?.addEventListener('keydown',event=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;const index=tabs.findIndex(t=>t===event.target);if(index<0)return;event.preventDefault();const next=event.key==='Home'?0:event.key==='End'?tabs.length-1:(index+(event.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;selectView(tabs[next].dataset.op85View);tabs[next].focus();});
+ $('op85StartQuiz')?.addEventListener('click',()=>{try{if(typeof window.OSTEO_TESTER_MENU==='function'){window.OSTEO_TESTER_MENU();return;}if(typeof go==='function')go('quiz');}catch(_){}});
+ $('op85Retry')?.addEventListener('click',()=>{missingSince=Date.now();const api=window.OSTEO_USER_DATA_V19;if(api?.getFollowupSnapshot&&api?.reload){Promise.resolve(api.reload()).finally(refresh);refresh();}else location.reload();});
+ new MutationObserver(()=>{if(screen.classList.contains('active'))refresh();else{if(loadingTimer)clearTimeout(loadingTimer);missingSince=0;lastHTMLSignature='';snapshot=null;}}).observe(screen,{attributes:true,attributeFilter:['class']});
+ window.OSTEO_FOLLOWUP_APP85={version:'85.0',refresh};selectView('global');refresh();
 })();
 </script>
 </body>
