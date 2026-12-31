@@ -9,7 +9,7 @@
 (function(){
   'use strict';
 
-  const VERSION='19.20';
+  const VERSION='19.21-app85';
   const T_FAVORITES='osteo_user_favorites';
   const T_STATE='osteo_user_state';
   const T_PROGRESS='osteo_user_technique_progress';
@@ -39,6 +39,9 @@
   let quizAnswerQueue=Promise.resolve();
   let lastQuizSaveSignature='';
   let lastQuizSaveAt=0;
+  let followupLoadedFor=null;
+  let followupLoadFailed=false;
+  let followupQuizAvailable=false;
 
   const $=id=>document.getElementById(id);
 
@@ -220,6 +223,7 @@
   }
 
   function clearVisibleUserData(){
+    followupLoadedFor=null; followupLoadFailed=false; followupQuizAvailable=false;
     favorites=new Set();
     progressRows=[];
     quizResults=[];
@@ -248,7 +252,7 @@
   async function loadUserData(){
     if(loading) return;
     const serial=++loadSerial;
-    loading=true;
+    loading=true; followupLoadFailed=false; notifyFollowup();
 
     try{
       const s=await ensureSession();
@@ -264,6 +268,13 @@
         quizResults=Array.isArray(cache.quizResults)?cache.quizResults:[];
         activityDays=Array.isArray(cache.activityDays)?cache.activityDays:[];
         stateRow=cache.state||null;
+        // Ne pas confondre un cache vide initial avec un compte qui n’a aucune activité.
+        let cachedReady=false;
+        try{cachedReady=localStorage.getItem(cacheKey('followup-ready'))==='1';}catch(_){}
+        if(cachedReady||progressRows.length||quizResults.length||stateRow?.last_quiz_total){
+          followupLoadedFor=userId;
+          followupQuizAvailable=cachedReady||quizResults.length>0||!!stateRow?.last_quiz_total;
+        }
         applyAll();
       }
 
@@ -286,11 +297,15 @@
       quizResults=quizRes.error ? [] : (quizRes.data||[]);
       activityDays=activityRes.error ? [] : (activityRes.data||[]);
       await cleanupInvalidReviews();
+      followupLoadedFor=userId;
+      followupQuizAvailable=!quizRes.error||!!stateRow?.last_quiz_total;
+      if(!quizRes.error){try{localStorage.setItem(cacheKey('followup-ready'),'1');}catch(_){}}
       applyAll();
     }catch(error){
+      followupLoadFailed=true;
       console.warn('[Ostéo Pratik V19.9] Données utilisateur : cache local utilisé.',error);
     }finally{
-      loading=false;
+      loading=false; notifyFollowup();
     }
   }
 
@@ -984,7 +999,7 @@
   }
 
   function ensureStatsHierarchy(){
-    const screen=$('progress');
+    const screen=$('op85Legacy')||$('progress');
     if(!screen) return null;
     const existing={
       global:$('opStatsGroupGlobal'),
@@ -1025,6 +1040,23 @@
     if(lastQuiz) quiz.appendChild(lastQuiz);
     return {global,learning,quiz};
   }
+
+  // APP85 : snapshot en lecture seule, sans accès direct du tableau de bord aux tables.
+  function getFollowupSnapshot(){
+    const ready=!!userId && followupLoadedFor===userId;
+    const status=ready?'ready':followupLoadFailed?'unavailable':(loading||!client||userId?'loading':'signed-out');
+    if(!ready)return {ready:false,status};
+    const catalog=[...new Map(listTechniques().filter(t=>t&&t.id!=null).map(t=>[String(t.id),t])).values()];
+    const byId=new Map(uniqueProgressRows().map(r=>[String(r.technique_id),r]));
+    const summarize=items=>{
+      const viewed=items.map(t=>byId.get(String(t.id))).filter(isViewedRow);
+      return {total:items.length,viewed:viewed.length,sheets:viewed.filter(r=>r.card_opened_at||Number(r.card_open_count)>0).length,mastered:viewed.filter(r=>r.mastered===true).length,review:viewed.filter(r=>r.review_needed===true).length};
+    };
+    const zones=['Rachis','Membres supérieurs','Membres inférieurs','Bassin'].map(name=>({name,...summarize(catalog.filter(t=>String(t.zone||'')===name))}));
+    const quizzes=normalizedQuizResults().map(q=>({title:q.title,score:q.score,total:q.total,date:q.date}));
+    return {ready:true,status,...summarize(catalog),zones,quizzes,quizAvailable:followupQuizAvailable||quizzes.length>0};
+  }
+  function notifyFollowup(){try{window.OSTEO_FOLLOWUP_APP85?.refresh?.();}catch(_){}}
 
   function renderLearningStats(){
     const panel=ensureLearningStatsPanel();
@@ -1103,6 +1135,7 @@
         <div class="op-learning-head"><strong>Derniers quiz</strong><small>5 derniers résultats</small></div>
         <div class="op-history">${historyHtml||'<div class="op-history-empty">Aucun quiz enregistré pour le moment.</div>'}</div>`;
     }
+    notifyFollowup();
   }
 
   function renderCoreStats(){
@@ -1131,6 +1164,7 @@
       : 'Aucun quiz terminé');
     renderQuizPerformance(history);
     renderLastQuizCard(history);
+    notifyFollowup();
   }
 
   function localDateKey(date){
@@ -1557,6 +1591,7 @@
   window.OSTEO_USER_DATA_V19={
     version:VERSION,
     reload:loadUserData,
+    getFollowupSnapshot,
     isFavorite:id=>favorites.has(String(id)),
     toggleFavorite:t=>toggleFavorite(t),
     isReview:id=>isReview(id),
