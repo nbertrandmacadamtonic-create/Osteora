@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="osteo-pratik-version" content="87">
+<meta name="osteo-pratik-version" content="88">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!-- APP74 : accueil rapide et ajusté ; menus APP73 et audit APP72 conservés -->
 <link rel="preload" as="image" type="image/webp" href="osteo-mineral-bg.webp?v=71" fetchpriority="high">
@@ -35407,6 +35407,340 @@ html body main.app > #progress.stats-screen:has(.op85-tab[data-op85-view="quiz"]
   const observer=new MutationObserver(refreshIcons);
   [playLabel,soundLabel].forEach(label=>observer.observe(label,{childList:true,characterData:true,subtree:true}));
   refreshIcons();
+})();
+</script>
+<style id="app88-card-fullscreen">
+/* APP88 — cartes V22.2 : mêmes faces, mêmes photos, mêmes logos,
+   nouvelle répartition à l'échelle de la fenêtre. Portée strictement
+   limitée au lecteur de carte premium (les vignettes restent intactes). */
+html body #op22AppCardOverlay.is-open {
+  display:flex !important;align-items:stretch !important;justify-content:center !important;
+  box-sizing:border-box !important;width:100% !important;height:100dvh !important;
+  padding:calc(6px + env(safe-area-inset-top,0px)) calc(8px + env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) calc(8px + env(safe-area-inset-left,0px)) !important;
+  overflow:hidden !important;
+}
+html body #op22AppCardOverlay .op22-app-shell {
+  width:100% !important;max-width:none !important;height:100% !important;max-height:none !important;min-height:0 !important;
+  display:flex !important;flex-direction:column !important;align-items:stretch !important;justify-content:flex-start !important;
+  gap:6px !important;box-sizing:border-box !important;
+}
+html body #op22AppCardOverlay .op22-app-head {
+  width:100% !important;max-width:none !important;flex:0 0 auto !important;
+  margin:0 !important;padding:0 3px !important;min-height:36px !important;
+}
+html body #op22AppCardOverlay .op22-app-head-text small {
+  font-size:11px !important;line-height:1.15 !important;
+}
+html body #op22AppCardOverlay .op22-app-head-text strong {
+  font-size:12px !important;line-height:1.2 !important;
+}
+html body #op22AppCardOverlay .op22-app-close {
+  width:37px !important;height:37px !important;min-width:37px !important;font-size:25px !important;
+}
+/* Les deux onglets réutilisent l'action Retourner la carte déjà câblée. */
+html body #op22AppCardOverlay .op88-card-tabs {
+  flex:0 0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;
+  padding:3px;border:1px solid #82c1c84f;border-radius:13px;
+  background:var(--op83-glass,linear-gradient(145deg,#24373d,#13252d));
+}
+html body #op22AppCardOverlay .op88-card-tabs button {
+  display:flex;align-items:center;justify-content:center;gap:6px;min-height:32px;
+  min-width:0;padding:4px 8px;border:1px solid transparent;border-radius:10px;
+  background:transparent;color:#bfd6d8;font-size:12px;font-weight:750;
+}
+html body #op22AppCardOverlay .op88-card-tabs button[aria-pressed="true"] {
+  background:linear-gradient(145deg,#36555e,#203942);color:#effcff;
+  border-color:rgba(var(--op88-accent-rgb,57,231,255),.54);
+  box-shadow:inset 0 1px 0 #eafffa1b;
+}
+html body #op22AppCardOverlay .op88-card-tabs svg {width:15px;height:15px;flex:none;}
+html body #op22AppCardOverlay .op88-card-tabs button:focus-visible,
+html body #op22AppCardOverlay .op22-app-actions button:focus-visible {outline:2px solid #b5eef0;outline-offset:2px;}
+
+/* Plus de format 2:3 ni de carte rapetissée au verso. */
+html body #op22AppCardOverlay #op22AppCardStage {
+  flex:1 1 0 !important;display:flex !important;align-items:stretch !important;justify-content:center !important;
+  width:100% !important;height:auto !important;min-height:0 !important;max-height:none !important;
+  margin:0 !important;padding:0 !important;overflow:hidden !important;
+}
+html body #op22AppCardOverlay #op22AppCardStage .op22-card,
+html body #op22AppCardOverlay #op22AppCardStage .op22-card.is-flipped {
+  box-sizing:border-box !important;position:relative !important;flex:1 1 0 !important;
+  width:100% !important;height:100% !important;min-width:0 !important;min-height:0 !important;
+  max-width:none !important;max-height:none !important;aspect-ratio:auto !important;margin:0 !important;
+  border-radius:20px !important;perspective:none !important;overflow:hidden !important;
+}
+html body #op22AppCardOverlay #op22AppCardStage .op22-card .op22-inner,
+html body #op22AppCardOverlay #op22AppCardStage .op22-card.is-flipped .op22-inner {
+  width:100% !important;height:100% !important;min-height:0 !important;
+  transform:none !important;-webkit-transform:none !important;transform-style:flat !important;-webkit-transform-style:flat !important;
+  transition:none !important;
+}
+/* Bascule de face stable : évite le miroir iOS, les logos restent natifs.
+   La classe .is-flipped continue d'être pilotée par toutes les actions V22. */
+html body #op22AppCardOverlay #op22AppCardStage .op22-card .op22-face {
+  position:absolute !important;inset:0 !important;width:100% !important;height:100% !important;
+  min-width:0 !important;min-height:0 !important;max-height:none !important;
+  transform:none !important;-webkit-transform:none !important;
+  backface-visibility:visible !important;-webkit-backface-visibility:visible !important;
+  border-radius:20px !important;
+}
+html body #op22AppCardOverlay #op22AppCardStage .op22-card:not(.is-flipped) .op22-back,
+html body #op22AppCardOverlay #op22AppCardStage .op22-card.is-flipped .op22-front {display:none !important;}
+html body #op22AppCardOverlay #op22AppCardStage .op22-card .op22-face::after {
+  inset:5px !important;border-radius:15px !important;pointer-events:none !important;
+}
+html body #op22AppCardOverlay #op22AppCardStage .op22-card .op-app-electric-layer {
+  border-radius:15px !important;inset:5px !important;pointer-events:none !important;
+}
+/* Le petit bouton circulaire est doublonné par le vrai bouton de pied de
+   page et les onglets ; son événement et le clic sur la carte sont conservés. */
+html body #op22AppCardOverlay #op22AppCardStage .op22-card .op22-flip {display:none !important;}
+
+/* RECTO : photo entière, titre détaché de la photo, logo officiel et
+   hologramme de la région dans leurs propres emplacements. */
+html body #op22AppCardOverlay #op22AppCardStage .op22-card:not(.is-flipped) .op22-front {
+  display:grid !important;grid-template-columns:minmax(0,1fr) clamp(60px,19vw,108px) !important;
+  grid-template-rows:auto auto minmax(0,1fr) !important;
+  grid-template-areas:"logo code" "copy zone" "photo photo" !important;
+  align-items:center !important;gap:8px !important;padding:12px 12px 10px !important;
+  overflow-y:auto !important;overflow-x:hidden !important;
+}
+html body #op22AppCardOverlay #op22AppCardStage .op22-front .op22-logo {
+  grid-area:logo;position:static !important;width:clamp(125px,35vw,230px) !important;height:clamp(39px,6dvh,64px) !important;
+  max-width:100% !important;max-height:none !important;margin:0 !important;justify-self:start;align-self:center;
+  object-fit:contain !important;object-position:left center !important;
+}
+html body #op22AppCardOverlay #op22AppCardStage .op22-front .op22-code {
+  grid-area:code;position:static !important;justify-self:end;align-self:center;
+  width:auto !important;min-width:0 !important;font-size:clamp(13px,3.8vw,20px) !important;line-height:1.1 !important;padding:6px 9px !important;
+}
+html body #op22AppCardOverlay #op22AppCardStage .op22-front .op22-front-copy {
+  grid-area:copy;position:static !important;inset:auto !important;min-width:0 !important;width:100% !important;
+  margin:0 !important;padding:0 !important;display:flex !important;flex-direction:column !important;gap:6px !important;
+  text-align:left !important;align-self:center;
+}
+html body #op22AppCardOverlay #op22AppCardStage .op22-front:not(:has(>.op22-zone-hologram)) .op22-front-copy {grid-column:1/-1;}
+html body #op22AppCardOverlay #op22AppCardStage .op22-front .op222-kicker {
+  margin:0 !important;font-size:clamp(10px,2.7vw,15px) !important;line-height:1.25 !important;letter-spacing:.07em !important;
+}
+html body #op22AppCardOverlay #op22AppCardStage .op22-front .op22-front-copy h2 {
+  width:100% !important;max-width:none !important;margin:0 !important;
+  font-size:clamp(19px,5vw,36px) !important;line-height:1.13 !important;
+  letter-spacing:-.025em !important;white-space:normal !important;overflow-wrap:anywhere;text-wrap:pretty !important;
+}
+html body #op22AppCardOverlay #op22AppCardStage .op22-front .op222-meta-line {
+  margin:0 !important;padding:5px 0 0 !important;
+  font-size:clamp(10px,2.7vw,15px) !important;line-height:1.25 !important;
+}
+html body #op22AppCardOverlay #op22AppCardStage .op22-front .op22-zone-hologram {
+  grid-area:zone;position:static !important;inset:auto !important;width:100% !important;
+  height:clamp(62px,13dvh,118px) !important;max-width:108px !important;max-height:none !important;
+  align-self:center;justify-self:center;object-fit:contain !important;opacity:1 !important;
+  -webkit-mask-image:none !important;mask-image:none !important;
+}
+html body #op22AppCardOverlay #op22AppCardStage .op22-front .op22-zone-hologram::before {display:none !important;}
+html body #op22AppCardOverlay #op22AppCardStage .op22-front .op22-zone-hologram img {object-fit:contain !important;}
+html body #op22AppCardOverlay #op22AppCardStage .op22-front .op22-front-photo {
+  grid-area:photo;position:relative !important;inset:auto !important;align-self:stretch !important;
+  width:100% !important;height:100% !important;min-width:0 !important;min-height:140px !important;
+  max-height:none !important;margin:0 !important;border-radius:13px !important;overflow:hidden !important;
+  display:grid !important;place-items:center !important;
+}
+html body #op22AppCardOverlay #op22AppCardStage .op22-front .op22-front-photo>img {
+  width:100% !important;height:100% !important;min-width:0 !important;min-height:0 !important;max-height:100% !important;
+  object-fit:contain !important;object-position:center !important;transform:none !important;
+}
+html body #op22AppCardOverlay #op22AppCardStage .op22-front .op22-photo-filter {
+  background:none !important;box-shadow:none !important;pointer-events:none !important;
+}
+
+/* VERSO : répartition des blocs natifs. Le texte source n'est ni tronqué
+   ni résumé ; logo d'étape et photographie d'origine restent présents. */
+html body #op22AppCardOverlay #op22AppCardStage .op22-card.is-flipped .op22-back {
+  display:flex !important;flex-direction:column !important;align-items:stretch !important;
+  gap:8px !important;padding:12px 10px 10px !important;overflow-y:auto !important;overflow-x:hidden !important;
+  overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;
+}
+html body #op22AppCardOverlay #op22AppCardStage .op22-back .op22-logo-back {
+  position:static !important;flex:0 0 auto !important;align-self:center;
+  width:clamp(130px,32vw,200px) !important;height:clamp(35px,5.7dvh,55px) !important;
+  max-width:100% !important;max-height:none !important;margin:0 !important;
+  object-fit:contain !important;object-position:center !important;
+}
+html body #op22AppCardOverlay #op22AppCardStage .op22-back .op22-back-header {
+  flex:0 0 auto !important;width:100% !important;margin:0 !important;padding:0 3px 7px !important;text-align:left !important;
+}
+html body #op22AppCardOverlay #op22AppCardStage .op22-back .op22-back-header h2 {
+  margin:0 !important;font-size:clamp(17px,4.4vw,27px) !important;line-height:1.17 !important;
+  max-width:none !important;white-space:normal !important;overflow-wrap:anywhere;
+}
+html body #op22AppCardOverlay #op22AppCardStage .op22-back .op22-back-header>div {
+  margin-top:4px !important;color:var(--op-card-electric,#83e6e9) !important;font-size:clamp(11px,2.6vw,14px) !important;
+}
+html body #op22AppCardOverlay #op22AppCardStage .op22-back .op22-steps {
+  display:grid !important;grid-template-columns:minmax(0,1fr) !important;align-content:start !important;
+  gap:7px !important;min-width:0 !important;flex:0 0 auto !important;margin:0 !important;padding:0 !important;
+}
+html body #op22AppCardOverlay #op22AppCardStage .op22-back .op22-step {
+  box-sizing:border-box !important;display:grid !important;grid-template-columns:34px minmax(0,1fr) clamp(65px,18vw,108px) !important;
+  grid-template-areas:"icon text photo" !important;align-items:start !important;column-gap:8px !important;row-gap:5px !important;
+  min-width:0 !important;min-height:0 !important;height:auto !important;max-height:none !important;
+  margin:0 !important;padding:9px !important;border-radius:13px !important;
+}
+html body #op22AppCardOverlay #op22AppCardStage .op22-back .op22-step-icon {
+  grid-area:icon;display:grid !important;place-items:center !important;width:34px !important;height:34px !important;
+  min-width:0 !important;align-self:start !important;
+}
+html body #op22AppCardOverlay #op22AppCardStage .op22-back .op22-step-icon img {
+  display:block !important;width:100% !important;height:100% !important;max-width:100% !important;max-height:100% !important;
+  object-fit:contain !important;border:0 !important;background:transparent !important;filter:none !important;
+}
+html body #op22AppCardOverlay #op22AppCardStage .op22-back .op22-step-text {
+  grid-area:text;min-width:0 !important;overflow:visible !important;align-self:center !important;
+}
+html body #op22AppCardOverlay #op22AppCardStage .op22-back .op22-step h3,
+html body #op22AppCardOverlay #op22AppCardStage .op22-back .op-app-back-section-title {
+  color:var(--op-card-electric,#83e6e9) !important;font-size:clamp(12px,3vw,16px) !important;
+  line-height:1.2 !important;letter-spacing:.025em !important;margin:0 0 5px !important;
+  white-space:normal !important;overflow-wrap:anywhere;
+}
+html body #op22AppCardOverlay #op22AppCardStage .op22-back .op22-step p,
+html body #op22AppCardOverlay #op22AppCardStage .op22-back .op22-step-text span:not(.op-app-electric-layer) {
+  font-size:clamp(12px,3.2vw,16px) !important;line-height:1.35 !important;
+  margin:0 !important;white-space:normal !important;overflow-wrap:anywhere;
+  overflow:visible !important;max-height:none !important;text-overflow:clip !important;
+  -webkit-line-clamp:unset !important;display:block !important;
+}
+html body #op22AppCardOverlay #op22AppCardStage .op22-back .op22-step-photo {
+  grid-area:photo;align-self:center;display:block !important;width:100% !important;height:auto !important;
+  max-width:none !important;max-height:105px !important;object-fit:contain !important;object-position:center !important;
+}
+/* Les trois actions réelles gardent leurs IDs et écouteurs. */
+html body #op22AppCardOverlay .op22-app-actions {
+  flex:0 0 auto !important;width:100% !important;max-width:none !important;
+  display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:6px !important;margin:0 !important;
+}
+html body #op22AppCardOverlay .op22-app-actions button {
+  min-width:0 !important;min-height:43px !important;margin:0 !important;padding:6px 8px !important;
+  font-size:clamp(11px,3.1vw,14px) !important;white-space:normal !important;line-height:1.2 !important;
+}
+html body #op22AppCardOverlay .op22-app-actions #op22AppFlipBtn {
+  grid-column:1/-1 !important;color:#effbfc !important;
+  background:linear-gradient(145deg,#36555e,#203942) !important;border-color:rgba(var(--op88-accent-rgb,57,231,255),.65) !important;
+}
+@media(min-width:700px) {
+  html body #op22AppCardOverlay .op22-app-shell {gap:8px !important;}
+  html body #op22AppCardOverlay #op22AppCardStage .op22-card:not(.is-flipped) .op22-front {padding:17px !important;gap:11px !important;}
+  html body #op22AppCardOverlay #op22AppCardStage .op22-card.is-flipped .op22-back {padding:15px 20px !important;gap:10px !important;}
+  html body #op22AppCardOverlay #op22AppCardStage .op22-back .op22-step {
+    grid-template-columns:48px minmax(0,1fr) clamp(108px,17vw,160px) !important;gap:12px !important;padding:12px !important;
+  }
+  html body #op22AppCardOverlay #op22AppCardStage .op22-back .op22-step-icon {width:45px !important;height:45px !important;}
+  html body #op22AppCardOverlay .op22-app-actions {grid-template-columns:repeat(3,minmax(0,1fr)) !important;}
+  html body #op22AppCardOverlay .op22-app-actions #op22AppFlipBtn {grid-column:auto !important;}
+}
+@media(orientation:landscape) and (min-width:700px) {
+  html body #op22AppCardOverlay #op22AppCardStage .op22-card:not(.is-flipped) .op22-front {
+    grid-template-columns:minmax(0,1.65fr) minmax(0,1fr) clamp(60px,12vw,108px) !important;
+    grid-template-rows:auto minmax(0,1fr) !important;grid-template-areas:"logo logo code" "photo copy zone" !important;
+    align-items:center !important;
+  }
+  html body #op22AppCardOverlay #op22AppCardStage .op22-front:not(:has(>.op22-zone-hologram)) .op22-front-copy {grid-column:2/-1;}
+  html body #op22AppCardOverlay #op22AppCardStage .op22-front .op22-front-copy h2 {font-size:clamp(19px,3.3vw,36px) !important;}
+  html body #op22AppCardOverlay #op22AppCardStage .op22-front .op22-front-photo {min-height:0 !important;}
+}
+@media(orientation:landscape) and (min-width:940px) {
+  html body #op22AppCardOverlay #op22AppCardStage .op22-back .op22-steps {grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:10px !important;}
+  html body #op22AppCardOverlay #op22AppCardStage .op22-back .op22-step {grid-template-columns:40px minmax(0,1fr) clamp(80px,11vw,120px) !important;gap:9px !important;}
+  html body #op22AppCardOverlay #op22AppCardStage .op22-back .op22-step-icon {width:38px !important;height:38px !important;}
+}
+@media(max-height:680px) and (orientation:portrait) {
+  html body #op22AppCardOverlay .op22-app-shell {gap:5px !important;}
+  html body #op22AppCardOverlay .op22-app-head-text strong {display:none !important;}
+  html body #op22AppCardOverlay #op22AppCardStage .op22-card:not(.is-flipped) .op22-front {gap:6px !important;padding:8px !important;}
+  html body #op22AppCardOverlay #op22AppCardStage .op22-front .op22-front-photo {min-height:118px !important;}
+  html body #op22AppCardOverlay #op22AppCardStage .op22-card.is-flipped .op22-back {padding:9px 8px !important;gap:6px !important;}
+  html body #op22AppCardOverlay #op22AppCardStage .op22-back .op22-step {padding:7px !important;gap:6px !important;}
+  html body #op22AppCardOverlay .op22-app-actions button {min-height:40px !important;}
+}
+@media(max-width:350px) {
+  html body #op22AppCardOverlay #op22AppCardStage .op22-back .op22-step {grid-template-columns:29px minmax(0,1fr) 59px !important;gap:5px !important;}
+  html body #op22AppCardOverlay #op22AppCardStage .op22-back .op22-step-icon {width:29px !important;height:29px !important;}
+}
+@media(orientation:landscape) and (max-width:699px) {
+  html body #op22AppCardOverlay .op22-app-actions {grid-template-columns:repeat(3,minmax(0,1fr)) !important;}
+  html body #op22AppCardOverlay .op22-app-actions #op22AppFlipBtn {grid-column:auto !important;}
+  html body #op22AppCardOverlay #op22AppCardStage .op22-card:not(.is-flipped) .op22-front {
+    grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) 55px !important;grid-template-rows:auto minmax(0,1fr) !important;
+    grid-template-areas:"logo logo code" "photo copy zone" !important;gap:5px !important;padding:7px !important;
+  }
+  html body #op22AppCardOverlay #op22AppCardStage .op22-front:not(:has(>.op22-zone-hologram)) .op22-front-copy {grid-column:2/-1;}
+  html body #op22AppCardOverlay #op22AppCardStage .op22-front .op22-front-photo {min-height:0 !important;}
+  html body #op22AppCardOverlay #op22AppCardStage .op22-front .op22-front-copy h2 {font-size:clamp(15px,3.2vw,20px) !important;}
+}
+</style>
+<script id="app88-card-face-controls">
+/* APP88 : onglets de face, pilotés par le bouton V22 existant.
+   Aucun appel réseau, aucune modification du moteur ou de la fiche. */
+(()=>{
+  function install(){
+    const overlay=document.getElementById('op22AppCardOverlay');
+    if(!overlay)return false;
+    if(overlay.dataset.op88Ready==='true')return true;
+    const stage=overlay.querySelector('#op22AppCardStage');
+    const head=overlay.querySelector('.op22-app-head');
+    const flip=overlay.querySelector('#op22AppFlipBtn');
+    if(!stage||!head||!flip)return false;
+    overlay.dataset.op88Ready='true';
+    const tabs=document.createElement('div');
+    tabs.className='op88-card-tabs';tabs.setAttribute('role','group');tabs.setAttribute('aria-label','Face de la carte');
+    tabs.innerHTML='<button type="button" data-face="front" aria-pressed="true" aria-controls="op22AppCardStage">Recto</button><button type="button" data-face="back" aria-pressed="false" aria-controls="op22AppCardStage">Verso</button>';
+    head.insertAdjacentElement('afterend',tabs);
+    let observed=null,cardObserver=null;
+    function sync(){
+      const card=stage.querySelector('.op22-card');
+      const flipped=!!card?.classList.contains('is-flipped');
+      for(const tab of tabs.querySelectorAll('button')){
+        tab.disabled=!card;
+        tab.setAttribute('aria-pressed',String((tab.dataset.face==='back')===flipped));
+      }
+      const label=flipped?'Revenir au recto':'Retourner la carte';
+      if(flip.textContent!==label)flip.textContent=label;
+      if(card){
+        const color=card.style.getPropertyValue('--op-card-electric-rgb');
+        if(color)overlay.style.setProperty('--op88-accent-rgb',color);
+        else overlay.style.removeProperty('--op88-accent-rgb');
+        // Les deux faces d'origine, leurs logos et leurs images sont intactes.
+        card.querySelector('.op22-front')?.setAttribute('aria-hidden',String(flipped));
+        card.querySelector('.op22-back')?.setAttribute('aria-hidden',String(!flipped));
+        card.setAttribute('aria-label',flipped?'Afficher le recto':'Afficher le verso');
+      }
+    }
+    function bindCard(){
+      const card=stage.querySelector('.op22-card');
+      if(card!==observed){
+        cardObserver?.disconnect();observed=card;
+        if(card){cardObserver=new MutationObserver(sync);cardObserver.observe(card,{attributes:true,attributeFilter:['class']});}
+      }
+      sync();
+    }
+    tabs.addEventListener('click',e=>{
+      const button=e.target.closest('button[data-face]');if(!button)return;
+      const card=stage.querySelector('.op22-card');if(!card)return;
+      if((button.dataset.face==='back')!==card.classList.contains('is-flipped'))flip.click();
+      sync();
+    });
+    flip.addEventListener('click',()=>queueMicrotask(sync));
+    const stageObserver=new MutationObserver(bindCard);stageObserver.observe(stage,{childList:true});
+    const openObserver=new MutationObserver(bindCard);openObserver.observe(overlay,{attributes:true,attributeFilter:['class']});
+    bindCard();
+    return true;
+  }
+  if(!install()){
+    const observer=new MutationObserver(()=>{if(install())observer.disconnect();});
+    observer.observe(document.body,{childList:true});
+  }
 })();
 </script>
 </body>
