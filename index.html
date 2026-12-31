@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="osteo-pratik-version" content="90">
+<meta name="osteo-pratik-version" content="91">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!-- APP74 : accueil rapide et ajusté ; menus APP73 et audit APP72 conservés -->
 <link rel="preload" as="image" type="image/webp" href="osteo-mineral-bg.webp?v=71" fetchpriority="high">
@@ -35836,15 +35836,15 @@ html body main.app > #player.screen > #videoBox:not(.app-fullscreen-video):not(.
   }
 }
 </style>
-<style id="app90-player-cartouche">
-/* APP90 — Cartouche vidéo validé : titre et image encadrés séparément,
-   sans agrandissement vertical forcé. Le lecteur reste enfant direct de
-   #player afin de conserver les modes plein écran et tous les hooks. */
+<style id="app91-player-layout">
+/* APP91 — Deux ensembles compacts, sans étirer leurs espaces internes.
+   Tous les éléments du lecteur gardent leur parent et leurs identifiants. */
 html:not(.op-video-fullscreen-open) body:not(.video-fullscreen-open) main.app > #player.screen:not(:has(> #videoBox:is(.app-fullscreen-video,.op-mobile-video-fullscreen))) {
   display:grid !important;
   grid-template-columns:minmax(0,1fr) !important;
-  grid-template-areas:"head" "video" "." "controls" "." "status" "." "actions" "." !important;
-  grid-template-rows:auto auto minmax(7px,1fr) auto minmax(7px,.8fr) auto minmax(7px,.8fr) auto minmax(3px,.6fr) !important;
+  grid-template-areas:"." "head" "video" "controls" "." "status" "actions" "." !important;
+  /* La place libre ne sépare jamais vidéo/commandes ou statuts/actions. */
+  grid-template-rows:minmax(0,.32fr) auto auto auto minmax(10px,.22fr) auto auto minmax(0,.46fr) !important;
   align-content:start !important;
   align-items:start !important;
   gap:0 !important;
@@ -35855,14 +35855,14 @@ html:not(.op-video-fullscreen-open) body:not(.video-fullscreen-open) main.app > 
   isolation:isolate;
   --op90-frame:#86bfb6;
   --op90-surface:linear-gradient(145deg,#2c454b,#142b35 60%,#0d2028);
-  --op90-inset:12px;
+  --op90-inset:10px;
 }
-/* Un fond commun derrière les deux cadres, sans déplacer #videoBox. */
+/* Le titre, la vidéo et les commandes partagent un même grand cartouche. */
 html:not(.op-video-fullscreen-open) body:not(.video-fullscreen-open) main.app > #player.screen:not(:has(> #videoBox:is(.app-fullscreen-video,.op-mobile-video-fullscreen)))::before {
   content:"";
   display:block;
   grid-column:1;
-  grid-row:1 / 3;
+  grid-row:2 / 5;
   align-self:stretch;
   justify-self:stretch;
   min-width:0;
@@ -35876,17 +35876,21 @@ html:not(.op-video-fullscreen-open) body:not(.video-fullscreen-open) main.app > 
 }
 html body main.app > #player.screen > header.op89-player-header {
   grid-area:head;
-  grid-template-columns:42px minmax(0,1fr) 42px !important;
+  grid-template-columns:38px minmax(0,1fr) 38px !important;
   grid-template-areas:"back label heart" "title title title" !important;
   grid-template-rows:auto auto !important;
   align-items:center !important;
-  width:100% !important;
+  justify-self:center !important;
+  width:calc(100% - 2 * var(--op90-inset,10px)) !important;
   min-width:0 !important;
-  padding:10px var(--op90-inset,12px) 11px !important;
-  gap:8px 7px !important;
+  max-width:none !important;
+  margin:0 !important;
+  padding:8px 0 9px !important;
+  gap:7px 6px !important;
   position:relative !important;
   z-index:1;
 }
+html body main.app > #player.screen > header.op89-player-header > .icon {width:38px !important;height:38px !important;min-width:0 !important;}
 html body main.app > #player.screen > header.op89-player-header > button:first-child {grid-area:back;}
 html body main.app > #player.screen > header.op89-player-header > .op89-legacy-heart {grid-area:heart;}
 html body main.app > #player.screen > header.op89-player-header > .op90-video-label {
@@ -35907,6 +35911,7 @@ html body main.app > #player.screen > header.op89-player-header > .player-title-
   grid-area:title;
   box-sizing:border-box !important;
   width:100% !important;
+  min-width:0 !important;
   padding:11px 10px !important;
   border:1.5px solid var(--op90-frame,#86bfb6) !important;
   border-radius:14px !important;
@@ -35914,9 +35919,9 @@ html body main.app > #player.screen > header.op89-player-header > .player-title-
   box-shadow:inset 0 1px 0 #e7ffff12,0 3px 14px #0003 !important;
 }
 html body main.app > #player.screen > header.op89-player-header #playerTitle {
-  font-size:clamp(16px,4.7vw,20px) !important;
-  font-weight:750 !important;
-  line-height:1.27 !important;
+  font-size:clamp(16px,4.35vw,19px) !important;
+  font-weight:700 !important;
+  line-height:1.25 !important;
   color:#f5fbfb !important;
   text-shadow:none !important;
   filter:none !important;
@@ -35927,21 +35932,21 @@ html body main.app > #player.screen > header.op89-player-header #playerTitle {
   word-break:normal !important;
   white-space:normal !important;
 }
-/* Format 16:9 du lecteur Vimeo et des vidéos horizontales. Pas de flex-grow
-   et pas de recadrage des gestes : les médias restent en object-fit:contain. */
+/* Un cadre de même largeur que le titre : ratio vidéo 16:9, sans zones
+   noires ajoutées par la mise en page. */
 html body main.app > #player.screen > #videoBox:not(.app-fullscreen-video):not(.op-mobile-video-fullscreen) {
   grid-area:video;
   flex:none !important;
   position:relative !important;
   align-self:start !important;
   justify-self:center !important;
-  width:calc(100% - 2 * var(--op90-inset,12px)) !important;
+  width:calc(100% - 2 * var(--op90-inset,10px)) !important;
   height:auto !important;
   min-width:0 !important;
   min-height:0 !important;
   max-height:none !important;
   aspect-ratio:16 / 9 !important;
-  margin:0 0 12px !important;
+  margin:0 0 8px !important;
   padding:0 !important;
   border:1.5px solid var(--op90-frame,#86bfb6) !important;
   border-radius:17px !important;
@@ -35963,27 +35968,71 @@ html body main.app > #player.screen > #videoBox:not(.app-fullscreen-video):not(.
   border-radius:15px !important;
   object-fit:contain !important;
 }
-html body main.app > #player.screen > .op87-control-deck {grid-area:controls;}
-html body main.app > #player.screen > .osteo-v19-statusbar {grid-area:status;}
-html body main.app > #player.screen > .video-premium-actions {grid-area:actions;}
-@media (min-height:701px) {
-  html body main.app > #player.screen > .op87-control-deck > button.custom-control-btn {min-height:clamp(64px,9dvh,77px) !important;}
-  html body main.app > #player.screen > .osteo-v19-statusbar .osteo-v19-statusbtn {min-height:43px !important;}
-  html body main.app > #player.screen > .video-premium-actions > button {min-height:49px !important;}
+/* Commandes accolées à l'image, toujours dans le grand cartouche. */
+html body main.app > #player.screen > .op87-control-deck {
+  grid-area:controls;
+  position:relative;
+  z-index:1;
+  justify-self:center !important;
+  width:calc(100% - 2 * var(--op90-inset,10px)) !important;
+  margin:0 0 10px !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:none !important;
+  box-shadow:none !important;
+  gap:5px !important;
 }
-/* Sur un écran très court, réduire proportionnellement l'image sans
-   couper son contenu ; le défilement reste un repli pour un titre long. */
-@media (orientation:portrait) and (max-height:680px) {
+html body main.app > #player.screen > .op87-control-deck > button.custom-control-btn {
+  min-height:clamp(55px,8.2dvh,69px) !important;
+  padding:5px 2px !important;
+  gap:5px !important;
+}
+/* Le suivi et les accès sont deux rangées contiguës, non écartées par des fr. */
+html body main.app > #player.screen > .osteo-v19-statusbar {grid-area:status;margin:0 0 9px !important;}
+html body main.app > #player.screen > .osteo-v19-statusbar .osteo-v19-statusbtn {min-height:43px !important;}
+html body main.app > #player.screen > .video-premium-actions {
+  grid-area:actions;
+  align-self:start !important;
+  min-width:0 !important;
+  margin:0 !important;
+  gap:7px !important;
+}
+html body main.app > #player.screen > .video-premium-actions > button {min-height:47px !important;}
+@media (orientation:portrait) and (min-height:740px) {
+  html body main.app > #player.screen > .video-premium-actions {
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) !important;
+    grid-auto-rows:auto !important;
+    gap:7px !important;
+  }
+  html body main.app > #player.screen > .video-premium-actions > button {
+    grid-column:1 / -1 !important;
+    width:100% !important;
+    min-width:0 !important;
+    max-width:none !important;
+    min-height:48px !important;
+  }
+}
+/* Taille courte : pas de marges vides, accès côte à côte, vidéo proportionnée. */
+@media (orientation:portrait) and (max-height:739px) {
   html:not(.op-video-fullscreen-open) body:not(.video-fullscreen-open) main.app > #player.screen:not(:has(> #videoBox:is(.app-fullscreen-video,.op-mobile-video-fullscreen))) {
     --op90-inset:9px;
-    grid-template-rows:auto auto minmax(5px,1fr) auto minmax(5px,.8fr) auto minmax(5px,.8fr) auto minmax(3px,.6fr) !important;
+    grid-template-rows:minmax(0,.2fr) auto auto auto minmax(8px,.2fr) auto auto minmax(0,.6fr) !important;
     padding-top:calc(4px + var(--safe-top)) !important;
     padding-bottom:calc(78px + var(--safe-bottom)) !important;
   }
-  html body main.app > #player.screen > header.op89-player-header {padding-top:7px !important;padding-bottom:8px !important;gap:6px !important;}
+  html body main.app > #player.screen > header.op89-player-header {padding-top:6px !important;padding-bottom:7px !important;gap:5px !important;}
   html body main.app > #player.screen > header.op89-player-header > .player-title-frame {padding:8px !important;}
-  html body main.app > #player.screen > header.op89-player-header #playerTitle {font-size:clamp(15px,4.2vw,18px) !important;}
-  html body main.app > #player.screen > #videoBox:not(.app-fullscreen-video):not(.op-mobile-video-fullscreen) {width:min(calc(100% - 2 * var(--op90-inset)),max(180px,calc((100dvh - 360px - var(--safe-top) - var(--safe-bottom)) * 1.7778))) !important;margin-bottom:9px !important;}
+  html body main.app > #player.screen > header.op89-player-header #playerTitle {font-size:clamp(15px,4.15vw,18px) !important;}
+  html body main.app > #player.screen > .osteo-v19-statusbar {margin-bottom:7px !important;}
+  html body main.app > #player.screen > .osteo-v19-statusbar .osteo-v19-statusbtn {min-height:37px !important;}
+  html body main.app > #player.screen > .video-premium-actions > button {min-height:43px !important;}
+}
+@media (orientation:portrait) and (max-height:640px) {
+  html body main.app > #player.screen > #videoBox:not(.app-fullscreen-video):not(.op-mobile-video-fullscreen) {
+    width:min(calc(100% - 2 * var(--op90-inset,9px)),max(180px,calc((100dvh - 345px - var(--safe-top) - var(--safe-bottom)) * 1.7778))) !important;
+  }
 }
 @media (orientation:landscape) and (max-height:520px) {
   html:not(.op-video-fullscreen-open) body:not(.video-fullscreen-open) main.app > #player.screen:not(:has(> #videoBox:is(.app-fullscreen-video,.op-mobile-video-fullscreen))) {
@@ -35991,14 +36040,19 @@ html body main.app > #player.screen > .video-premium-actions {grid-area:actions;
     grid-template-areas:"video head" "video controls" "video status" "video actions" !important;
     grid-template-rows:auto auto auto auto !important;
     gap:5px 9px !important;
-    align-content:center !important;
+    align-content:start !important;
     padding:calc(4px + var(--safe-top)) calc(12px + env(safe-area-inset-right,0px)) calc(76px + var(--safe-bottom)) calc(12px + env(safe-area-inset-left,0px)) !important;
   }
   html:not(.op-video-fullscreen-open) body:not(.video-fullscreen-open) main.app > #player.screen:not(:has(> #videoBox:is(.app-fullscreen-video,.op-mobile-video-fullscreen)))::before {display:none;}
-  html body main.app > #player.screen > header.op89-player-header {padding:3px 0 !important;gap:4px 6px !important;}
+  html body main.app > #player.screen > header.op89-player-header {width:100% !important;padding:3px 0 !important;gap:4px 6px !important;}
   html body main.app > #player.screen > header.op89-player-header > .player-title-frame {padding:6px 8px !important;}
   html body main.app > #player.screen > header.op89-player-header #playerTitle {font-size:clamp(13px,2.4vw,16px) !important;line-height:1.16 !important;}
   html body main.app > #player.screen > #videoBox:not(.app-fullscreen-video):not(.op-mobile-video-fullscreen) {width:min(100%,max(180px,calc((100dvh - 100px - var(--safe-top) - var(--safe-bottom)) * 1.7778))) !important;align-self:center !important;margin:0 !important;}
+  html body main.app > #player.screen > .op87-control-deck {width:100% !important;margin:0 !important;}
+  html body main.app > #player.screen > .op87-control-deck > button.custom-control-btn {min-height:45px !important;gap:2px !important;padding:3px 1px !important;}
+  html body main.app > #player.screen > .osteo-v19-statusbar {margin:0 !important;}
+  html body main.app > #player.screen > .osteo-v19-statusbar .osteo-v19-statusbtn {min-height:32px !important;}
+  html body main.app > #player.screen > .video-premium-actions > button {min-height:40px !important;}
 }
 </style>
 </body>
