@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="osteo-pratik-version" content="88">
+<meta name="osteo-pratik-version" content="89">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!-- APP74 : accueil rapide et ajusté ; menus APP73 et audit APP72 conservés -->
 <link rel="preload" as="image" type="image/webp" href="osteo-mineral-bg.webp?v=71" fetchpriority="high">
@@ -7816,14 +7816,14 @@ assets/icons/icon-profil.webp
 </section>
 
 <section id="player" class="screen player-premium-screen">
-  <header class="top"><button class="icon round" onclick="backFromPlayer()">‹</button><div class="brand"><h1 class="logo">Lecteur</h1><p class="subtitle">Vidéo technique</p></div><button class="icon">♡</button></header>
-
-  <section class="player-title-frame" aria-label="Titre de la technique">
-    <small id="playerTitleKicker">Nom de la technique</small>
-    <h2 id="playerTitle" class="tech-title player-title-highlight">Technique</h2>
-  </section>
-
-  <div id="playerChips" class="chips player-chips-premium"></div>
+  <header class="top op89-player-header">
+    <button class="icon round" onclick="backFromPlayer()" aria-label="Retour">‹</button>
+    <div class="player-title-frame">
+      <small id="playerTitleKicker" hidden aria-hidden="true"></small>
+      <h2 id="playerTitle" class="tech-title player-title-highlight">Technique</h2>
+    </div>
+    <button class="icon op89-legacy-heart" aria-label="Favori">♡</button>
+  </header>
 
   <div id="videoBox" class="video-box video-box-adaptive custom-video-box">
     <button id="closeFullscreenVideo" class="video-close-fullscreen" onclick="closeVideoFullscreen()" aria-label="Fermer le plein écran">×</button>
@@ -7834,7 +7834,7 @@ assets/icons/icon-profil.webp
       <button id="customVideoPlayBig" class="custom-video-play-big" onclick="toggleCustomVideoPlayback()" aria-label="Lecture ou pause">▶</button>
       <div class="custom-video-caption">
         <strong id="customVideoState">Prêt à lire</strong>
-        <span id="customVideoHint">Lecteur Ostéo Pratik</span>
+        <span id="customVideoHint" hidden></span>
       </div>
     </div>
   </div>
@@ -7857,6 +7857,8 @@ assets/icons/icon-profil.webp
       <svg class="op87-media-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg><span>Plein écran</span>
     </button>
   </div>
+
+  <div id="playerChips" class="chips player-chips-premium"></div>
 
   <div class="video-premium-actions">
     <button class="secondary" onclick="openTechniqueTextPage()">Texte de la technique</button>
@@ -19535,7 +19537,11 @@ function setCustomVideoUI(state, hint){
   const stateEl = document.getElementById("customVideoState");
   const hintEl = document.getElementById("customVideoHint");
   if(stateEl) stateEl.textContent = state || "Prêt à lire";
-  if(hintEl) hintEl.textContent = hint || "Lecteur Ostéo Pratik";
+  if(hintEl){
+    const redundant = !hint || ["Lecteur Ostéo Pratik", "Commandes Ostéo Pratik", "Interface Ostéo Pratik"].includes(hint);
+    hintEl.textContent = redundant ? "" : hint;
+    hintEl.hidden = redundant;
+  }
 }
 
 function updateCustomPlayLabels(isPlaying){
@@ -35743,5 +35749,91 @@ html body #op22AppCardOverlay .op22-app-actions #op22AppFlipBtn {
   }
 })();
 </script>
+<style id="app89-player-clean">
+/* APP89 — Le nom de la technique devient l'unique titre du lecteur.
+   La mise en page ne modifie ni les sources, ni les statuts, ni le plein écran. */
+html:not(.op-video-fullscreen-open) body:not(.video-fullscreen-open) main.app > #player.screen:not(:has(> #videoBox:is(.app-fullscreen-video,.op-mobile-video-fullscreen))) {
+  padding-top:calc(6px + var(--safe-top)) !important;
+  gap:clamp(5px,1.1dvh,10px) !important;
+}
+html body main.app > #player.screen > header.top.op89-player-header {
+  display:grid !important;
+  grid-template-columns:42px minmax(0,1fr) 42px !important;
+  align-items:center !important;
+  height:auto !important;
+  min-height:44px !important;
+  max-height:none !important;
+  padding:0 !important;
+  margin:0 !important;
+  gap:7px !important;
+}
+/* Le coeur historique reste disponible au chargement ; une fois la barre
+   de suivi présente, on ne conserve que son bouton Favori déjà fonctionnel. */
+html body main.app > #player.screen:has(> .osteo-v19-statusbar) > header.op89-player-header > .op89-legacy-heart {
+  visibility:hidden !important;
+  pointer-events:none !important;
+}
+html body main.app > #player.screen > header.op89-player-header > .player-title-frame {
+  display:flex !important;
+  flex-direction:column !important;
+  justify-content:center !important;
+  align-items:center !important;
+  width:100% !important;
+  min-width:0 !important;
+  height:auto !important;
+  min-height:0 !important;
+  max-height:none !important;
+  margin:0 !important;
+  padding:4px 0 !important;
+  gap:0 !important;
+  background:none !important;
+  border:0 !important;
+  box-shadow:none !important;
+  backdrop-filter:none !important;
+  -webkit-backdrop-filter:none !important;
+}
+html body main.app > #player.screen > header.op89-player-header > .player-title-frame::before,
+html body main.app > #player.screen > header.op89-player-header > .player-title-frame::after,
+html body main.app > #player.screen #playerTitleKicker,
+html body main.app > #player.screen #customVideoHint[hidden] {
+  display:none !important;
+  content:none !important;
+}
+html body main.app > #player.screen > header.op89-player-header #playerTitle {
+  display:block !important;
+  width:100% !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  margin:0 !important;
+  padding:0 !important;
+  font-size:clamp(15px,4.2vw,20px) !important;
+  font-weight:750 !important;
+  line-height:1.16 !important;
+  text-align:center !important;
+  white-space:normal !important;
+  overflow:visible !important;
+  overflow-wrap:anywhere !important;
+  text-overflow:clip !important;
+}
+/* L'espace récupéré est réservé à la vidéo, respectant son format natif. */
+html body main.app > #player.screen > #videoBox:not(.app-fullscreen-video):not(.op-mobile-video-fullscreen) {
+  flex:1 1 0 !important;
+  max-height:none !important;
+}
+@media (orientation:landscape) and (max-height:520px) {
+  html:not(.op-video-fullscreen-open) body:not(.video-fullscreen-open) main.app > #player.screen:not(:has(> #videoBox:is(.app-fullscreen-video,.op-mobile-video-fullscreen))) {
+    grid-template-areas:"video head" "video controls" "video status" "video actions" !important;
+    grid-template-rows:minmax(min-content,1fr) auto auto auto !important;
+    gap:5px 9px !important;
+  }
+  html body main.app > #player.screen > header.op89-player-header {
+    align-self:start !important;
+    grid-area:head;
+  }
+  html body main.app > #player.screen > header.op89-player-header #playerTitle {
+    font-size:clamp(13px,2.4vw,18px) !important;
+  }
+}
+</style>
 </body>
 </html>
