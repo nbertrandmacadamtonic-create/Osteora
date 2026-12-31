@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="osteo-pratik-version" content="86">
+<meta name="osteo-pratik-version" content="87">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!-- APP74 : accueil rapide et ajusté ; menus APP73 et audit APP72 conservés -->
 <link rel="preload" as="image" type="image/webp" href="osteo-mineral-bg.webp?v=71" fetchpriority="high">
@@ -7839,11 +7839,23 @@ assets/icons/icon-profil.webp
     </div>
   </div>
 
-  <div class="custom-video-controls" aria-label="Commandes de lecture">
-    <button class="custom-control-btn" onclick="toggleCustomVideoPlayback()"><span id="customVideoPlayLabel">Lecture</span></button>
-    <button class="custom-control-btn" onclick="stopCustomVideoPlayback()">Stop</button>
-    <button class="custom-control-btn" onclick="toggleCustomVideoMute()"><span id="customVideoMuteLabel">Son</span></button>
-    <button class="custom-control-btn" onclick="openVideoFullscreen()">⛶ Plein écran</button>
+  <div class="custom-video-controls op87-control-deck" aria-label="Commandes de lecture">
+    <button type="button" class="custom-control-btn op87-play" id="op87Play" aria-label="Lecture" aria-pressed="false" data-playing="false" onclick="toggleCustomVideoPlayback()">
+      <svg class="op87-media-icon op87-icon-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M7 4.5a1 1 0 0 1 1.5-.86l13 7.5a1 1 0 0 1 0 1.72l-13 7.5A1 1 0 0 1 7 19.5z"/></svg>
+      <svg class="op87-media-icon op87-icon-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><rect x="6" y="4" width="4.5" height="16" rx="1"/><rect x="13.5" y="4" width="4.5" height="16" rx="1"/></svg>
+      <span id="customVideoPlayLabel">Lecture</span>
+    </button>
+    <button type="button" class="custom-control-btn op87-stop" aria-label="Arrêter la vidéo" onclick="stopCustomVideoPlayback()">
+      <svg class="op87-media-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2"/></svg><span>Stop</span>
+    </button>
+    <button type="button" class="custom-control-btn op87-sound" id="op87Sound" aria-label="Couper le son" aria-pressed="false" data-muted="false" onclick="toggleCustomVideoMute()">
+      <svg class="op87-media-icon op87-icon-sound" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9H7l5-4v14l-5-4H3z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>
+      <svg class="op87-media-icon op87-icon-muted" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9H7l5-4v14l-5-4H3z"/><path d="m16 9 5 6m0-6-5 6"/></svg>
+      <span id="customVideoMuteLabel">Son</span>
+    </button>
+    <button type="button" class="custom-control-btn op87-full" aria-label="Plein écran" onclick="openVideoFullscreen()">
+      <svg class="op87-media-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg><span>Plein écran</span>
+    </button>
   </div>
 
   <div class="video-premium-actions">
@@ -8197,9 +8209,9 @@ assets/icons/icon-profil.webp
 <div class="op85-followup" id="op85Followup">
   <div class="op85-heading"><h1>Mon suivi</h1><p>Votre progression dans les techniques ostéopathiques.</p></div>
   <nav class="op85-tabs" role="tablist" aria-label="Mon suivi">
-    <button type="button" class="op85-tab" role="tab" data-op85-view="global" aria-selected="true" aria-controls="op85Global">Synthèse</button>
-    <button type="button" class="op85-tab" role="tab" data-op85-view="techniques" aria-selected="false" aria-controls="op85Techniques">Techniques</button>
-    <button type="button" class="op85-tab" role="tab" data-op85-view="quiz" aria-selected="false" aria-controls="op85Quiz">Quiz</button>
+    <button type="button" class="op85-tab" role="tab" data-op85-view="global" aria-selected="true" aria-controls="op85Global"><svg class="op87-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19V5m0 14h16M8 15l4-4 3 2 5-6"/></svg>Synthèse</button>
+    <button type="button" class="op85-tab" role="tab" data-op85-view="techniques" aria-selected="false" aria-controls="op85Techniques"><svg class="op87-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6v14m0-14C9 4 5 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-2-1-6-1-9 1Z"/></svg>Techniques</button>
+    <button type="button" class="op85-tab" role="tab" data-op85-view="quiz" aria-selected="false" aria-controls="op85Quiz"><svg class="op87-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="4" width="14" height="17" rx="2"/><rect x="9" y="2.5" width="6" height="4" rx="1"/><path d="m9 13 2 2 4-4"/></svg>Quiz</button>
   </nav>
   <div class="op85-panel op85-pending" id="op85Pending" aria-live="polite"><span class="op85-spinner" aria-hidden="true"></span><p id="op85Status">Chargement de votre suivi…</p><button class="op85-action" id="op85Retry" type="button" hidden>Réessayer</button></div>
   <div class="op85-views" id="op85Views" hidden>
@@ -8218,10 +8230,25 @@ assets/icons/icon-profil.webp
       <article class="op85-panel op85-learning"><h2>Apprentissage</h2><p class="op85-muted">Pour la région sélectionnée</p><div class="op85-learning-grid"><div><strong id="op85RegionSheets">—</strong><span>Cartes consultées</span></div><div><strong id="op85RegionMastered">—</strong><span>Maîtrisées</span></div><div><strong id="op85RegionReview">—</strong><span>À revoir</span></div></div></article>
       <p class="op85-footnote">Une technique visionnée ne compte qu’une fois.</p>
     </section>
-    <section class="op85-view" id="op85Quiz" role="tabpanel" data-op85-panel="quiz" hidden>
-      <article class="op85-panel op85-quiz-hero"><h2>Dernier quiz</h2><p class="op85-muted" id="op85LatestQuizTitle">Aucun résultat enregistré</p><div class="op85-ring op85-quiz-ring" id="op85LatestQuizRing" style="--pct:0%;--accent:var(--op85-mint)"><div class="op85-ring-inner"><strong class="op85-ring-num" id="op85LatestQuizPercent">—</strong><small>de réussite</small></div></div><strong class="op85-quiz-total" id="op85LatestQuizScore">Aucun quiz terminé</strong><p class="op85-muted" id="op85LatestQuizDate"></p><button type="button" class="op85-action" id="op85StartQuiz">Ouvrir les quiz <span aria-hidden="true">›</span></button></article>
-      <article class="op85-panel op85-answer-card" id="op85AnswerCard" hidden><h2>Résultat détaillé</h2><p class="op85-muted">Répartition des réponses</p><div class="op85-answer-grid" id="op85Answers" role="img" aria-label="Répartition des réponses"></div><div class="op85-answer-legend"><span><i></i><b id="op85GoodCount">0</b> bonnes</span><span><i></i><b id="op85BadCount">0</b> incorrectes</span></div></article>
-      <article class="op85-panel op85-history"><div class="op85-panel-head"><div><h2>Évolution des scores</h2><p class="op85-muted" id="op85HistoryCaption">Historique réel des quiz</p></div><span class="op85-history-number" id="op85HistoryCount">—</span></div><div id="op85HistoryList" class="op85-history-list"></div></article>
+    <section class="op85-view op87-quiz-view" id="op85Quiz" role="tabpanel" data-op85-panel="quiz" hidden>
+      <article class="op85-panel op85-quiz-hero op87-quiz-result">
+        <div class="op85-ring op85-quiz-ring" id="op85LatestQuizRing" style="--pct:0%;--accent:var(--op85-orange)"><div class="op85-ring-inner"><strong class="op85-ring-num" id="op85LatestQuizPercent">—</strong><small>de réussite</small></div></div>
+        <div class="op87-quiz-detail">
+          <h2>Dernier quiz</h2>
+          <p class="op85-muted" id="op85LatestQuizTitle">Aucun résultat enregistré</p>
+          <strong class="op85-quiz-total" id="op85LatestQuizScore">Aucun quiz terminé</strong>
+          <p class="op85-muted" id="op85LatestQuizDate"></p>
+        </div>
+        <div class="op87-answer-inline" id="op85AnswerCard" hidden>
+          <div class="op85-answer-grid" id="op85Answers" role="img" aria-label="Répartition des réponses"></div>
+          <div class="op85-answer-legend"><span><i></i><b id="op85GoodCount">0</b> bonnes</span><span><i></i><b id="op85BadCount">0</b> incorrectes</span></div>
+        </div>
+      </article>
+      <article class="op85-panel op85-history op87-history">
+        <div class="op85-panel-head"><div><h2>Derniers résultats</h2><p class="op85-muted" id="op85HistoryCaption">Historique réel des quiz</p></div><span class="op85-history-number" id="op85HistoryCount">—</span></div>
+        <div id="op85HistoryList" class="op85-history-list"></div>
+      </article>
+      <button type="button" class="op85-action op87-quiz-cta" id="op85StartQuiz"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><rect x="9" y="2.5" width="6" height="4" rx="1"/><path d="m9 13 2 2 4-4"/></svg>Ouvrir les quiz <span aria-hidden="true">›</span></button>
     </section>
   </div>
 </div>
@@ -34966,11 +34993,11 @@ html body main.app > #home.screen #lastPracticeCard #homeCount{display:none!impo
   setText('op85HistoryCaption',history.length>1?'Derniers résultats enregistrés':history.length===1?'Un premier résultat enregistré':'Historique réel des quiz');
   const list=$('op85HistoryList');
   if(history.length<2){list.innerHTML='<p class="op85-muted">'+(history.length?'L’évolution sera visible après un prochain quiz.':unavailable?'Historique momentanément indisponible.':'Terminez un quiz pour suivre votre progression.')+'</p>';}
-  else{list.innerHTML=history.slice(0,4).map(q=>`<div class="op85-history-row"><strong title="${esc(q.title)}">${esc(q.title)}</strong><b>${q.score}/${q.total} · ${q.percent}%</b><span class="op85-history-date">${esc(dateLabel(q.date)||'Date non renseignée')}</span><div class="op85-track" style="--zone:#6fdbec;--w:${q.percent}%"><i class="op85-fill"></i></div></div>`).join('');}
+  else{list.innerHTML=history.slice(0,3).map(q=>`<div class="op85-history-row"><div class="op87-history-info"><strong title="${esc(q.title)}">${esc(q.title)}</strong><span class="op85-history-date">${esc(dateLabel(q.date)||'Date non renseignée')} · ${q.score}/${q.total}</span></div><div class="op85-track" style="--zone:#f2b779;--w:${q.percent}%"><i class="op85-fill"></i></div><b>${q.percent}%</b></div>`).join('');}
   $('op85AnswerCard').hidden=!last;
   if(!last){setText('op85QuizOverviewCaption',unavailable?'Résultats indisponibles':'Aucun quiz enregistré');setText('op85QuizOverviewScore','—');setText('op85LatestQuizTitle',unavailable?'Résultats momentanément indisponibles':'Aucun résultat enregistré');setText('op85LatestQuizPercent','—');setRing('op85LatestQuizRing',0);setText('op85LatestQuizScore',unavailable?'Réessayez plus tard':'Aucun quiz terminé');setText('op85LatestQuizDate','');$('op85Answers').replaceChildren();return;}
   setText('op85QuizOverviewCaption',last.percent+' % · '+last.title);$('op85QuizOverviewScore').innerHTML=last.score+'<small>/'+last.total+'</small>';
-  setText('op85LatestQuizTitle',last.title);setPercent('op85LatestQuizPercent',last.percent);setRing('op85LatestQuizRing',last.percent);setText('op85LatestQuizScore',last.score+' / '+last.total+' bonnes réponses');setText('op85LatestQuizDate',dateLabel(last.date));setText('op85GoodCount',last.score);setText('op85BadCount',last.total-last.score);
+  setText('op85LatestQuizTitle',last.title);setPercent('op85LatestQuizPercent',last.percent);setRing('op85LatestQuizRing',last.percent);setText('op85LatestQuizScore',last.score+' / '+last.total);setText('op85LatestQuizDate',dateLabel(last.date));setText('op85GoodCount',last.score);setText('op85BadCount',last.total-last.score);
   const answers=$('op85Answers');answers.setAttribute('aria-label',`${last.score} bonnes réponses ; ${last.total-last.score} incorrectes`);
   if(last.total<=24)answers.innerHTML=Array.from({length:last.total},(_,i)=>`<i class="${i>=last.score?'op85-wrong':''}"></i>`).join('');
   else answers.innerHTML=(last.score?`<i style="flex:${last.score}"></i>`:'')+(last.total-last.score?`<i class="op85-wrong" style="flex:${last.total-last.score}"></i>`:'');
@@ -35199,5 +35226,188 @@ html body main.app > #player.screen > .video-premium-actions > .osteo-v157-open-
 /* En cas de zoom important, ne jamais couper le titre ou une commande :
    overflow-y:auto demeure comme repli d'accessibilité. */
 </style>
+<style id="app87-design">
+/* APP87 : commandes minérales en relief et vrais statuts du compte. */
+html body main.app > #player.screen > .osteo-v19-statusbar {
+  flex:0 0 auto !important;min-width:0 !important;width:100% !important;
+  display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+  gap:5px !important;margin:0 !important;padding:0 !important;
+}
+html body main.app > #player.screen > .osteo-v19-statusbar .osteo-v19-statusbtn {
+  min-width:0 !important;min-height:36px !important;padding:5px 3px !important;
+  border-radius:12px !important;font-size:11px !important;line-height:1.16 !important;white-space:normal !important;
+  font-weight:750 !important;color:#d0dce1 !important;border:1px solid #718c976e !important;
+  background:linear-gradient(145deg,#334951,#1a3039) !important;
+  box-shadow:inset 0 1px 0 #f1ffff0c !important;
+}
+html body main.app > #player.screen > .osteo-v19-statusbar .osteo-v19-view[disabled] {opacity:1 !important;}
+html body main.app > #player.screen > .osteo-v19-statusbar .osteo-v19-statusbtn.is-viewed {
+  color:#a0f1d7 !important;border-color:#79d9be9c !important;background:linear-gradient(145deg,#254a42,#1a362f) !important;
+}
+html body main.app > #player.screen > .osteo-v19-statusbar .osteo-v19-review {
+  color:#f2b779 !important;border-color:#d6a86a75 !important;background:linear-gradient(145deg,#493e30,#282d2d) !important;
+}
+html body main.app > #player.screen > .osteo-v19-statusbar .osteo-v19-review:not(.is-review)::before {content:"↶ ";font-size:15px;line-height:.7;}
+html body main.app > #player.screen > .osteo-v19-statusbar .osteo-v19-review.is-review {
+  color:#ffe0ac !important;border-color:#f2b779 !important;background:linear-gradient(145deg,#74583a,#483723) !important;
+}
+html body main.app > #player.screen > .osteo-v19-statusbar .osteo-v19-review:disabled {opacity:.72 !important;}
+html body main.app > #player.screen > .osteo-v19-statusbar .osteo-v19-favorite {
+  color:#f1a4b9 !important;border-color:#d589a176 !important;background:linear-gradient(145deg,#44313e,#2a2734) !important;
+}
+html body main.app > #player.screen > .osteo-v19-statusbar .osteo-v19-favorite.is-favorite {
+  color:#ffe3eb !important;border-color:#ffa5be !important;background:linear-gradient(145deg,#9a526e,#60374d) !important;
+}
+html body main.app > #player.screen > .op87-control-deck {
+  border:1px solid #7899a45b !important;border-radius:20px !important;
+  padding:6px !important;gap:6px !important;background:linear-gradient(160deg,#142c34,#0c1a21) !important;
+  box-shadow:0 6px 18px #0004 !important;
+}
+html body main.app > #player.screen > .op87-control-deck > button.custom-control-btn {
+  display:flex !important;flex-direction:column !important;justify-content:center !important;align-items:center !important;gap:5px !important;
+  min-height:61px !important;padding:6px 2px 5px !important;border-radius:13px !important;
+  border:1px solid #728e9780 !important;background:linear-gradient(150deg,#304954,#162a34) !important;
+  color:#e4eff4 !important;box-shadow:inset 0 1px 0 #d9f6fc20,0 4px 8px #0006 !important;
+}
+html body main.app > #player.screen > .op87-control-deck > button.custom-control-btn > span {
+  font-size:clamp(10px,2.7vw,12px) !important;line-height:1.1 !important;text-align:center !important;white-space:normal !important;
+  font-weight:700 !important;color:#d9e7ea !important;
+}
+#player .op87-media-icon {display:block;width:25px;height:25px;flex:none;pointer-events:none;color:inherit;}
+html body main.app > #player.screen > .op87-control-deck > button.op87-play {
+  color:#d7fbff !important;border-color:#79d6e5 !important;background:linear-gradient(145deg,#427480,#22434d) !important;
+  box-shadow:inset 0 1px 0 #dffbff30,0 0 15px #59d9ec24,0 4px 8px #0005 !important;
+}
+html body main.app > #player.screen > .op87-control-deck > button.op87-sound[data-muted="true"] {
+  color:#f2b779 !important;border-color:#c49c687e !important;
+}
+#player .op87-play[data-playing="false"] .op87-icon-pause,#player .op87-play[data-playing="true"] .op87-icon-play,
+#player .op87-sound[data-muted="false"] .op87-icon-muted,#player .op87-sound[data-muted="true"] .op87-icon-sound {display:none !important;}
+#player .op87-control-deck > button:focus-visible,#player .osteo-v19-statusbar > button:focus-visible {outline:2px solid #acedf6;outline-offset:2px;}
+html body main.app > #player.screen > .op87-control-deck > button:active {transform:translateY(1px);}
+@media(max-height:700px) {
+  html:not(.op-video-fullscreen-open) body:not(.video-fullscreen-open) main.app > #player.screen:not(:has(> #videoBox:is(.app-fullscreen-video,.op-mobile-video-fullscreen))) {gap:5px !important;}
+  html body main.app > #player.screen > .op87-control-deck {padding:4px !important;gap:4px !important;}
+  html body main.app > #player.screen > .op87-control-deck > button.custom-control-btn {min-height:54px !important;gap:3px !important;padding:4px 2px !important;}
+  #player .op87-media-icon {width:23px;height:23px;}
+  html body main.app > #player.screen > .osteo-v19-statusbar .osteo-v19-statusbtn {min-height:34px !important;font-size:10px !important;}
+}
+@media(orientation:landscape) and (max-height:520px) {
+  html:not(.op-video-fullscreen-open) body:not(.video-fullscreen-open) main.app > #player.screen:not(:has(> #videoBox:is(.app-fullscreen-video,.op-mobile-video-fullscreen))) {
+    grid-template-areas:"video head" "video title" "video status" "video controls" "video actions" !important;
+    grid-template-rows:auto minmax(0,1fr) auto auto auto !important;
+  }
+  html body main.app > #player.screen > .osteo-v19-statusbar {grid-area:status;}
+  html body main.app > #player.screen > .op87-control-deck {padding:3px !important;gap:3px !important;}
+  html body main.app > #player.screen > .op87-control-deck > button.custom-control-btn {min-height:47px !important;padding:3px 1px !important;gap:2px !important;}
+  #player .op87-media-icon {width:21px;height:21px;}
+  html body main.app > #player.screen > .osteo-v19-statusbar .osteo-v19-statusbtn {min-height:30px !important;font-size:9.5px !important;}
+}
+
+/* Mon suivi : Synthèse neutre, Techniques turquoise, Quiz ambré. */
+#progress .op85-tabs {gap:4px;border-radius:16px;}
+#progress .op85-tab {display:flex;align-items:center;justify-content:center;gap:4px;min-height:39px;border:1px solid transparent;font-size:12px;font-weight:700;line-height:1.1;}
+#progress .op87-tab-icon {width:15px;height:15px;flex:none;}
+#progress .op85-tab[data-op85-view="techniques"] {color:#76d8e6;border-color:#76d8e63e;background:#4ec9e010;}
+#progress .op85-tab[data-op85-view="quiz"] {color:#f2b779;border-color:#f2b77939;background:#f2b77913;}
+#progress .op85-tab[data-op85-view="global"][aria-selected="true"] {background:linear-gradient(145deg,#435c62,#2d434b);border-color:#96b9c066;color:#eff8f7;}
+#progress .op85-tab[data-op85-view="techniques"][aria-selected="true"] {background:linear-gradient(145deg,#5eb7c5,#305e69);border-color:#97eef7;color:#f0fcff;}
+#progress .op85-tab[data-op85-view="quiz"][aria-selected="true"] {background:linear-gradient(145deg,#e8b980,#ab794b);border-color:#ffe0ae;color:#21170e;box-shadow:0 2px 11px #e6ac6440;}
+#progress .op85-tab:focus-visible {outline-offset:2px;}
+#progress .op85-last-quiz .op85-quiz-icon {color:var(--op85-orange);border-color:#f2b77958;background:#f2b77914;}
+#progress .op85-last-quiz .op85-quiz-value {color:var(--op85-orange);}
+#progress .op87-quiz-view {gap:9px;}
+#progress .op87-quiz-result {
+  display:grid;grid-template-columns:94px minmax(0,1fr);column-gap:12px;row-gap:9px;
+  align-items:center;text-align:left;padding:12px 13px;
+}
+#progress .op87-quiz-result .op85-quiz-ring {width:94px;max-width:100%;margin:0;padding:6px;}
+#progress .op87-quiz-result .op85-ring-num {font-size:27px;}
+#progress .op87-quiz-result .op85-ring-num span {font-size:15px;margin-left:1px;}
+#progress .op87-quiz-detail {min-width:0;display:grid;gap:3px;align-content:center;}
+#progress .op87-quiz-detail h2 {font-size:13px;color:var(--op85-muted);}
+#progress #op85LatestQuizTitle {font-size:14px;color:#f1f7f8;font-weight:700;overflow-wrap:anywhere;line-height:1.2;}
+#progress .op87-quiz-result .op85-quiz-total {font-size:23px;letter-spacing:-.4px;line-height:1.12;overflow-wrap:anywhere;}
+#progress #op85LatestQuizDate {font-size:11px;}
+#progress .op87-answer-inline {grid-column:1/-1;border-top:1px solid #9dbdc733;padding-top:8px;display:grid;gap:7px;min-width:0;}
+#progress .op87-answer-inline .op85-answer-grid {height:5px;max-width:100%;margin:0;gap:2px;}
+#progress .op87-answer-inline .op85-answer-grid i {border-radius:4px;}
+#progress .op87-answer-inline .op85-answer-legend {display:grid;grid-template-columns:1fr 1fr;gap:7px;font-size:11px;}
+#progress .op87-answer-inline .op85-answer-legend span {gap:5px;}
+#progress .op87-answer-inline .op85-answer-legend b {font-size:15px;color:#f0fafb;}
+#progress .op87-answer-inline .op85-answer-legend span:last-child>i,#progress .op87-answer-inline .op85-answer-grid .op85-wrong {background:#f3a5a2;}
+#progress .op87-history {padding:10px 12px;}
+#progress .op87-history .op85-panel-head {margin:0 0 5px;}
+#progress .op87-history .op85-history-number {font-size:11px;color:var(--op85-orange);}
+#progress .op87-history .op85-history-list {gap:0;}
+#progress .op87-history .op85-history-row {
+  grid-template-columns:minmax(0,1fr) clamp(47px,17vw,72px) 36px;
+  grid-template-areas:"info bar percent";gap:7px;align-items:center;padding:6px 0;border-top:1px solid #8eabb72b;
+}
+#progress .op87-history .op87-history-info {grid-area:info;min-width:0;}
+#progress .op87-history .op87-history-info strong {display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px;}
+#progress .op87-history .op85-history-date {display:block;margin-top:3px;font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#progress .op87-history .op85-history-row .op85-track {grid-area:bar;width:100%;height:5px;}
+#progress .op87-history .op85-history-row b {grid-area:percent;color:var(--op85-orange);font-size:12px;text-align:right;}
+#progress .op87-history .op85-muted {margin:0;line-height:1.3;}
+#progress .op87-history #op85HistoryCaption {display:none;}
+#progress .op87-quiz-cta {display:flex;align-items:center;justify-content:center;gap:7px;min-height:43px;width:100%;border-radius:13px;color:#ffe2b7;border-color:#ecc08d8c;background:linear-gradient(150deg,#725638,#493720);}
+#progress .op87-quiz-cta svg {width:18px;height:18px;flex:none;}
+#progress .op87-quiz-cta>span {font-size:18px;line-height:1;}
+/* Une vue compacte : sans hauteur rigide pour le titre, y compris les quiz longs. */
+html body main.app > #progress.stats-screen:has(.op85-tab[data-op85-view="quiz"][aria-selected="true"]) {
+  display:flex !important;flex-direction:column !important;gap:6px !important;
+  padding:calc(7px + var(--safe-top)) 12px calc(78px + var(--safe-bottom)) !important;
+}
+html body main.app > #progress.stats-screen:has(.op85-tab[data-op85-view="quiz"][aria-selected="true"]) > .top {
+  min-height:42px !important;height:42px !important;flex:0 0 auto!important;margin:0!important;
+}
+#progress .op85-followup:has(.op85-tab[data-op85-view="quiz"][aria-selected="true"]) {display:flex!important;flex-direction:column;flex:1;min-height:0;gap:7px;}
+#progress .op85-followup:has(.op85-tab[data-op85-view="quiz"][aria-selected="true"]) .op85-heading {margin:0 1px;}
+#progress .op85-followup:has(.op85-tab[data-op85-view="quiz"][aria-selected="true"]) .op85-heading h1 {font-size:clamp(24px,6.6vw,29px);}
+#progress .op85-followup:has(.op85-tab[data-op85-view="quiz"][aria-selected="true"]) .op85-heading p {display:none;}
+#progress .op85-followup:has(.op85-tab[data-op85-view="quiz"][aria-selected="true"]) .op85-tabs {margin:0;}
+#progress .op85-followup:has(.op85-tab[data-op85-view="quiz"][aria-selected="true"]) .op85-views {min-height:0;flex:1;}
+@media(max-height:680px) {
+  #progress .op87-quiz-view {gap:6px;}
+  #progress .op87-quiz-result {padding:9px 10px;column-gap:9px;row-gap:6px;grid-template-columns:82px minmax(0,1fr);}
+  #progress .op87-quiz-result .op85-quiz-ring {width:82px;padding:5px;}
+  #progress .op87-quiz-result .op85-ring-num {font-size:25px;}
+  #progress .op87-quiz-result .op85-quiz-total {font-size:20px;}
+  #progress .op87-answer-inline {padding-top:6px;gap:4px;}
+  #progress .op87-history {padding:8px 10px;}
+  #progress .op87-history .op85-history-row {padding:5px 0;}
+  #progress .op85-tab {min-height:36px;}
+  #progress .op87-quiz-cta {min-height:40px;}
+}
+@media(max-width:350px) {
+  #progress .op87-tab-icon {display:none;}
+  #progress .op85-tab {font-size:11px;}
+  #progress .op87-history .op85-history-row {grid-template-columns:minmax(0,1fr) 44px 32px;}
+}
+@media(max-height:620px) and (orientation:portrait) {
+  html body main.app > #player.screen > #videoBox:not(.app-fullscreen-video):not(.op-mobile-video-fullscreen) {min-height:112px !important;}
+  html body main.app > #player.screen > .player-title-frame {padding:5px 8px !important;}
+}
+</style>
+<script id="app87-visual-controls">
+/* APP87. Le moteur de lecture existant reste la source de vérité.
+   Les pictogrammes suivent ses libellés, également lors d'un reset ou
+   des notifications Vimeo / MP4. */
+(()=>{
+  const play=document.getElementById('op87Play'),sound=document.getElementById('op87Sound');
+  const playLabel=document.getElementById('customVideoPlayLabel'),soundLabel=document.getElementById('customVideoMuteLabel');
+  if(!play||!sound||!playLabel||!soundLabel)return;
+  function refreshIcons(){
+    const playing=playLabel.textContent.trim().toLowerCase()==='pause';
+    const muted=soundLabel.textContent.trim().toLowerCase()==='muet';
+    play.dataset.playing=String(playing);play.setAttribute('aria-pressed',String(playing));play.setAttribute('aria-label',playing?'Pause':'Lecture');
+    sound.dataset.muted=String(muted);sound.setAttribute('aria-pressed',String(muted));sound.setAttribute('aria-label',muted?'Rétablir le son':'Couper le son');
+  }
+  const observer=new MutationObserver(refreshIcons);
+  [playLabel,soundLabel].forEach(label=>observer.observe(label,{childList:true,characterData:true,subtree:true}));
+  refreshIcons();
+})();
+</script>
 </body>
 </html>
