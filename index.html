@@ -2,8 +2,22 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="osteo-pratik-version" content="107">
+<meta name="osteo-pratik-version" content="108">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<!-- APP108 : écran de lancement indépendant de l'interface et chargement déterministe. -->
+<style id="op-startup-style108">
+#opStartup108{display:none}
+html.op-boot-pending108{background:#09151c!important}
+html.op-boot-pending108 main.app{visibility:hidden!important}
+html.op-boot-pending108 #opStartup108{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;padding:24px;z-index:2147483647;background:#09151c url("osteo-mineral-bg.webp?v=71") center/cover no-repeat;color:#e3fcff;font:600 14px/1.5 system-ui,sans-serif;text-align:center}
+#opStartup108 img{width:min(190px,52vw);height:auto;object-fit:contain}
+#opStartup108 button{appearance:none;min-height:44px;padding:8px 18px;border:1px solid #78cbd0;border-radius:14px;background:#102b35;color:#e3fcff;font:inherit}
+#opStartup108 button[hidden]{display:none!important}
+#opStartup108 .op-startup-indicator108{width:26px;height:26px;border:2px solid #78cbd044;border-top-color:#a3f4fd;border-radius:50%;animation:opStartupRotation108 .9s linear infinite}
+@keyframes opStartupRotation108{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#opStartup108 .op-startup-indicator108{animation:none}}
+</style>
+<script src="startup-app108.js?v=108"></script>
 <!-- APP74 : accueil rapide et ajusté ; menus APP73 et audit APP72 conservés -->
 <link rel="preload" as="image" type="image/webp" href="osteo-mineral-bg.webp?v=71" fetchpriority="high">
 <link rel="preload" as="style" href="osteo-mineral-premium.css?v=71">
@@ -7356,6 +7370,12 @@ html body #profile #opProfileFooter83[hidden]{display:none!important}
 </style>
 </head>
 <body>
+<div id="opStartup108" role="status" aria-live="polite">
+  <img src="assets/images/logo-osteo-pratik-title-transparent.webp" alt="Ostéo Pratik">
+  <span class="op-startup-indicator108" aria-hidden="true"></span>
+  <span data-boot-status>Chargement de l’application…</span>
+  <button type="button" hidden>Réessayer</button>
+</div>
 
 <!--
 LOGOS À DÉPOSER DANS GITHUB :
@@ -27833,7 +27853,7 @@ if(originalGoForZoneStats && !window.__zoneStatsGoPatched){
 }
 </style>
 
-<script src="https://player.vimeo.com/api/player.js"></script>
+<script async data-osteo-vimeo-api="1" src="https://player.vimeo.com/api/player.js"></script>
 <script>
 
 /* === VALIDATION VIDÉO : une technique est comptée seulement si la vidéo est presque entièrement vue === */
@@ -33268,8 +33288,20 @@ if(!window.__osteoVimeoEventsPatched){
 }
 </style>
 
-<script src="backoffice-bridge-app107.js?v=107"></script>
-<script src="revision-cards-v22_2-integration-app107.js?v=107"></script>
+<script src="backoffice-bridge-app108.js?v=108"></script>
+<script src="revision-cards-v22_2-integration-app108.js?v=108"></script>
+<!-- Ordre explicite, sans cache-busting aléatoire ni chargeur récursif. -->
+<script defer src="supabase-config.js?v=108"></script>
+<script defer src="auth-app-v18-app108.js?v=108"></script>
+<script defer src="user-role-v20.js?v=108"></script>
+<script defer src="user-data-v19.js?v=108"></script>
+<script defer src="content-pages-app108.js?v=108"></script>
+<script defer src="languages-app50.js?v=108"></script>
+<script defer src="navigation-app56.js?v=108"></script>
+<script defer src="cgu-acceptance-app108.js?v=108"></script>
+<script defer src="audio-back-app74.js?v=108"></script>
+<script defer src="medailles-fun-app82.js?v=108"></script>
+<script defer src="home-rewards-app83.js?v=108"></script>
 <!-- APP69 — habillage Minéral Premium uniquement -->
 <link rel="stylesheet" href="osteo-mineral-premium.css?v=71" />
 <style id="app73-video-menu-fit">
