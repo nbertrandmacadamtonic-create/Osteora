@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="osteo-pratik-version" content="99">
+<meta name="osteo-pratik-version" content="100">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!-- APP74 : accueil rapide et ajusté ; menus APP73 et audit APP72 conservés -->
 <link rel="preload" as="image" type="image/webp" href="osteo-mineral-bg.webp?v=71" fetchpriority="high">
@@ -36591,6 +36591,34 @@ html body main.app > #revision.screen.active > .revision-scroll-spacer {
 @media (max-width:350px) {
   html body main.app > #zones.screen > .op99-search-hub {padding:8px !important;}
   html body main.app > #zones.screen .op99-search-hub .catalogue-zone-mini {padding:9px 5px !important;gap:4px 3px !important;}
+}
+</style>
+<style id="app100-catalogue-icon-centering">
+/* APP100 : le cadre et le pictogramme forment un seul bloc centré.
+   Les quatre images originales, leurs couleurs et la grille APP99 sont conservées. */
+html body main.app > #zones.screen .op99-search-hub .catalogue-zone-mini > .mini-zone-icon {
+  position:relative !important;
+  box-sizing:border-box !important;
+  display:block !important;
+  justify-self:center !important;
+  align-self:center !important;
+  isolation:isolate;
+}
+html body main.app > #zones.screen .op99-search-hub .catalogue-zone-mini > .mini-zone-icon > img {
+  position:absolute !important;
+  inset:auto !important;
+  left:50% !important;
+  top:50% !important;
+  width:120% !important;
+  height:120% !important;
+  max-width:none !important;
+  max-height:none !important;
+  margin:0 !important;
+  padding:0 !important;
+  object-fit:contain !important;
+  object-position:50% 50% !important;
+  transform:translate(-50%,-50%) !important;
+  pointer-events:none;
 }
 </style>
 </body>
