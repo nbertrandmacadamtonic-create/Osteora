@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex"><title>Ostéo Pratik — proposition visuelle Quiz</title>
+<style>
+*{box-sizing:border-box}html{background:#071019;color:#f1f8fa;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}body{margin:0}
+body{display:flex;flex-direction:column;align-items:center;min-height:100vh}
+.preview-note{width:min(100%,430px);font-size:11px;line-height:1.4;padding:10px 16px;text-align:center;color:#adbec9;background:#071019}
+.phone{position:relative;width:min(100%,430px);min-height:calc(100svh - 36px);padding:16px 16px max(16px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;background:#0a1a21 url("osteo-mineral-bg.webp?v=71") center center/cover no-repeat;isolation:isolate;border-radius:20px;overflow:hidden}
+.phone::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(3,12,19,.25),rgba(4,13,20,.14) 50%,rgba(3,12,19,.45))}
+.top{display:grid;grid-template-columns:39px 1fr 39px;align-items:center;height:42px}
+.top img{width:53px;height:40px;object-fit:contain;justify-self:center}
+.top .icon{height:39px;width:39px;display:grid;place-items:center;border:1px solid #6b9aab42;background:#081921a6;border-radius:12px;color:#c3dce2;font-size:24px;line-height:1}
+.title{border:1.4px solid #8cc9ce;border-radius:16px;background:#153039e8;padding:10px 14px;text-align:center}
+.title h1{font-size:22px;line-height:1.15;letter-spacing:-.5px;margin:0;font-weight:850}
+.title p{margin:3px 0 0;color:#b6cdd0;font-size:12px;font-weight:500;line-height:1.35}
+.content{display:flex;flex:1;flex-direction:column;justify-content:center;gap:11px;padding:2px 0}
+.category{font-weight:750;font-size:15px;margin:4px 2px 0;letter-spacing:-.15px}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) 28px;align-items:center;gap:10px;padding:11px 11px;min-height:74px;border-radius:17px;border:1px solid color-mix(in srgb,var(--zone),transparent 47%);background:linear-gradient(130deg,color-mix(in srgb,var(--zone),#09202d 89%),#081828ed)}
+.row strong{display:block;font-size:15px;font-weight:800;line-height:1.2}
+.row small{display:block;margin-top:4px;font-size:11px;color:#bad0d8;line-height:1.25}
+.row .circle{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;border:1px solid color-mix(in srgb,var(--zone),transparent 25%);color:var(--zone);font-size:24px;font-weight:750;background:color-mix(in srgb,var(--zone),transparent 92%);box-shadow:0 0 18px color-mix(in srgb,var(--zone),transparent 88%)}
+.circle img{width:37px;height:37px;object-fit:contain}
+.arrow{border:1px solid var(--zone);color:var(--zone);border-radius:50%;display:grid;place-items:center;width:26px;height:26px;line-height:1;font-size:18px;font-weight:600;justify-self:end}
+.panel{padding:10px;border:1px solid #78b1b76e;border-radius:20px;background:#10292eec;display:flex;flex-direction:column;gap:9px}
+.panel-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:3px 2px}
+.panel-heading h2{font-size:15px;line-height:1.15;margin:0;font-weight:800}
+.panel-heading span{font-size:10px;color:#b6dadd;text-align:right;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tile{min-width:0;display:grid;grid-template-columns:minmax(0,1fr) 26px;grid-template-rows:55px minmax(33px,auto) auto;gap:1px 5px;padding:9px 9px 8px;align-items:center;background:radial-gradient(ellipse at 50% 20%,color-mix(in srgb,var(--zone),#071927 91%),#081526 80%);border:1px solid color-mix(in srgb,var(--zone),transparent 50%);border-radius:16px}
+.anatomy{grid-column:1/-1;width:65px;height:55px;object-fit:contain;justify-self:center;align-self:center;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--zone),transparent 70%))}
+.tile strong{grid-column:1/-1;text-align:center;font-size:13px;font-weight:850;line-height:1.15;align-self:center;min-width:0;overflow-wrap:normal}
+.numbers{display:flex;min-width:0;flex-direction:column;gap:3px;padding-left:1px}
+.numbers span{font-size:10px;color:#aabcca}.numbers b{font-size:11px;line-height:1.2;color:var(--zone);font-weight:800;white-space:nowrap}
+.nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid #7f9da750;background:#0a1922ed;border-radius:22px;padding:8px 3px 7px;gap:0;align-items:center}
+.nav>div{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;font-size:10px;font-weight:650;color:#b6c3ce;white-space:nowrap}
+.nav .nicon{height:25px;display:grid;place-items:center;font-size:24px;line-height:1;font-weight:400}.nav .selected{color:#65dfed}
+.preview-return{font-size:12px;text-align:center;padding:11px;color:#92dce9;text-decoration:none}
+@media(min-height:780px){.phone{gap:15px}.content{gap:14px}.tile{grid-template-rows:69px minmax(35px,auto) auto;padding-top:12px;padding-bottom:11px}.anatomy{height:69px;width:76px}.panel{gap:11px}.row{min-height:83px}}
+@media(max-width:350px){.phone{padding:11px 10px;gap:9px}.tile{padding:7px}.panel-heading h2{font-size:13px}.panel-heading span{font-size:9px}.nav>div{font-size:9px}.row{gap:7px}.numbers b{font-size:10px}.tile strong{font-size:12px}}
+</style></head>
+<body>
+<div class="preview-note">Proposition visuelle · les compteurs affichés sont des exemples</div>
+<main class="phone" aria-label="Maquette du menu Quiz">
+<header class="top"><div class="icon" aria-hidden="true">‹</div><img src="assets/images/logo-osteo-pratik-title-transparent.webp" alt="Ostéo Pratik"><div class="icon" aria-hidden="true">ⓘ</div></header>
+<div class="title"><h1>Quiz</h1><p>Tester mes acquis</p></div>
+<div class="content">
+  <div class="category">Connaissances générales</div>
+  <div class="row" style="--zone:#ffc16a"><div class="circle" aria-hidden="true">?</div><div><strong>Quiz général — Ostéopathie</strong><small>Bases, principes et culture ostéopathique</small></div><div class="arrow" aria-hidden="true">→</div></div>
+  <section class="panel">
+    <div class="panel-heading"><h2>Mes techniques déjà vues</h2><span>9 techniques vues</span></div>
+    <div class="row" style="--zone:#88e5ef"><div class="circle" aria-hidden="true">✦</div><div><strong>Toutes les techniques</strong><small>Toutes les régions · 12 questions</small></div><div class="arrow" aria-hidden="true">→</div></div>
+    <div class="grid"><div class="tile" style="--zone:#75e5ff">
+  <img src="assets/icons/icon-rachis-v2.webp?v=2" alt="" class="anatomy">
+  <strong>Rachis</strong>
+  <div class="numbers"><span>3 vues</span><b>12 questions</b></div>
+  <span class="arrow" aria-hidden="true">→</span>
+</div><div class="tile" style="--zone:#c08bff">
+  <img src="assets/icons/icon-membres-superieurs.webp" alt="" class="anatomy">
+  <strong>Membres supérieurs</strong>
+  <div class="numbers"><span>2 vues</span><b>8 questions</b></div>
+  <span class="arrow" aria-hidden="true">→</span>
+</div><div class="tile" style="--zone:#72e3bc">
+  <img src="assets/icons/icon-membres-inferieurs.webp" alt="" class="anatomy">
+  <strong>Membres inférieurs</strong>
+  <div class="numbers"><span>3 vues</span><b>12 questions</b></div>
+  <span class="arrow" aria-hidden="true">→</span>
+</div><div class="tile" style="--zone:#ffc16a">
+  <img src="assets/icons/icon-bassin.webp" alt="" class="anatomy">
+  <strong>Bassin</strong>
+  <div class="numbers"><span>1 vue</span><b>4 questions</b></div>
+  <span class="arrow" aria-hidden="true">→</span>
+</div></div>
+  </section>
+</div>
+<div class="nav" aria-label="Navigation affichée pour la maquette"><div><span class="nicon">⌂</span>Accueil</div><div><span class="nicon">▤</span>Catalogue</div><div class="selected"><span class="nicon">⇄</span>Révision</div><div><span class="nicon">♡</span>Favoris</div><div><span class="nicon">♙</span>Profil</div></div>
+</main>
+<a class="preview-return" href="./?v=104">Retour à l’application</a>
+</body></html>
