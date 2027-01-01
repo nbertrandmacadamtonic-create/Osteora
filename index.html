@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="osteo-pratik-version" content="100">
+<meta name="osteo-pratik-version" content="102">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!-- APP74 : accueil rapide et ajusté ; menus APP73 et audit APP72 conservés -->
 <link rel="preload" as="image" type="image/webp" href="osteo-mineral-bg.webp?v=71" fetchpriority="high">
@@ -35360,20 +35360,7 @@ html body main.app > #player.screen > .op87-control-deck > button:active {transf
 #progress .op87-quiz-cta {display:flex;align-items:center;justify-content:center;gap:7px;min-height:43px;width:100%;border-radius:13px;color:#ffe2b7;border-color:#ecc08d8c;background:linear-gradient(150deg,#725638,#493720);}
 #progress .op87-quiz-cta svg {width:18px;height:18px;flex:none;}
 #progress .op87-quiz-cta>span {font-size:18px;line-height:1;}
-/* Une vue compacte : sans hauteur rigide pour le titre, y compris les quiz longs. */
-html body main.app > #progress.stats-screen:has(.op85-tab[data-op85-view="quiz"][aria-selected="true"]) {
-  display:flex !important;flex-direction:column !important;gap:6px !important;
-  padding:calc(7px + var(--safe-top)) 12px calc(78px + var(--safe-bottom)) !important;
-}
-html body main.app > #progress.stats-screen:has(.op85-tab[data-op85-view="quiz"][aria-selected="true"]) > .top {
-  min-height:42px !important;height:42px !important;flex:0 0 auto!important;margin:0!important;
-}
-#progress .op85-followup:has(.op85-tab[data-op85-view="quiz"][aria-selected="true"]) {display:flex!important;flex-direction:column;flex:1;min-height:0;gap:7px;}
-#progress .op85-followup:has(.op85-tab[data-op85-view="quiz"][aria-selected="true"]) .op85-heading {margin:0 1px;}
-#progress .op85-followup:has(.op85-tab[data-op85-view="quiz"][aria-selected="true"]) .op85-heading h1 {font-size:clamp(24px,6.6vw,29px);}
-#progress .op85-followup:has(.op85-tab[data-op85-view="quiz"][aria-selected="true"]) .op85-heading p {display:none;}
-#progress .op85-followup:has(.op85-tab[data-op85-view="quiz"][aria-selected="true"]) .op85-tabs {margin:0;}
-#progress .op85-followup:has(.op85-tab[data-op85-view="quiz"][aria-selected="true"]) .op85-views {min-height:0;flex:1;}
+/* APP102 — Mon suivi : les trois onglets utilisent la même structure APP96. Les styles internes du quiz restent compacts. */
 @media(max-height:680px) {
   #progress .op87-quiz-view {gap:6px;}
   #progress .op87-quiz-result {padding:9px 10px;column-gap:9px;row-gap:6px;grid-template-columns:82px minmax(0,1fr);}
@@ -36621,5 +36608,119 @@ html body main.app > #zones.screen .op99-search-hub .catalogue-zone-mini > .mini
   pointer-events:none;
 }
 </style>
+<style id="app101-holographic-wave">
+/* APP101 : navigation immobile + double onde holographique turquoise.
+   Uniquement la présentation ; état, actions, dimensions et données conservés. */
+html body main.app > .screen.op101-nav-screen:not(.op84-morph-layer) {
+  transition:none !important;
+  transform:translateX(0) !important;
+}
+html body main.app > #op101HoloWave {
+  position:absolute;z-index:12;
+  inset:calc(115px + var(--safe-top,0px)) 0 calc(80px + var(--safe-bottom,0px));
+  overflow:hidden;pointer-events:none !important;
+  visibility:hidden;display:block;
+  contain:paint;isolation:isolate;
+}
+html body main.app > #op101HoloWave.op101-running {visibility:visible;}
+#op101HoloWave > i {
+  position:absolute;left:50%;top:50%;
+  width:min(76%,310px);aspect-ratio:1/1;border-radius:50%;
+  transform:translate(-50%,-50%);opacity:0;pointer-events:none;
+}
+#op101HoloWave > .op101-ring {
+  border:1.5px solid rgba(146,249,255,.82);
+  box-shadow:0 0 17px rgba(90,222,245,.49),inset 0 0 14px rgba(90,222,245,.28);
+}
+#op101HoloWave > .op101-echo {
+  border:1px solid rgba(93,201,246,.60);
+  box-shadow:0 0 12px rgba(106,233,251,.24);
+}
+#op101HoloWave > .op101-mist {
+  background:radial-gradient(circle,rgba(113,233,246,.11),rgba(47,186,219,.07) 36%,rgba(0,0,0,0) 69%);
+}
+@media (prefers-reduced-motion:reduce) {
+  html body main.app > #op101HoloWave {display:none!important;}
+}
+html.op-reduce-motion46 body main.app > #op101HoloWave,
+html body.op-reduce-motion46 main.app > #op101HoloWave {display:none!important;}
+</style>
+<script id="app101-holographic-wave-script">
+(()=>{
+  "use strict";
+  const app=document.querySelector("main.app");
+  if(!app || window.OSTEO_HOLOGRAPHIC_APP101)return;
+  // Seulement les écrans de navigation, jamais le lecteur ni l'onboarding.
+  const excluded=new Set(["welcome","signup","player","revisionVoice"]);
+  const screens=Array.from(app.querySelectorAll(":scope > .screen"));
+  const eligible=new Set(screens.filter(el=>!excluded.has(el.id)));
+  const reduced=()=>document.documentElement.classList.contains("op-reduce-motion46")||
+    document.body.classList.contains("op-reduce-motion46")||
+    (typeof matchMedia==="function"&&matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const current=()=>app.querySelector(":scope > .screen.active");
+  let previous=current(), animations=[],timer=0,sequence=0;
+  // Le calque est purement visuel et n'intercepte jamais les gestes.
+  const fx=document.createElement("div");
+  fx.id="op101HoloWave";
+  fx.setAttribute("aria-hidden","true");fx.setAttribute("role","presentation");
+  const ring=document.createElement("i"),echo=document.createElement("i"),mist=document.createElement("i");
+  ring.className="op101-ring";echo.className="op101-echo";mist.className="op101-mist";
+  fx.append(mist,echo,ring);app.appendChild(fx);
+  function clean(){
+    sequence++;
+    if(timer){clearTimeout(timer);timer=0;}
+    for(const animation of animations){try{animation.cancel()}catch(_){}}
+    animations=[];
+    fx.classList.remove("op101-running");
+  }
+  function play(el){
+    clean();
+    if(!eligible.has(el)||reduced()||document.hidden||typeof fx.animate!=="function")return;
+    if(el.classList.contains("op84-morph-layer")||app.querySelector("#op84MorphCanvas.op84-visible"))return;
+    const token=sequence;
+    const duration=480,easing="cubic-bezier(.22,.61,.36,1)";
+    fx.classList.add("op101-running");
+    const add=(node,frames,options)=>{const a=node.animate(frames,{duration,easing,fill:"both",...options});animations.push(a);return a;};
+    try{
+      // Fondu du contenu seulement : titres, boutons de navigation et fond restent à leur place.
+      for(const child of el.children){
+        if(child.matches("header,nav,footer,.top,.op-centered-title58,[class*='page-title'],[class*='menu-title'],[class*='knowledge-title'],[class*='screen-title'],[hidden],script,style"))continue;
+        if(!child.getClientRects().length)continue;
+        const cs=getComputedStyle(child);
+        if(cs.display==="none"||cs.visibility==="hidden"||cs.position==="fixed"||cs.opacity==="0")continue;
+        const target=Math.min(1,Math.max(0,Number(cs.opacity)||1));
+        add(child,[{opacity:target*.60},{opacity:target}],{duration:340});
+      }
+      add(ring,[{opacity:0,transform:"translate(-50%,-50%) scale(.19)"},{opacity:.88,transform:"translate(-50%,-50%) scale(.76)",offset:.34},{opacity:.32,transform:"translate(-50%,-50%) scale(1.33)",offset:.76},{opacity:0,transform:"translate(-50%,-50%) scale(1.65)"}]);
+      add(echo,[{opacity:0,transform:"translate(-50%,-50%) scale(.12)"},{opacity:0,transform:"translate(-50%,-50%) scale(.30)",offset:.15},{opacity:.42,transform:"translate(-50%,-50%) scale(.84)",offset:.52},{opacity:0,transform:"translate(-50%,-50%) scale(1.39)"}]);
+      add(mist,[{opacity:0,transform:"translate(-50%,-50%) scale(.35)"},{opacity:.30,transform:"translate(-50%,-50%) scale(.92)",offset:.35},{opacity:0,transform:"translate(-50%,-50%) scale(1.4)"}]);
+      const done=()=>{if(sequence===token)clean();};
+      Promise.allSettled(animations.map(a=>a.finished)).then(done);
+      timer=setTimeout(done,duration+110);
+    }catch(_){clean();}
+  }
+  // Aucun remplacement de go() et aucune modification de l'état .active.
+  // L'observateur voit la navigation réelle, y compris les routes des bridges.
+  eligible.forEach(el=>el.classList.add("op101-nav-screen"));
+  const observer=new MutationObserver(()=>{
+    const next=current();
+    if(next===previous)return;
+    const from=previous;previous=next;clean();
+    if(!eligible.has(from)||!eligible.has(next))return;
+    // APP84 garde la priorité pour son effet anatomique historique.
+    if(app.querySelector(".op84-morph-layer")||app.querySelector("#op84MorphCanvas.op84-visible"))return;
+    play(next);
+  });
+  for(const el of screens)observer.observe(el,{attributes:true,attributeFilter:["class"]});
+  window.addEventListener("pagehide",clean);
+  window.addEventListener("resize",clean,{passive:true});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)clean()});
+  if(typeof matchMedia==="function"){
+    const mq=matchMedia("(prefers-reduced-motion: reduce)");
+    if(mq.addEventListener)mq.addEventListener("change",()=>{if(reduced())clean();});
+  }
+  window.OSTEO_HOLOGRAPHIC_APP101=Object.freeze({version:101,duration:480});
+})();
+</script>
 </body>
 </html>
