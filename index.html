@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="osteo-pratik-version" content="102">
+<meta name="osteo-pratik-version" content="103">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!-- APP74 : accueil rapide et ajusté ; menus APP73 et audit APP72 conservés -->
 <link rel="preload" as="image" type="image/webp" href="osteo-mineral-bg.webp?v=71" fetchpriority="high">
@@ -34968,17 +34968,30 @@ html body main.app > #home.screen #lastPracticeCard #homeCount{display:none!impo
  function setText(id,value){const el=$(id);if(el)el.textContent=String(value);}
  function setPercent(id,value){const el=$(id);if(el)el.innerHTML=num(value)+'<span>%</span>';}
  function setRing(id,n){$(id)?.style.setProperty('--pct',Math.max(0,Math.min(100,n))+'%');}
+ // APP103 — L'illustration du suivi réutilise la même anatomie lumineuse
+ // que le menu des vidéos : aucune image supplémentaire à télécharger.
+ const regionVisuals={
+  'Rachis':{selector:'#rachisMenu .rachis-side-image img',fallback:'assets/icons/icon-rachis-v2.webp?v=2'},
+  'Membres supérieurs':{selector:'#msupMenu .module-side-image img',fallback:'assets/icons/icon-membres-superieurs.webp'},
+  'Membres inférieurs':{selector:'#minfMenu .module-side-image img',fallback:'assets/icons/icon-membres-inferieurs.webp'},
+  'Bassin':{selector:'#bassinMenu .module-side-image img',fallback:'assets/icons/icon-bassin.webp'}
+ };
+ function updateRegionIllustration(name){
+  const target=$('op85AnatomyImage'),visual=regionVisuals[name];if(!target||!visual)return;
+  const source=document.querySelector(visual.selector);
+  const original=source?.getAttribute('src')||source?.dataset.lazySrc||source?.currentSrc;
+  const url=original&&!original.startsWith('data:image/gif')?original:visual.fallback;
+  target.alt='Illustration anatomique : '+name;
+  if(target.dataset.op103Region===name&&target.getAttribute('src'))return;
+  target.dataset.op103Region=name;
+  target.onerror=()=>{if(target.dataset.op103Region===name&&target.getAttribute('src')!==visual.fallback)target.setAttribute('src',visual.fallback);};
+  target.setAttribute('src',url);
+ }
  function selectView(id){
   if(!['global','techniques','quiz'].includes(id))id='global';
   tabs.forEach(el=>{el.setAttribute('aria-selected',String(el.dataset.op85View===id));el.tabIndex=el.dataset.op85View===id?0:-1;});
   panels.forEach(el=>{el.hidden=el.dataset.op85Panel!==id;});
-  if(id==='techniques'){
-   const target=$('op85AnatomyImage');if(target&&!target.getAttribute('src')){
-    const source=document.querySelector('#videoMap .video-zone-person img');
-    const url=source&&(source.currentSrc||source.getAttribute('src')||source.dataset.lazySrc);
-    if(url)target.setAttribute('src',url);
-   }
-  }
+  if(id==='techniques')updateRegionIllustration(activeRegion);
   screen.scrollTop=0;
  }
  function getRegions(data){return regions.map(info=>{const r=(data.zones||[]).find(z=>z.name===info.name)||{};const total=num(r.total),seen=Math.min(total,num(r.viewed));return {...info,total,seen,pct:pct(seen,total),sheets:Math.min(seen,num(r.sheets)),mastered:Math.min(seen,num(r.mastered)),review:Math.min(seen,num(r.review))};});}
@@ -34988,8 +35001,8 @@ html body main.app > #home.screen #lastPracticeCard #homeCount{display:none!impo
   $('op85RegionChoices').innerHTML=rows.map(r=>`<button class="op85-region-choice" type="button" data-op85-region="${esc(r.name)}" aria-pressed="${activeRegion===r.name}" style="--zone:${r.color}"><i class="op85-zone-dot"></i><span class="op85-region-name">${esc(r.name)}</span><b>${r.pct}%</b></button>`).join('');
   drawRegion(rows);
  }
- function selectRegion(name){if(!regions.some(r=>r.name===name))return;activeRegion=name;if(snapshot)drawRegion(getRegions(snapshot));}
- function drawRegion(rows){const r=rows.find(x=>x.name===activeRegion)||rows[0];if(!r)return;activeRegion=r.name;root.querySelectorAll('[data-op85-region]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.op85Region===r.name)));setText('op85RegionName',r.name);setText('op85RegionPercent',r.pct+'%');setText('op85RegionSeen',r.seen);setText('op85RegionRemain',r.total-r.seen);setText('op85RegionTotal',r.total);setText('op85RegionSheets',r.sheets);setText('op85RegionMastered',r.mastered);setText('op85RegionReview',r.review);$('op85RegionTrack')?.style.setProperty('--zone',r.color);$('op85RegionTrack')?.style.setProperty('--w',r.pct+'%');}
+ function selectRegion(name){if(!regions.some(r=>r.name===name))return;activeRegion=name;updateRegionIllustration(name);if(snapshot)drawRegion(getRegions(snapshot));}
+ function drawRegion(rows){const r=rows.find(x=>x.name===activeRegion)||rows[0];if(!r)return;activeRegion=r.name;updateRegionIllustration(r.name);root.querySelectorAll('[data-op85-region]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.op85Region===r.name)));setText('op85RegionName',r.name);setText('op85RegionPercent',r.pct+'%');setText('op85RegionSeen',r.seen);setText('op85RegionRemain',r.total-r.seen);setText('op85RegionTotal',r.total);setText('op85RegionSheets',r.sheets);setText('op85RegionMastered',r.mastered);setText('op85RegionReview',r.review);$('op85RegionTrack')?.style.setProperty('--zone',r.color);$('op85RegionTrack')?.style.setProperty('--w',r.pct+'%');}
  function dateLabel(value){if(!value)return '';const d=new Date(value);return Number.isNaN(d.getTime())?'':d.toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit',year:'numeric'});}
  function quizRows(data){return (Array.isArray(data.quizzes)?data.quizzes:[]).filter(q=>num(q.total)>0).map(q=>{const total=num(q.total),score=Math.min(total,num(q.score));return {title:String(q.title||'Quiz Ostéo Pratik'),total,score,percent:pct(score,total),date:q.date||null};});}
  function drawQuiz(data){
