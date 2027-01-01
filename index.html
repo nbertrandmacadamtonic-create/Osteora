@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="osteo-pratik-version" content="98">
+<meta name="osteo-pratik-version" content="99">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!-- APP74 : accueil rapide et ajusté ; menus APP73 et audit APP72 conservés -->
 <link rel="preload" as="image" type="image/webp" href="osteo-mineral-bg.webp?v=71" fetchpriority="high">
@@ -7740,7 +7740,7 @@ assets/icons/icon-profil.webp
     <h1>Catalogue</h1>
     <p>Explorez les techniques</p>
   </div>
-<section class="catalogue-book-visual catalogue-book-search-card" aria-label="Recherche dans le catalogue d’ostéopathie">
+<section class="catalogue-book-visual catalogue-book-search-card op99-search-hub" aria-label="Recherche dans le catalogue d’ostéopathie">
     <section class="catalogue-search-card catalogue-search-card-premium catalogue-search-inside">
         <label class="search catalogue-search">
           <span>⌕</span>
@@ -7759,9 +7759,7 @@ assets/icons/icon-profil.webp
       >
     </picture>
     </div>
-  </section>
-
-  <section class="catalogue-zone-row">
+    <section class="catalogue-zone-row">
     <button class="catalogue-zone-mini rachis" onclick="openZoneAll('Rachis')">
       <div class="mini-zone-icon"><img decoding="async" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-lazy-src="assets/icons/icon-rachis-v2.webp?v=2" alt=""></div>
       <strong>Rachis</strong>
@@ -7789,6 +7787,7 @@ assets/icons/icon-profil.webp
       <small><b id="countBassin">20</b> techniques</small>
       <span>→</span>
     </button>
+  </section>
   </section>
 </section>
 
@@ -36538,6 +36537,60 @@ html body main.app > #zones.screen:has(#catalogueSearchResults.active) > .catalo
   html body main.app > #zones.screen .catalogue-zone-row > .catalogue-zone-mini {padding:10px 6px !important;gap:5px 3px !important;grid-template-columns:minmax(0,1fr) 26px !important;}
   html body main.app > #zones.screen .catalogue-zone-mini > small {padding:3px 1px !important;gap:2px !important;}
   html body main.app > #zones.screen .catalogue-zone-mini > span {width:25px !important;height:25px !important;}
+}
+</style>
+<style id="app99-search-and-revision-layout">
+/* APP99 proposition – uniquement Catalogue et Réviser. Les titres APP96 restent fixes. */
+html body main.app > #zones.screen.active,
+html body main.app > #revision.screen.active {
+  display:flex !important;flex-direction:column !important;align-items:stretch !important;
+  justify-content:flex-start !important;gap:0 !important;
+}
+html body main.app > :is(#zones,#revision).screen.active > header.top,
+html body main.app > :is(#zones,#revision).screen.active > .op-centered-title58 {flex:0 0 auto !important;}
+html body main.app > #zones.screen > .catalogue-book-search-card.op99-search-hub {
+  flex:0 0 auto !important;box-sizing:border-box !important;width:100% !important;
+  padding:12px !important;border:1px solid #5d8a90 !important;border-radius:22px !important;
+  background:linear-gradient(150deg,#18333bdc,#0b2028eb) !important;
+  box-shadow:inset 0 1px 0 #d9fbff13,0 12px 28px #0005 !important;
+  gap:0 !important;overflow:visible !important;
+}
+html body main.app > #zones.screen.active:not(:has(#catalogueSearchResults.active)) > .op99-search-hub {
+  margin-block:auto !important;
+}
+html body main.app > #zones.screen .op99-search-hub .catalogue-search-inside .catalogue-search {
+  height:74px !important;min-height:74px !important;border:2px solid #90e2e5 !important;
+  background:linear-gradient(145deg,#2c535b,#17353d) !important;
+  box-shadow:inset 0 1px 0 #e7ffff22,0 4px 19px #0004,0 0 20px #74e6ef20 !important;
+}
+html body main.app > #zones.screen .op99-search-hub .op98-region-intro {
+  order:1 !important;min-height:67px !important;margin:8px 0 5px !important;padding:0 3px !important;
+}
+html body main.app > #zones.screen .op99-search-hub > .catalogue-zone-row {
+  order:2 !important;display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  gap:9px !important;margin:0 !important;width:100% !important;
+}
+html body main.app > #zones.screen .op99-search-hub .catalogue-zone-mini {
+  padding:11px 8px 10px !important;grid-template-rows:53px 31px 26px !important;gap:5px 4px !important;
+}
+html body main.app > #zones.screen:has(#catalogueSearchResults.active) > .op99-search-hub {
+  margin:0 0 12px !important;padding:10px !important;
+}
+html body main.app > #zones.screen:has(#catalogueSearchResults.active) .op99-search-hub > .catalogue-zone-row,
+html body main.app > #zones.screen:has(#catalogueSearchResults.active) .op99-search-hub .op98-region-intro {display:none !important;}
+/* Révision : conserver strictement l'orbite et le graphisme APP98.
+   Seule la répartition verticale du bloc est modifiée. */
+html body main.app > #revision.screen.active > .revision-orbit-nav {
+  flex:0 0 auto !important;
+  margin-block:auto !important;
+  margin-inline:auto !important;
+}
+html body main.app > #revision.screen.active > .revision-scroll-spacer {
+  display:none !important;
+}
+@media (max-width:350px) {
+  html body main.app > #zones.screen > .op99-search-hub {padding:8px !important;}
+  html body main.app > #zones.screen .op99-search-hub .catalogue-zone-mini {padding:9px 5px !important;gap:4px 3px !important;}
 }
 </style>
 </body>
