@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="osteo-pratik-version" content="97">
+<meta name="osteo-pratik-version" content="98">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!-- APP74 : accueil rapide et ajusté ; menus APP73 et audit APP72 conservés -->
 <link rel="preload" as="image" type="image/webp" href="osteo-mineral-bg.webp?v=71" fetchpriority="high">
@@ -7740,8 +7740,17 @@ assets/icons/icon-profil.webp
     <h1>Catalogue</h1>
     <p>Explorez les techniques</p>
   </div>
-<section class="catalogue-book-visual catalogue-book-search-card" aria-label="Catalogue d’ostéopathie">
-    <picture>
+<section class="catalogue-book-visual catalogue-book-search-card" aria-label="Recherche dans le catalogue d’ostéopathie">
+    <section class="catalogue-search-card catalogue-search-card-premium catalogue-search-inside">
+        <label class="search catalogue-search">
+          <span>⌕</span>
+          <input id="catalogueSearchInput" aria-label="Rechercher une technique" enterkeyhint="search" autocomplete="off" placeholder="Rechercher une technique" oninput="renderCatalogueSearch()">
+          <button type="button" onclick="clearCatalogueSearch()" aria-label="Effacer">×</button>
+        </label>
+        <div id="catalogueSearchResults" class="catalogue-search-results"></div>
+      </section>
+    <div class="op98-region-intro"><h2>Explorer par région</h2>
+      <picture>
       <source srcset="assets/images/catalogue-osteopathie-3d-transparent.webp" media="(max-width:430px)">
       <img decoding="async" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-lazy-src="https://nbertrandmacadamtonic-create.github.io/Osteora/assets/images/catalogue-osteopathie-3d-transparent.webp"
         data-fallback-src="assets/images/catalogue-osteopathie-3d-transparent.webp"
@@ -7749,16 +7758,7 @@ assets/icons/icon-profil.webp
         onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src=this.dataset.fallbackSrc;}"
       >
     </picture>
-  
-
-    <section class="catalogue-search-card catalogue-search-card-premium catalogue-search-inside">
-        <label class="search catalogue-search">
-          <span>⌕</span>
-          <input id="catalogueSearchInput" placeholder="Rechercher une technique" oninput="renderCatalogueSearch()">
-          <button type="button" onclick="clearCatalogueSearch()" aria-label="Effacer">×</button>
-        </label>
-        <div id="catalogueSearchResults" class="catalogue-search-results"></div>
-      </section>
+    </div>
   </section>
 
   <section class="catalogue-zone-row">
@@ -36371,6 +36371,173 @@ html body main.app > #osteoTechniqueWorld.screen:not(#player) > .osteo-v157-top 
     position:relative !important;inset:auto !important;transform:none !important;
     margin:0 !important;
   }
+}
+</style>
+<style id="app98-catalogue-search-first">
+/* APP98 : priorité à la recherche sur le seul écran Catalogue (#zones).
+   Le titre, la navigation, le moteur de recherche et les quatre routes sont conservés. */
+html body main.app > #zones.screen > .catalogue-book-search-card {
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:stretch !important;
+  justify-content:flex-start !important;
+  gap:0 !important;
+  width:100% !important;
+  height:auto !important;
+  min-height:0 !important;
+  max-height:none !important;
+  padding:0 !important;
+  margin:0 0 8px !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  overflow:visible !important;
+  order:1 !important;
+}
+html body main.app > #zones.screen > .catalogue-book-search-card::after {display:none !important;}
+html body main.app > #zones.screen .catalogue-search-inside {
+  display:block !important;
+  order:0 !important;
+  width:100% !important;
+  max-width:none !important;
+  padding:0 !important;
+  margin:0 !important;
+  min-height:0 !important;
+  border:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+}
+html body main.app > #zones.screen .catalogue-search-inside .catalogue-search {
+  display:grid !important;
+  box-sizing:border-box !important;
+  grid-template-columns:40px minmax(0,1fr) 40px !important;
+  align-items:center !important;
+  gap:8px !important;
+  width:100% !important;
+  min-height:66px !important;
+  height:66px !important;
+  padding:0 10px !important;
+  margin:0 !important;
+  border:1.6px solid #85cdd0 !important;
+  border-radius:18px !important;
+  background:linear-gradient(145deg,#244750,#102932) !important;
+  box-shadow:inset 0 1px 0 #e7ffff22,0 6px 20px #0005,0 0 15px #60d9eb18 !important;
+}
+html body main.app > #zones.screen .catalogue-search-inside .catalogue-search:focus-within {
+  border-color:#a6f2f5 !important;
+  box-shadow:inset 0 1px 0 #e7ffff33,0 0 0 2px #70d7e340,0 0 18px #76e3ef38 !important;
+}
+html body main.app > #zones.screen .catalogue-search-inside .catalogue-search > span {
+  display:grid !important;
+  position:relative !important;
+  place-items:center !important;
+  width:38px !important;
+  height:38px !important;
+  color:#a5eff2 !important;
+  border:1px solid #79bfca70 !important;
+  border-radius:12px !important;
+  background:#102f3a !important;
+  font-size:0 !important;
+}
+html body main.app > #zones.screen .catalogue-search-inside .catalogue-search > span::before {
+  content:"";position:absolute;box-sizing:border-box;
+  width:16px;height:16px;border:2px solid currentColor;border-radius:50%;top:9px;left:9px;
+}
+html body main.app > #zones.screen .catalogue-search-inside .catalogue-search > span::after {
+  content:"";position:absolute;width:9px;height:2px;border-radius:2px;background:currentColor;
+  transform:rotate(45deg);top:25px;left:23px;transform-origin:left center;
+}
+html body main.app > #zones.screen .catalogue-search-inside #catalogueSearchInput {
+  width:100% !important;min-width:0 !important;height:100% !important;
+  font-size:clamp(16px,4.2vw,18px) !important;
+  font-weight:650 !important;line-height:1.25 !important;
+  color:#f5fbfb !important;letter-spacing:0 !important;text-align:left !important;
+  padding:0 !important;margin:0 !important;outline:0 !important;
+}
+html body main.app > #zones.screen .catalogue-search-inside #catalogueSearchInput::placeholder {
+  color:#d5e4e6 !important;opacity:1 !important;
+}
+html body main.app > #zones.screen .catalogue-search-inside .catalogue-search button {
+  display:grid !important;place-items:center !important;width:38px !important;height:38px !important;
+  margin:0 !important;padding:0 !important;border-radius:50% !important;
+  color:#93e5ea !important;background:#102d36 !important;border:1px solid #5f9ba768 !important;
+  font-size:25px !important;line-height:1 !important;
+}
+html body main.app > #zones.screen .catalogue-search-inside #catalogueSearchResults.active {
+  margin:12px 0 0 !important;gap:8px !important;
+}
+html body main.app > #zones.screen .op98-region-intro {
+  order:1 !important;display:flex !important;align-items:center !important;justify-content:space-between !important;
+  min-height:70px !important;gap:10px !important;padding:2px 6px 0 !important;margin:9px 0 0 !important;
+}
+html body main.app > #zones.screen .op98-region-intro > h2 {
+  flex:1 1 auto !important;margin:0 !important;padding:0 !important;
+  color:#ecf5f6 !important;font-size:16px !important;line-height:1.25 !important;font-weight:700 !important;
+  letter-spacing:0 !important;text-align:left !important;
+}
+html body main.app > #zones.screen .op98-region-intro > picture {
+  display:flex !important;align-items:center !important;justify-content:center !important;
+  flex:0 0 91px !important;width:91px !important;height:68px !important;margin:0 !important;
+}
+html body main.app > #zones.screen .op98-region-intro > picture > img {
+  width:86px !important;max-width:86px !important;height:67px !important;max-height:67px !important;
+  min-height:0 !important;aspect-ratio:auto !important;object-fit:contain !important;
+  object-position:center !important;transform:none !important;margin:0 !important;
+}
+html body main.app > #zones.screen > .catalogue-zone-row {
+  order:2 !important;
+  display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  gap:10px !important;align-items:stretch !important;width:100% !important;
+  margin:0 0 18px !important;
+}
+html body main.app > #zones.screen .catalogue-zone-row > .catalogue-zone-mini {
+  min-width:0 !important;min-height:0 !important;height:auto !important;
+  display:grid !important;grid-template-rows:56px 31px 26px !important;
+  grid-template-columns:minmax(0,1fr) 29px !important;gap:6px 5px !important;
+  justify-content:stretch !important;align-items:center !important;justify-items:center !important;
+  padding:13px 10px 12px !important;border-radius:20px !important;
+  text-align:center !important;
+}
+html body main.app > #zones.screen .catalogue-zone-mini > .mini-zone-icon {
+  grid-row:1 !important;grid-column:1/-1 !important;
+  width:54px !important;height:54px !important;margin:0 !important;border-radius:17px !important;
+}
+html body main.app > #zones.screen .catalogue-zone-mini > .mini-zone-icon img {
+  width:132% !important;height:132% !important;max-width:none !important;max-height:none !important;
+  object-fit:contain !important;transform:scale(1.05) !important;
+}
+html body main.app > #zones.screen .catalogue-zone-mini > strong {
+  grid-row:2 !important;grid-column:1/-1 !important;
+  min-height:0 !important;max-width:100% !important;width:100% !important;height:31px !important;
+  display:flex !important;align-items:center !important;justify-content:center !important;
+  font-size:clamp(12.5px,3.8vw,15.5px) !important;font-weight:850 !important;
+  line-height:1.05 !important;letter-spacing:-.02em !important;
+  white-space:normal !important;overflow-wrap:normal !important;text-align:center !important;
+  margin:0 !important;padding:0 !important;
+}
+html body main.app > #zones.screen .catalogue-zone-mini > small {
+  grid-row:3 !important;grid-column:1 !important;min-height:24px !important;width:100% !important;
+  align-self:center !important;justify-self:stretch !important;padding:3px 4px !important;
+  gap:3px !important;font-size:clamp(9px,2.7vw,11.5px) !important;white-space:nowrap !important;
+  line-height:1 !important;
+}
+html body main.app > #zones.screen .catalogue-zone-mini > small b {font-size:clamp(11px,3.4vw,14px) !important;}
+html body main.app > #zones.screen .catalogue-zone-mini > span {
+  grid-row:3 !important;grid-column:2 !important;
+  width:28px !important;height:28px !important;margin:0 !important;align-self:center !important;justify-self:center !important;
+  font-size:18px !important;
+}
+/* Les résultats occupent la partie principale, sans éléments décoratifs concurrents. */
+html body main.app > #zones.screen:has(#catalogueSearchResults.active) .op98-region-intro,
+html body main.app > #zones.screen:has(#catalogueSearchResults.active) > .catalogue-zone-row {display:none !important;}
+@media (max-width:350px) {
+  html body main.app > #zones.screen .catalogue-search-inside .catalogue-search {grid-template-columns:34px minmax(0,1fr) 32px !important;gap:6px !important;padding:0 7px !important;}
+  html body main.app > #zones.screen .catalogue-search-inside .catalogue-search > span {width:34px !important;height:34px !important;}
+  html body main.app > #zones.screen .catalogue-search-inside .catalogue-search button {width:32px !important;height:32px !important;}
+  html body main.app > #zones.screen .catalogue-zone-row > .catalogue-zone-mini {padding:10px 6px !important;gap:5px 3px !important;grid-template-columns:minmax(0,1fr) 26px !important;}
+  html body main.app > #zones.screen .catalogue-zone-mini > small {padding:3px 1px !important;gap:2px !important;}
+  html body main.app > #zones.screen .catalogue-zone-mini > span {width:25px !important;height:25px !important;}
 }
 </style>
 </body>
