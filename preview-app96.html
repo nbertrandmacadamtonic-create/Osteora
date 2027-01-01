@@ -36234,13 +36234,13 @@ html body main.app > #player.screen > .video-premium-actions > button {min-heigh
     margin:0 !important;
   }
   /* Ne change ni la grille anatomique, ni ses boutons, ni celle de la roue. */
-  html body main.app > :is(#videoMap,#rachisMenu,#msupMenu,#minfMenu,#bassinMenu,#revisionWheel).screen:not(#player) {
+  html body main.app > .screen:not(#home):not(#player):is(:has(> .op-centered-title58),#progress):is(#videoMap,#rachisMenu,#msupMenu,#minfMenu,#bassinMenu,#revisionWheel) {
     row-gap:8px !important;
   }
-  html body main.app > :is(#videoMap,#rachisMenu,#msupMenu,#minfMenu,#bassinMenu,#revisionWheel).screen:not(#player) > header.top {
+  html body main.app > .screen:not(#home):not(#player):is(:has(> .op-centered-title58),#progress):is(#videoMap,#rachisMenu,#msupMenu,#minfMenu,#bassinMenu,#revisionWheel) > header.top {
     margin-bottom:0 !important;
   }
-  html body main.app > :is(#videoMap,#rachisMenu,#msupMenu,#minfMenu,#bassinMenu,#revisionWheel).screen:not(#player) > .op-centered-title58 {
+  html body main.app > .screen:not(#home):not(#player):is(:has(> .op-centered-title58),#progress):is(#videoMap,#rachisMenu,#msupMenu,#minfMenu,#bassinMenu,#revisionWheel) > .op-centered-title58 {
     margin-bottom:0 !important;
   }
   /* Même cartouche que celui du lecteur APP95 en conservant l'icône
@@ -36267,7 +36267,7 @@ html body main.app > #osteoTechniqueWorld.screen:not(#player) > .osteo-v157-top 
     overflow:visible !important;
   }
   /* Conserver l'espace disponible dans les pages déjà gérées en grid. */
-  html body main.app > :is(#videoMap,#rachisMenu,#msupMenu,#minfMenu,#bassinMenu,#revisionWheel).screen:not(#player) > .op-centered-title58 {margin-bottom:0 !important;}
+  html body main.app > .screen:not(#home):not(#player):is(:has(> .op-centered-title58),#progress):is(#videoMap,#rachisMenu,#msupMenu,#minfMenu,#bassinMenu,#revisionWheel) > .op-centered-title58 {margin-bottom:0 !important;}
   html body main.app > .screen:not(#home):not(#player):is(:has(> .op-centered-title58),#progress) > .op-centered-title58 {
     --op-title-side58:36px;
     grid-template-columns:36px minmax(0,1fr) 36px !important;
