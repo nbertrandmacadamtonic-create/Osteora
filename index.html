@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="osteo-pratik-version" content="94">
+<meta name="osteo-pratik-version" content="95">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!-- APP74 : accueil rapide et ajusté ; menus APP73 et audit APP72 conservés -->
 <link rel="preload" as="image" type="image/webp" href="osteo-mineral-bg.webp?v=71" fetchpriority="high">
@@ -36055,5 +36055,136 @@ html body main.app > #player.screen > .video-premium-actions > button {min-heigh
   html body main.app > #player.screen > .video-premium-actions > button {min-height:40px !important;}
 }
 </style>
+<style id="app95-player-balance">
+/* APP95 — uniquement le lecteur vidéo. APP94 (contenu APP91) reste intact
+   sur tous les autres écrans, y compris les menus et le plein écran. */
+@media (orientation:portrait), (min-height:521px) {
+  html:not(.op-video-fullscreen-open) body:not(.video-fullscreen-open) main.app > #player.screen:not(:has(> #videoBox:is(.app-fullscreen-video,.op-mobile-video-fullscreen))) {
+    grid-template-areas:"head" "." "status" "." "video" "controls" "." "actions" "." !important;
+    grid-template-rows:auto var(--op95-gap-a,12px) auto var(--op95-gap-b,18px) auto auto 16px auto minmax(0,1fr) !important;
+    gap:0 !important;
+    padding-top:calc(10px + var(--safe-top)) !important;
+    align-content:start !important;
+    align-items:start !important;
+  }
+  /* Le nom de la technique est un cartouche indépendant : seul le lecteur
+     et ses quatre commandes partagent le grand cadre. */
+  html:not(.op-video-fullscreen-open) body:not(.video-fullscreen-open) main.app > #player.screen:not(:has(> #videoBox:is(.app-fullscreen-video,.op-mobile-video-fullscreen)))::before {
+    grid-row:5 / 7 !important;
+    margin:-9px 0 0 !important;
+  }
+  html:not(.op-video-fullscreen-open) body:not(.video-fullscreen-open) main.app > #player.screen:not(:has(> #videoBox:is(.app-fullscreen-video,.op-mobile-video-fullscreen))) > header.op89-player-header {
+    width:100% !important;
+    margin:0 !important;
+    padding:0 !important;
+    gap:8px 6px !important;
+    align-self:start !important;
+  }
+  html:not(.op-video-fullscreen-open) body:not(.video-fullscreen-open) main.app > #player.screen:not(:has(> #videoBox:is(.app-fullscreen-video,.op-mobile-video-fullscreen))) > header.op89-player-header > .player-title-frame {
+    min-height:58px !important;
+    width:100% !important;
+    margin:0 !important;
+  }
+  /* Conserver les couleurs, pictogrammes, libellés, gestion des statuts
+     et les quatre commandes déjà en place dans APP94. */
+  html:not(.op-video-fullscreen-open) body:not(.video-fullscreen-open) main.app > #player.screen:not(:has(> #videoBox:is(.app-fullscreen-video,.op-mobile-video-fullscreen))) > .osteo-v19-statusbar {
+    grid-area:status !important;
+    width:100% !important;
+    justify-self:stretch !important;
+    align-self:start !important;
+    margin:0 !important;
+  }
+  html:not(.op-video-fullscreen-open) body:not(.video-fullscreen-open) main.app > #player.screen:not(:has(> #videoBox:is(.app-fullscreen-video,.op-mobile-video-fullscreen))) > #videoBox {
+    grid-area:video !important;
+    margin:0 0 8px !important;
+  }
+  html:not(.op-video-fullscreen-open) body:not(.video-fullscreen-open) main.app > #player.screen:not(:has(> #videoBox:is(.app-fullscreen-video,.op-mobile-video-fullscreen))) > .op87-control-deck {
+    grid-area:controls !important;
+    margin:0 0 10px !important;
+  }
+  html:not(.op-video-fullscreen-open) body:not(.video-fullscreen-open) main.app > #player.screen:not(:has(> #videoBox:is(.app-fullscreen-video,.op-mobile-video-fullscreen))) > .video-premium-actions {
+    grid-area:actions !important;
+    margin:0 !important;
+  }
+}
+@media (orientation:portrait) and (max-height:739px), (min-height:521px) and (max-height:739px) {
+  html:not(.op-video-fullscreen-open) body:not(.video-fullscreen-open) main.app > #player.screen:not(:has(> #videoBox:is(.app-fullscreen-video,.op-mobile-video-fullscreen))) {
+    grid-template-rows:auto var(--op95-gap-a,8px) auto var(--op95-gap-b,12px) auto auto 11px auto minmax(0,1fr) !important;
+  }
+  html:not(.op-video-fullscreen-open) body:not(.video-fullscreen-open) main.app > #player.screen:not(:has(> #videoBox:is(.app-fullscreen-video,.op-mobile-video-fullscreen))) > header.op89-player-header > .player-title-frame {
+    min-height:50px !important;
+  }
+}
+</style>
+<script id="app95-player-balance-script">
+/* APP95 — mesure exclusivement les éléments du lecteur et leurs espaces.
+   On ne modifie aucun texte, aucune donnée et aucun autre écran. */
+(()=>{
+ 'use strict';
+ const player=document.getElementById('player');
+ if(!player)return;
+ const header=player.querySelector(':scope > header.op89-player-header');
+ const video=player.querySelector(':scope > #videoBox');
+ const controls=player.querySelector(':scope > .op87-control-deck');
+ const actions=player.querySelector(':scope > .video-premium-actions');
+ if(!header||!video||!controls||!actions)return;
+ let observedStatus=null,frame=0;
+ const observer=typeof ResizeObserver==='function'?new ResizeObserver(schedule):null;
+ [player,header,video,controls,actions].forEach(el=>observer?.observe(el));
+ const px=value=>Number.parseFloat(value)||0;
+ const outerHeight=el=>{
+   if(!el)return 0;
+   const cs=getComputedStyle(el);
+   return cs.display==='none'?0:el.getBoundingClientRect().height+px(cs.marginTop)+px(cs.marginBottom);
+ };
+ function schedule(){
+   if(!frame)frame=requestAnimationFrame(()=>{frame=0;balance();});
+ }
+ function balance(){
+   const status=player.querySelector(':scope > .osteo-v19-statusbar');
+   if(status!==observedStatus){
+     if(observedStatus)observer?.unobserve(observedStatus);
+     observedStatus=status;
+     if(status)observer?.observe(status);
+   }
+   if(!player.classList.contains('active')||
+     (player.clientHeight<=520&&window.matchMedia('(orientation:landscape)').matches)||
+     document.documentElement.classList.contains('op-video-fullscreen-open')||
+     document.body.classList.contains('video-fullscreen-open')||
+     video.matches('.app-fullscreen-video,.op-mobile-video-fullscreen'))return;
+   // Même noeud : les événements du bridge Supabase restent attachés.
+   if(status&&header.nextElementSibling!==status)header.insertAdjacentElement('afterend',status);
+   const screenHeight=player.clientHeight;
+   const style=getComputedStyle(player);
+   const top=px(style.paddingTop),bottom=px(style.paddingBottom);
+   const headerHeight=outerHeight(header),statusHeight=outerHeight(status);
+   const videoHeight=video.getBoundingClientRect().height;
+   if(!screenHeight||!headerHeight||!videoHeight)return;
+   const compact=screenHeight<=739;
+   const minA=compact?5:12,minB=compact?12:20;
+   const after=outerHeight(video)+outerHeight(controls)+outerHeight(actions)+(compact?11:16);
+   // Centre de la hauteur utile (entre zone sécurisée haute et navigation).
+   // Le titre ne déplace la vidéo que si les éléments ne tiennent pas
+   // dans cette hauteur : on conserve alors un défilement sans recouvrement.
+   const desired=(top+screenHeight-bottom)/2-videoHeight/2;
+   const earliest=top+headerHeight+statusHeight+minA+minB;
+   const latest=screenHeight-bottom-after;
+   const y=Math.max(earliest,Math.min(desired,latest));
+   const extra=Math.max(0,y-earliest);
+   const a=Math.round(minA+extra*.60);
+   const b=Math.max(minB,Math.round(y-top-headerHeight-statusHeight-a));
+   for(const [key,value] of [['--op95-gap-a',a],['--op95-gap-b',b]]){
+     const next=value+'px';
+     if(player.style.getPropertyValue(key)!==next)player.style.setProperty(key,next);
+   }
+ }
+ new MutationObserver(schedule).observe(player,{childList:true,attributes:true,attributeFilter:['class']});
+ new MutationObserver(schedule).observe(video,{attributes:true,attributeFilter:['class']});
+ window.addEventListener('resize',schedule,{passive:true});
+ window.addEventListener('orientationchange',schedule,{passive:true});
+ window.visualViewport?.addEventListener('resize',schedule,{passive:true});
+ schedule();
+})();
+</script>
 </body>
 </html>
