@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="osteo-pratik-version" content="109">
+<meta name="osteo-pratik-version" content="110">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!-- APP108 : écran de lancement indépendant de l'interface et chargement déterministe. -->
 <style id="op-startup-style108">
@@ -19147,7 +19147,55 @@ let currentSubzone = "Cervicales";
 let currentBack = "rachis";
 let currentFilters = null;
 
+/* APP110 — moteur commun de navigation. Un seul cycle avant/après
+   pour les transitions, les titres, le lecteur, l'historique et les statistiques.
+   Les tâches différées ne peuvent plus repeindre une page que l'on a quittée. */
+window.OSTEO_NAV_CORE110=(function(){
+  'use strict';
+  const hooks=new Map(),timers=new Map();
+  let generation=0,activeRoute=null;
+  function safely(fn,ctx,name){
+    if(typeof fn!=='function')return;
+    try{fn(ctx);}catch(error){console.warn('[Ostéo Pratik navigation]',name,error);}
+  }
+  function register(name,hook){
+    if(!name||!hook||hooks.has(name))return;
+    hooks.set(name,hook);
+  }
+  function begin(id){
+    for(const timer of timers.values())clearTimeout(timer);
+    timers.clear();
+    const ctx={id,generation:++generation};
+    activeRoute=ctx;
+    const before=[...hooks].sort((a,b)=>(a[1].beforePriority||0)-(b[1].beforePriority||0));
+    for(const [name,hook] of before)safely(hook.before,ctx,name);
+    return ctx;
+  }
+  function end(ctx){
+    if(!ctx||ctx!==activeRoute)return;
+    for(const [name,hook] of hooks){
+      if(ctx!==activeRoute)break;
+      safely(hook.after,ctx,name);
+    }
+  }
+  function later(ctx,key,delay,callback){
+    if(ctx!==activeRoute)return;
+    if(timers.has(key))clearTimeout(timers.get(key));
+    const timer=setTimeout(()=>{
+      if(timers.get(key)!==timer)return;
+      timers.delete(key);
+      if(ctx!==activeRoute||document.querySelector('.screen.active')?.id!==ctx.id)return;
+      safely(callback,ctx,key);
+    },delay);
+    timers.set(key,timer);
+  }
+  return Object.freeze({register,begin,end,later,
+    get state(){return {generation,route:activeRoute?.id||null,hooks:[...hooks.keys()],pending:timers.size};}
+  });
+})();
+
 function go(id){
+  const navigation=window.OSTEO_NAV_CORE110.begin(id);
   let op84Transition=null;
   try{op84Transition=window.OSTEO_VIDEO_TRANSITION_APP84?.before(id);}catch(_){}
   document.body.classList.toggle("onboarding-open", ["welcome","signup"].includes(id));
@@ -19162,6 +19210,7 @@ function go(id){
     b.classList.toggle("active",active);
   });
   try{window.OSTEO_VIDEO_TRANSITION_APP84?.after(op84Transition);}catch(_){}
+  window.OSTEO_NAV_CORE110.end(navigation);
 }
 
 function toast(message){
@@ -24733,18 +24782,14 @@ document.addEventListener("DOMContentLoaded", ()=>{
     screen.addEventListener("scroll", updateScrollHint, {passive:true});
   });
 
-  const originalGo = window.go;
-  if(typeof originalGo === "function" && !window.__scrollHintGoPatched){
-    window.go = function(id){
-      originalGo(id);
-      setTimeout(updateScrollHint, 80);
-      setTimeout(updateScrollHint, 380);
-    };
-    window.__scrollHintGoPatched = true;
-  }
-
   window.addEventListener("resize", updateScrollHint);
   setTimeout(updateScrollHint, 300);
+});
+window.OSTEO_NAV_CORE110.register('scroll-hint',{
+  after(ctx){
+    window.OSTEO_NAV_CORE110.later(ctx,'scroll-hint-early',80,updateScrollHint);
+    window.OSTEO_NAV_CORE110.later(ctx,'scroll-hint-late',380,updateScrollHint);
+  }
 });
 
 </script>
@@ -26501,25 +26546,14 @@ document.addEventListener("DOMContentLoaded", ()=>{
 
 
 <script>
-/* Sécurité scroll Réviser */
-(function(){
-  const previousGoForRevisionScroll = window.go;
-  if(typeof previousGoForRevisionScroll === "function" && !window.__revisionScrollFixed){
-    window.go = function(id){
-      previousGoForRevisionScroll(id);
-      if(id === "revision"){
-        const screen = document.getElementById("revision");
-        if(screen){
-          setTimeout(()=>{ screen.scrollTop = 0; }, 40);
-          setTimeout(()=>{ 
-            if(typeof updateScrollHint === "function") updateScrollHint();
-          }, 120);
-        }
-      }
-    };
-    window.__revisionScrollFixed = true;
+/* APP110 — sécurité du scroll Réviser dans le cycle commun. */
+window.OSTEO_NAV_CORE110.register('revision-scroll',{
+  after(ctx){
+    if(ctx.id!=='revision')return;
+    const screen=document.getElementById('revision');
+    if(screen)window.OSTEO_NAV_CORE110.later(ctx,'revision-scroll',40,()=>{screen.scrollTop=0;});
   }
-})();
+});
 </script>
 
 
@@ -27594,18 +27628,7 @@ function updateQuizStats(){
   if(lastTitle) lastTitle.textContent = `Quiz général · ${score} / ${total}`;
 }
 
-document.addEventListener("DOMContentLoaded", updateQuizStats);
-
-/* On met aussi les stats à jour quand on revient sur la page Statistiques */
-const originalGoForQuizStats = typeof go === "function" ? go : null;
-if(originalGoForQuizStats && !window.__quizStatsGoPatched){
-  window.__quizStatsGoPatched = true;
-  go = function(id){
-    originalGoForQuizStats(id);
-    if(id === "progress") setTimeout(updateQuizStats, 50);
-  };
-}
-
+// APP110 : rafraîchissement du quiz et des statistiques par le moteur commun.
 </script>
 
 <style>
@@ -27809,21 +27832,7 @@ function updateZoneStats(){
   }
 }
 
-document.addEventListener("DOMContentLoaded", updateZoneStats);
-
-/* Mise à jour automatique quand on revient sur Statistiques */
-const originalGoForZoneStats = typeof go === "function" ? go : null;
-if(originalGoForZoneStats && !window.__zoneStatsGoPatched){
-  window.__zoneStatsGoPatched = true;
-  go = function(id){
-    originalGoForZoneStats(id);
-    if(id === "progress") setTimeout(()=>{
-      updateZoneStats();
-      if(typeof updateQuizStats === "function") updateQuizStats();
-    }, 50);
-  };
-}
-
+// APP110 : le dernier moteur de statistiques assure seul le rafraîchissement.
 </script>
 
 <style>
@@ -28037,23 +28046,7 @@ function normalizeTitleBlock(block){
   block.appendChild(logo);
 }
 
-function initHomogeneousTitles(){
-  const blocks = document.querySelectorAll(
-    ".stats-page-title, .catalogue-hero-title, .quiz-general-title, .revision-title, .page-title, .zone-page-title, .library-page-title, .detail-page-title"
-  );
-  blocks.forEach(normalizeTitleBlock);
-}
-
-document.addEventListener("DOMContentLoaded", initHomogeneousTitles);
-
-const originalGoForHomogeneousTitles = typeof go === "function" ? go : null;
-if(originalGoForHomogeneousTitles && !window.__homogeneousTitlesGoPatched){
-  window.__homogeneousTitlesGoPatched = true;
-  go = function(id){
-    originalGoForHomogeneousTitles(id);
-    setTimeout(initHomogeneousTitles, 40);
-  };
-}
+// APP110 : initialisation commune via initHomogeneousTitlesV2, liste complète.
 </script>
 
 
@@ -28250,14 +28243,9 @@ function initHomogeneousTitlesV2(){
 
 document.addEventListener("DOMContentLoaded", initHomogeneousTitlesV2);
 
-const originalGoForHomogeneousTitlesV2 = typeof go === "function" ? go : null;
-if(originalGoForHomogeneousTitlesV2 && !window.__homogeneousTitlesV2GoPatched){
-  window.__homogeneousTitlesV2GoPatched = true;
-  go = function(id){
-    originalGoForHomogeneousTitlesV2(id);
-    setTimeout(initHomogeneousTitlesV2, 40);
-  };
-}
+window.OSTEO_NAV_CORE110.register('page-titles',{
+  after(ctx){window.OSTEO_NAV_CORE110.later(ctx,'page-titles',40,initHomogeneousTitlesV2);}
+});
 </script>
 
 
@@ -28673,14 +28661,9 @@ document.addEventListener("DOMContentLoaded", ()=>{
   lazyLoadScreenImages("welcome");
 });
 
-if(typeof go === "function" && !window.__lazyImagesGoPatched){
-  const originalGoLazyImages = go;
-  window.__lazyImagesGoPatched = true;
-  go = function(id){
-    originalGoLazyImages(id);
-    lazyLoadScreenImages(id);
-  };
-}
+window.OSTEO_NAV_CORE110.register('lazy-images',{
+  after(ctx){lazyLoadScreenImages(ctx.id);}
+});
 </script>
 
 
@@ -30335,32 +30318,22 @@ if(!window.__osteoVimeoEventsPatched){
     };
   }
 
-  const originalGo = typeof window.go === "function" ? window.go : null;
-  if(originalGo){
-    window.go = function(id){
-      const player = document.getElementById("player");
-      const leavingPlayer = player && player.classList.contains("active") && id !== "player";
-
-      if(leavingPlayer){
-        window.osteoStopActiveVideo("leave-player");
+  window.OSTEO_NAV_CORE110.register('video-stop',{
+    before(ctx){
+      const player=document.getElementById('player');
+      if(player?.classList.contains('active') && ctx.id!=='player'){
+        window.osteoStopActiveVideo('leave-player');
       }
-
-      const result = originalGo.apply(this, arguments);
-
-      /* Sécurité : si une navigation sort du lecteur par un autre chemin, on coupe aussi. */
-      if(id !== "player"){
-        const iframe = document.getElementById("vimeoPlayer");
-        const video = document.getElementById("video");
-        const iframeActive = iframe && iframe.src && iframe.src !== "about:blank";
-        const htmlActive = video && !video.paused && !video.ended;
-        if(iframeActive || htmlActive){
-          window.osteoStopActiveVideo("leave-video-section");
-        }
-      }
-
-      return result;
-    };
-  }
+    },
+    after(ctx){
+      if(ctx.id==='player')return;
+      const iframe=document.getElementById('vimeoPlayer');
+      const video=document.getElementById('video');
+      const iframeActive=iframe && iframe.src && iframe.src!=='about:blank';
+      const htmlActive=video && !video.paused && !video.ended;
+      if(iframeActive||htmlActive)window.osteoStopActiveVideo('leave-video-section');
+    }
+  });
 
   const originalBackFromPlayer = typeof window.backFromPlayer === "function" ? window.backFromPlayer : null;
   if(originalBackFromPlayer){
@@ -30692,17 +30665,13 @@ if(!window.__osteoVimeoEventsPatched){
     };
   }
 
-  const oldGo = typeof window.go === "function" ? window.go : null;
-  if(oldGo){
-    window.go = function(id){
-      const result = oldGo.apply(this, arguments);
-      if(id === "player"){
-        restoreReaderForVimeo(getCurrentId());
-        setTimeout(()=>restoreReaderForVimeo(getCurrentId()), 150);
-      }
-      return result;
-    };
-  }
+  window.OSTEO_NAV_CORE110.register('video-reader',{
+    after(ctx){
+      if(ctx.id!=='player')return;
+      restoreReaderForVimeo(getCurrentId());
+      window.OSTEO_NAV_CORE110.later(ctx,'video-reader',150,()=>restoreReaderForVimeo(getCurrentId()));
+    }
+  });
 
   document.addEventListener("DOMContentLoaded", function(){
     restoreReaderForVimeo(getCurrentId());
@@ -31760,18 +31729,12 @@ if(!window.__osteoVimeoEventsPatched){
     };
   }
 
-  var oldGo = typeof window.go === 'function' ? window.go : null;
-  if(oldGo){
-    window.go = function(id){
-      var result = oldGo.apply(this, arguments);
-      if(id === 'player'){
-        setTimeout(setupVimeoCompletionWatcher, 350);
-      }else{
-        forceOverlayState(false);
-      }
-      return result;
-    };
-  }
+  window.OSTEO_NAV_CORE110.register('video-completion',{
+    after(ctx){
+      if(ctx.id==='player')window.OSTEO_NAV_CORE110.later(ctx,'video-completion',350,setupVimeoCompletionWatcher);
+      else forceOverlayState(false);
+    }
+  });
 
   document.addEventListener('DOMContentLoaded', function(){
     var box = document.getElementById('videoBox');
@@ -32346,24 +32309,7 @@ if(!window.__osteoVimeoEventsPatched){
   window.updateZoneStats = updateStatsFromViewedTechniques;
   try{ updateZoneStats = updateStatsFromViewedTechniques; }catch(e){}
 
-  var oldGo = typeof window.go === 'function' ? window.go : null;
-  if(oldGo){
-    window.go = function(id){
-      var result = oldGo.apply(this, arguments);
-      if(id === 'progress'){
-        setTimeout(updateStatsFromViewedTechniques, 40);
-        setTimeout(updateStatsFromViewedTechniques, 250);
-      }
-      return result;
-    };
-    try{ go = window.go; }catch(e){}
-  }
-
-  document.addEventListener('DOMContentLoaded', function(){
-    syncTechniqueStatusWithViewed();
-    updateStatsFromViewedTechniques();
-    try{ if(typeof renderTechniques === 'function') renderTechniques(); }catch(e){}
-  });
+  // APP110 : initialisation et rendu des compteurs regroupés dans updateAllProgressStats.
 })();
 </script>
 
@@ -32651,23 +32597,7 @@ if(!window.__osteoVimeoEventsPatched){
   };
   try{ markTechniqueViewedAfterComplete = window.markTechniqueViewedAfterComplete; }catch(e){}
 
-  var oldGo = typeof window.go === 'function' ? window.go : null;
-  if(oldGo){
-    window.go = function(id){
-      var result = oldGo.apply(this, arguments);
-      if(id === 'progress' || id === 'videoMap' || id === 'rachisMenu' || id === 'msupMenu' || id === 'minfMenu' || id === 'bassinMenu'){
-        setTimeout(function(){ syncStatuses(); updateProgressZoneStats(); }, 40);
-        setTimeout(function(){ syncStatuses(); updateProgressZoneStats(); }, 250);
-      }
-      return result;
-    };
-    try{ go = window.go; }catch(e){}
-  }
-
-  document.addEventListener('DOMContentLoaded', function(){
-    syncStatuses();
-    updateProgressZoneStats();
-  });
+  // APP110 : le cycle commun appelle la version finale updateZoneStats.
 })();
 </script>
 
@@ -32836,9 +32766,17 @@ if(!window.__osteoVimeoEventsPatched){
     updateLastActivityBlock();
   };
 
+  function refreshZones110(){
+    // window.updateZoneStats et updateZoneStats désignent la même fonction globale.
+    try{
+      const update=typeof window.updateZoneStats==='function'?window.updateZoneStats:
+        (typeof updateZoneStats==='function'?updateZoneStats:null);
+      if(update)update();
+    }catch(e){}
+  }
+
   window.updateAllProgressStats = function(){
-    try{ if(typeof window.updateZoneStats === 'function') window.updateZoneStats(); }catch(e){}
-    try{ if(typeof updateZoneStats === 'function') updateZoneStats(); }catch(e){}
+    refreshZones110();
     try{ window.updateQuizStats(); }catch(e){}
   };
 
@@ -32923,24 +32861,22 @@ if(!window.__osteoVimeoEventsPatched){
     try{ markTechniqueViewedAfterComplete = window.markTechniqueViewedAfterComplete; }catch(e){}
   }
 
-  var oldGo = typeof window.go === 'function' ? window.go : (typeof go === 'function' ? go : null);
-  if(oldGo && !window.__finalAllStatsGoPatched){
-    window.__finalAllStatsGoPatched = true;
-    window.go = function(id){
-      var result = oldGo.apply(this, arguments);
-      if(id === 'progress' || id === 'quiz'){
-        setTimeout(window.updateAllProgressStats, 40);
-        setTimeout(window.updateAllProgressStats, 250);
+  const regionMenus110=new Set(['videoMap','rachisMenu','msupMenu','minfMenu','bassinMenu']);
+  window.OSTEO_NAV_CORE110.register('progress-stats',{
+    after(ctx){
+      if(ctx.id==='progress'||ctx.id==='quiz'){
+        window.OSTEO_NAV_CORE110.later(ctx,'progress-stats',50,()=>window.updateAllProgressStats());
+      }else if(regionMenus110.has(ctx.id)){
+        window.OSTEO_NAV_CORE110.later(ctx,'progress-stats',50,refreshZones110);
       }
-      return result;
-    };
-    try{ go = window.go; }catch(e){}
-  }
+    }
+  });
 
   document.addEventListener('DOMContentLoaded', function(){
     setQuizProgressBar();
     window.updateAllProgressStats();
-  });
+    try{ if(typeof renderTechniques === 'function') renderTechniques(); }catch(e){}
+  },{once:true});
 })();
 </script>
 
@@ -33289,7 +33225,7 @@ if(!window.__osteoVimeoEventsPatched){
 </style>
 
 <script src="backoffice-bridge-app109.js?v=109"></script>
-<script src="revision-cards-v22_2-integration-app108.js?v=108"></script>
+<script src="revision-cards-v22_2-integration-app110.js?v=110"></script>
 <!-- Ordre explicite, sans cache-busting aléatoire ni chargeur récursif. -->
 <script defer src="supabase-config.js?v=108"></script>
 <script defer src="auth-app-v18-app108.js?v=108"></script>
@@ -33297,7 +33233,7 @@ if(!window.__osteoVimeoEventsPatched){
 <script defer src="user-data-v19.js?v=108"></script>
 <script defer src="content-pages-app108.js?v=108"></script>
 <script defer src="languages-app50.js?v=108"></script>
-<script defer src="navigation-app56.js?v=108"></script>
+<script defer src="navigation-app110.js?v=110"></script>
 <script defer src="cgu-acceptance-app108.js?v=108"></script>
 <script defer src="audio-back-app74.js?v=108"></script>
 <script defer src="medailles-fun-app82.js?v=108"></script>
