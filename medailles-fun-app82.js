@@ -1,8 +1,8 @@
-/* Ostéo Pratik APP102 — trophées et informations en colonne ordinateur étroite. */
+/* Ostéo Pratik APP97 — coupe de la connaissance, 12 médailles existantes inchangées. Base module 102. */
 (function(){
   'use strict';
   if(window.OSTEO_MEDALS82)return;
-  window.OSTEO_MEDALS82={version:'102.0'};
+  window.OSTEO_MEDALS82={version:'102.1-puzzle'};
   const $=id=>document.getElementById(id);
   const number=value=>Number(String(value||'0').replace(/[^0-9.-]/g,''))||0;
   const esc=value=>String(value==null?'':value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -130,13 +130,122 @@
         #opRewardsFun75{width:430px}
       }
       @media(max-width:370px){#opRewardsFun75{padding-left:10px;padding-right:10px}#opRewardsFun75 .op75-grid{gap:5px}#opRewardsFun75 .op75-card{padding-left:3px;padding-right:3px}}
+
+      /* APP97 — présentation uniquement ; cartouche aligné sur la grille APP96. */
+      #rewards #opRewardsFun75{box-sizing:border-box;width:min(430px,100%);padding:calc(10px + var(--safe-top,0px)) 12px 130px;border-radius:0;background:linear-gradient(145deg,#10292f44,#07151c44);}
+      #rewards{padding:0!important;background:transparent!important;}
+      #opRewardsFun75 .op75-head{height:44px;min-height:44px;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px;margin:0 0 8px;align-items:center;}
+      #opRewardsFun75 .op75-head>div{height:44px;display:grid;place-items:center;}
+      #opRewardsFun75 .op75-head>div small{font-size:11px;color:#b9e6e9;letter-spacing:.1em;line-height:1.2;}
+      #opRewardsFun75 .op75-back,#opRewardsFun75 .op75-info{background:#10242e;border:1px solid #527b80;border-radius:12px;}
+      #opRewardsFun75 .op97-title{display:grid;place-items:center;box-sizing:border-box;min-height:58px;width:100%;margin:0 0 12px;padding:10px;border:1.5px solid #86bfb6;border-radius:14px;background:linear-gradient(145deg,#172e36,#10242e);box-shadow:inset 0 1px 0 #e7ffff12,0 3px 14px #0003;color:#f5fbfb;font-size:clamp(16px,4.35vw,19px);font-weight:700;line-height:1.25;text-align:center;}
+      #opRewardsFun75 .op97-puzzle{margin:0 0 12px;padding:12px;border:1px solid #597f82;border-radius:17px;background:linear-gradient(155deg,#173239,#0a1c24);color:#effbff;}
+      #opRewardsFun75 .op97-puzzle-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;}
+      #opRewardsFun75 .op97-puzzle-heading small{display:block;color:#a6c2c7;font-size:10px;letter-spacing:.09em;font-weight:800;}
+      #opRewardsFun75 .op97-puzzle-heading strong{display:block;margin-top:3px;font-size:20px;}
+      #opRewardsFun75 .op97-puzzle-heading>b{color:#efc97c;font-size:19px;}
+      #opRewardsFun75 .op97-puzzle-track{height:5px;border-radius:8px;overflow:hidden;margin:9px 0 12px;background:#294349;}
+      #opRewardsFun75 .op97-puzzle-track>i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#977042,#ffdc91);}
+      #opRewardsFun75 .op97-puzzle-art{position:relative;overflow:hidden;border:1px solid #41666b;border-radius:12px;background:#07151c;}
+      #opRewardsFun75 .op97-puzzle-canvas{display:block;width:100%;height:auto;aspect-ratio:9/8;}
+      #opRewardsFun75 .op97-piece-targets{position:absolute;inset:4.1667% 2.963%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));}
+      #opRewardsFun75 .op97-piece-target{display:block;min-width:0;min-height:0;border:1px solid transparent;padding:0;background:transparent;border-radius:4px;box-shadow:none;cursor:pointer;}
+      #opRewardsFun75 .op97-piece-target:focus-visible{outline:2px solid #f4d18c;outline-offset:-3px;}
+      #opRewardsFun75 .op97-puzzle-status{display:grid;grid-template-columns:42px minmax(0,1fr);align-items:center;gap:10px;padding:10px 0 0;min-height:55px;}
+      #opRewardsFun75 .op97-puzzle-status-icon{display:grid;place-items:center;width:42px;height:42px;border:1px solid #ac925a;border-radius:11px;background:linear-gradient(145deg,#574a32,#203137);color:#ffdc91;font-weight:800;font-size:20px;}
+      #opRewardsFun75 .op97-puzzle-status small{display:block;color:#84c7cf;font-size:9px;letter-spacing:.09em;font-weight:800;}
+      #opRewardsFun75 .op97-puzzle-status strong{display:block;font-size:14px;margin:3px 0;}
+      #opRewardsFun75 .op97-puzzle-status div>span{display:block;color:#b9d1d5;font-size:11px;line-height:1.35;}
+      #opRewardsFun75 .op75-level,#opRewardsFun75 .op75-next,#opRewardsFun75 .op75-card,#opRewardsFun75 .op75-detail,#opRewardsFun75 .op75-anatomy-intro,#opRewardsFun75 .op75-zone,#opRewardsFun75 .op75-challenge{border:1px solid #466a70;background:linear-gradient(145deg,#18333c,#10252e);}
+      #opRewardsFun75 .op75-card.is-selected{border-color:#86bfb6;background:#25434c;}
+      #opRewardsFun75 .op75-tabs{background:#10242e;}
+      #opRewardsFun75 .op75-tab.is-active{background:#396770;color:#f2ffff;}
     `;document.head.appendChild(style);
+  }
+
+  // APP97 : chaque pièce reste attachée au véritable identifiant de médaille.
+  // Aucun nouveau calcul de progression et aucune persistance supplémentaire.
+  const PUZZLE_ORDER97=['first-view','first-card','explorer-10','quiz-1','explorer-25','cards-10','mastered-1','quiz-80','perfect','streak-3','mastered-10','zone-complete'];
+  const PUZZLE_POSITION97=[1,0,4,6,2,5,3,7,8,10,9,11];
+  let puzzleArt97=null,previousDone97=null,pendingPuzzle97=new Set();
+  function buildPuzzleArt97(){
+    const W=540,H=480,scale=2;
+ const art=document.createElement('canvas');art.width=W*scale;art.height=H*scale;const a=art.getContext('2d');a.scale(scale,scale);
+ const grad=(c,x1,y1,x2,y2,stops)=>{const g=c.createLinearGradient(x1,y1,x2,y2);stops.forEach(([p,col])=>g.addColorStop(p,col));return g;};
+ const shape=(d,paint,stroke,width=1)=>{const p=new Path2D(d);if(paint){a.fillStyle=paint;a.fill(p);}if(stroke){a.strokeStyle=stroke;a.lineWidth=width;a.stroke(p);}return p;};
+ const gold=grad(a,140,0,400,0,[[0,'#80501d'],[.11,'#fac575'],[.25,'#b27b32'],[.39,'#ffe7a7'],[.55,'#c38b3b'],[.72,'#f9d38c'],[.88,'#9b6828'],[1,'#563716']]);
+ const shade=grad(a,0,75,0,325,[[0,'#ffc978'],[.25,'#f6d799'],[.6,'#a56b26'],[.9,'#77461b'],[1,'#e2af62']]);
+ const bg=a.createRadialGradient(270,218,30,270,218,292);bg.addColorStop(0,'#213d3b');bg.addColorStop(.42,'#11282d');bg.addColorStop(1,'#071219');a.fillStyle=bg;a.fillRect(0,0,W,H);
+ a.save();a.strokeStyle='#a5d9c71b';a.lineWidth=.8;for(let i=0;i<34;i++){a.beginPath();a.ellipse(270,220,95+i*5.7,66+i*4.3,-.48,0,Math.PI*2);a.stroke()}a.restore();
+ const glow=a.createRadialGradient(270,238,8,270,238,230);glow.addColorStop(0,'#fac26b19');glow.addColorStop(1,'#fac26b00');a.fillStyle=glow;a.fillRect(0,0,W,H);
+ a.save();a.shadowColor='#000b0d';a.shadowBlur=23;a.shadowOffsetY=12;a.fillStyle='#061316';a.beginPath();a.ellipse(270,427,140,18,0,0,7);a.fill();a.restore();
+ // Poignées en relief, leurs reflets suivent la courbe du métal.
+ for(const d of ['M160 111 C86 81 66 137 95 190 C112 220 141 222 177 210','M380 111 C454 81 474 137 445 190 C428 220 399 222 363 210']){const p=new Path2D(d);a.lineCap='round';a.lineWidth=25;a.strokeStyle='#805022';a.stroke(p);a.lineWidth=18;a.strokeStyle=gold;a.stroke(p);a.lineWidth=5;a.strokeStyle='#ffe2a1';a.globalAlpha=.72;a.stroke(p);a.globalAlpha=1;}
+ const body='M156 91 Q270 76 384 91 L376 143 C368 208 337 258 289 275 Q283 294 289 314 L251 314 Q257 294 251 275 C203 258 172 208 164 143 Z';
+ a.save();a.shadowColor='#231507';a.shadowBlur=10;a.shadowOffsetY=7;shape(body,gold,'#e1ae5e',2);a.restore();
+ a.save();a.clip(new Path2D(body));a.globalAlpha=.33;a.fillStyle=shade;a.fillRect(150,88,240,240);a.globalAlpha=1;
+ shape('M181 100 C174 165 205 232 252 265 C217 229 200 171 207 97 Z','#ffe5ad40');shape('M311 98 C322 176 308 235 286 272 C335 228 358 172 363 94 Z','#51330c36');a.restore();
+ a.fillStyle=grad(a,0,67,0,113,[[0,'#a96e27'],[.3,'#ffecb3'],[.72,'#a26a29'],[1,'#6d4119']]);a.beginPath();a.ellipse(270,91,117,18,0,0,7);a.fill();
+ a.fillStyle=grad(a,0,75,0,103,[[0,'#60401d'],[.6,'#b17f43'],[1,'#e5bf7d']]);a.beginPath();a.ellipse(270,89,101,9.5,0,0,7);a.fill();
+ a.strokeStyle='#ffe1a0';a.lineWidth=2;a.beginPath();a.ellipse(270,91,115,17,0,0,7);a.stroke();
+ // Médaillon discret : une colonne vertébrale stylisée au centre de la coupe.
+ a.save();a.strokeStyle='#80511f7a';a.fillStyle='#c18b3b55';a.lineWidth=2;a.beginPath();a.arc(270,179,35,0,7);a.fill();a.stroke();a.strokeStyle='#ffe3a595';a.beginPath();a.arc(270,177,33,0,7);a.stroke();a.translate(270,155);for(let i=0;i<7;i++){const y=i*7;const x=Math.sin(i*.65)*2;shape(`M${x-8} ${y} Q${x} ${y-4} ${x+8} ${y} L${x+6} ${y+4} Q${x} ${y+2} ${x-6} ${y+4} Z`,'#81511e','#ffe1a8',.8);}a.restore();
+ shape('M253 278 Q270 287 287 278 L287 323 Q292 334 314 344 L314 353 L226 353 L226 344 Q248 334 253 323 Z',gold,'#be873d',1.5);
+ const plate=grad(a,0,336,0,365,[[0,'#e7b864'],[.27,'#ffe4a3'],[.66,'#916329'],[1,'#593712']]);shape('M225 339 Q270 329 315 339 L325 354 Q270 365 215 354 Z',plate,'#e4b974',1);shape('M218 352 L322 352 L341 365 L341 375 L199 375 L199 365 Z',gold,'#c28d3e',1.2);
+ const plinth=grad(a,160,368,375,430,[[0,'#395052'],[.3,'#15272c'],[.77,'#0b1c22'],[1,'#426063']]);shape('M194 369 H346 L365 386 V418 Q365 425 357 425 H183 Q175 425 175 418 V386 Z',plinth,'#668184',1.4);shape('M194 369 H346 L365 386 H175 Z','#465d5b','#9cbaa950',1);shape('M201 390 H339 V416 H201 Z',grad(a,201,390,339,416,[[0,'#8e5d28'],[.28,'#edc786'],[.65,'#c99047'],[1,'#94602c']]),'#f2cf89',.7);
+ a.fillStyle='#532f12';a.font='bold 11px system-ui';a.textAlign='center';a.fillText('OSTÉO PRATIK',270,406);
+ // Tracé des 12 pièces : les contours adjacents s'imbriquent exactement.
+ const x0=16,y0=20,cw=(W-32)/3,ch=(H-40)/4;
+ const hSigns=[[0,0,0],[1,-1,1],[-1,1,-1],[1,-1,1],[0,0,0]],vSigns=[[0,1,-1,0],[0,-1,1,0],[0,1,-1,0],[0,-1,1,0]];
+ function edge(p,ax,ay,bx,by,sign){const dx=bx-ax,dy=by-ay,L=Math.hypot(dx,dy),nx=dy/L,ny=-dx/L;const xy=(t,off)=>[ax+dx*t+nx*off*sign,ay+dy*t+ny*off*sign];const line=(t,o=0)=>p.lineTo(...xy(t,o));const bez=(t1,o1,t2,o2,t3,o3)=>p.bezierCurveTo(...xy(t1,o1),...xy(t2,o2),...xy(t3,o3));if(!sign){line(1);return;}line(.35);bez(.45,0,.39,8,.40,12);bez(.39,29,.61,29,.60,12);bez(.61,8,.55,0,.65,0);line(1);}
+ const pieces=[];for(let r=0;r<4;r++)for(let c=0;c<3;c++){let x=x0+c*cw,y=y0+r*ch;const p=new Path2D();p.moveTo(x,y);edge(p,x,y,x+cw,y,hSigns[r][c]);edge(p,x+cw,y,x+cw,y+ch,vSigns[r][c+1]);edge(p,x+cw,y+ch,x,y+ch,-hSigns[r+1][c]);edge(p,x,y+ch,x,y,-vSigns[r][c]);p.closePath();pieces.push(p);}
+
+    return {art,pieces,x0,y0,cw,ch,W,H,scale};
+  }
+  function puzzleHTML97(list,selected){
+    const done=list.filter(m=>m.done).length,total=list.length,ratio=Math.round(done/total*100),complete=done===total;
+    return `<article class="op97-puzzle" aria-label="Coupe de la connaissance">
+      <div class="op97-puzzle-heading"><div><small>COUPE DE LA CONNAISSANCE</small><strong>${done} / ${total} pièces</strong></div><b>${ratio} %</b></div>
+      <div class="op97-puzzle-track" role="progressbar" aria-label="Pièces obtenues" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${done}"><i style="width:${ratio}%"></i></div>
+      <div class="op97-puzzle-art"><canvas class="op97-puzzle-canvas" width="1080" height="960" role="img" aria-label="Coupe dorée : ${done} pièces obtenues sur ${total}">${done} pièces obtenues sur ${total}</canvas><div class="op97-piece-targets" aria-label="Sélectionner un objectif">${PUZZLE_ORDER97.map((id,i)=>{const m=list.find(x=>x.id===id);if(!m)return '';const pos=PUZZLE_POSITION97[i];return `<button type="button" class="op97-piece-target" data-piece="${id}" style="grid-area:${Math.floor(pos/3)+1} / ${pos%3+1}" aria-label="${esc(m.title)} : ${m.done?'obtenue':esc(m.text)}" aria-pressed="${m.id===selected.id}"></button>`;}).join('')}</div></div>
+      <div class="op97-puzzle-status" aria-live="polite"><span class="op97-puzzle-status-icon">${complete?'★':esc(selected.icon)}</span><div><small>${complete?'COUPE COMPLÉTÉE':'PIÈCE SÉLECTIONNÉE'}</small><strong>${complete?'Coupe de la connaissance':esc(selected.title)}</strong><span>${complete?'Les 12 objectifs ont été atteints.':esc(selected.text)+' · '+(selected.done?'Obtenue':Math.min(selected.value,selected.target)+' / '+selected.target+(selected.suffix||''))}</span></div></div>
+    </article>`;
+  }
+  function drawPuzzle97(root,list){
+    const canvas=root.querySelector('.op97-puzzle-canvas');if(!canvas)return;
+    const ctx=canvas.getContext('2d');if(!ctx)return;
+    if(!puzzleArt97)puzzleArt97=buildPuzzleArt97();
+    const {art,pieces,x0,y0,cw,ch,W,H,scale}=puzzleArt97;
+    const achieved=new Set(list.filter(m=>m.done).map(m=>m.id));
+    const slots=new Map(PUZZLE_ORDER97.map((id,i)=>[PUZZLE_POSITION97[i],id]));
+    const flashing=new Set([...pendingPuzzle97].filter(id=>achieved.has(id)));
+    function draw(t){
+      ctx.setTransform(scale,0,0,scale,0,0);ctx.clearRect(0,0,W,H);ctx.fillStyle='#07151c';ctx.fillRect(0,0,W,H);
+      pieces.forEach((p,i)=>{const id=slots.get(i),got=achieved.has(id);ctx.save();ctx.clip(p);ctx.drawImage(art,0,0,W,H);
+        if(!got){ctx.fillStyle='#06121bd1';ctx.fillRect(0,0,W,H);}
+        else if(flashing.has(id)&&t<1){ctx.fillStyle='#06121bd1';ctx.fillRect(0,0,W,H);}
+        ctx.restore();ctx.strokeStyle=got?'#d7c08d99':'#52717b88';ctx.lineWidth=got?2:1.45;ctx.stroke(p);
+        if(!got){const r=Math.floor(i/3),c=i%3,x=x0+(c+.5)*cw,y=y0+(r+.5)*ch;ctx.fillStyle='#a6bdc13b';ctx.font='20px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('✧',x,y);}
+      });
+      if(t<1){const move=(1-t)*(1-t);pieces.forEach((p,i)=>{if(!flashing.has(slots.get(i)))return;ctx.save();ctx.translate((i%3-1)*15*move,-25*move);ctx.shadowColor='#ffce7b';ctx.shadowBlur=14*move;ctx.strokeStyle='#f8dca0';ctx.lineWidth=2;ctx.stroke(p);ctx.shadowBlur=0;ctx.clip(p);ctx.drawImage(art,0,0,W,H);ctx.fillStyle=`rgba(255,215,132,${Math.sin(Math.PI*t)*.3})`;ctx.fillRect(0,0,W,H);ctx.restore();});}
+      if(achieved.size===list.length){ctx.strokeStyle='#ffdc90';ctx.lineWidth=2.5;ctx.strokeRect(x0,y0,W-32,H-40);}
+    }
+    const screen=$('rewards'),active=screen?.classList.contains('active');
+    if(!active||!flashing.size||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches){draw(1);if(active)flashing.forEach(id=>pendingPuzzle97.delete(id));return;}
+    flashing.forEach(id=>pendingPuzzle97.delete(id));const start=performance.now();
+    function frame(now){if(!canvas.isConnected)return;const t=Math.min((now-start)/820,1);draw(t);if(t<1)requestAnimationFrame(frame);}draw(0);requestAnimationFrame(frame);
+  }
+  function updatePuzzleProgress97(list){
+    const current=new Set(list.filter(m=>m.done).map(m=>m.id));
+    if(previousDone97)current.forEach(id=>{if(!previousDone97.has(id))pendingPuzzle97.add(id);});
+    previousDone97=current;
   }
   function collectionHTML(s,list){
     const xp=xpFor(s),level=levelFor(xp),obtained=list.filter(m=>m.done).length;
     const next=list.filter(m=>!m.done).sort((a,b)=>b.ratio-a.ratio||a.target-b.target)[0]||list[list.length-1];
     const selected=list.find(m=>m.id===selectedMedal)||list[0];
     return `<section class="op75-panel" data-panel="collection">
+      ${puzzleHTML97(list,selected)}
       <article class="op75-level"><div class="op75-level-ring" style="--level:${Math.round(level.ratio*100)}%"><strong>${level.index}</strong><small>NIVEAU</small></div><div class="op75-level-copy"><small>${esc(level.name)}</small><strong>${xp} / ${level.max} XP</strong><div class="op75-track"><i style="width:${Math.round(level.ratio*100)}%"></i></div><span>${Math.max(0,level.max-xp)} XP avant le niveau suivant</span></div></article>
       <article class="op75-next"><div class="op75-medal ${next.tone}">${esc(next.icon)}</div><div><small>${obtained===list.length?'COLLECTION COMPLÈTE':'PROCHAINE MÉDAILLE'}</small><strong>${esc(next.title)}</strong><span>${esc(next.text)} · ${Math.min(next.value,next.target)} / ${next.target}${next.suffix||''}</span><div class="op75-track"><i style="width:${Math.round(next.ratio*100)}%"></i></div></div></article>
       <div class="op75-grid">${list.map(m=>`<button type="button" class="op75-card ${m.done?'is-done':''} ${m.id===selected.id?'is-selected':''}" data-medal="${m.id}"><span class="op75-medal ${m.tone}">${esc(m.icon)}</span><strong>${esc(m.title)}</strong><small>${m.done?'Obtenue':Math.min(m.value,m.target)+' / '+m.target+(m.suffix||'')}</small></button>`).join('')}</div>
@@ -152,7 +261,8 @@
     </section>`;
   }
   function shellHTML(s,list){
-    return `<div class="op75-head"><button class="op75-back" type="button" aria-label="Retour à la progression">${BACK}</button><div><small>PROGRESSION PERSONNELLE</small><h1>Mes trophées</h1></div><button class="op75-info" type="button" aria-label="Informations">ⓘ</button></div>
+    return `<div class="op75-head"><button class="op75-back" type="button" aria-label="Retour à la progression">${BACK}</button><div><small>PROGRESSION PERSONNELLE</small></div><button class="op75-info" type="button" aria-label="Informations">ⓘ</button></div>
+      <h1 class="op97-title">Mes trophées</h1>
       <div class="op75-tabs" role="tablist" aria-label="Trophées"><button class="op75-tab ${activeTab==='collection'?'is-active':''}" type="button" data-tab="collection" role="tab" aria-selected="${activeTab==='collection'}">Collection</button><button class="op75-tab ${activeTab==='anatomy'?'is-active':''}" type="button" data-tab="anatomy" role="tab" aria-selected="${activeTab==='anatomy'}">Parcours anatomique</button></div>
       ${activeTab==='collection'?collectionHTML(s,list):anatomyHTML(s)}`;
   }
@@ -160,7 +270,15 @@
     root.querySelector('.op75-back')?.addEventListener('click',()=>{try{if(typeof window.go==='function')window.go('progress');else if(typeof go==='function')go('progress');}catch(_){}});
     root.querySelector('.op75-info')?.addEventListener('click',openXpRules81);
     root.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{activeTab=b.dataset.tab;signature='';render(true);}));
-    root.querySelectorAll('[data-medal]').forEach(b=>b.addEventListener('click',()=>{selectedMedal=b.dataset.medal;root.querySelectorAll('[data-medal]').forEach(x=>x.classList.toggle('is-selected',x===b));const m=list.find(x=>x.id===selectedMedal),d=root.querySelector('.op75-detail');if(m&&d){d.querySelector('strong').textContent=m.title;d.querySelector('span').textContent=m.text+' · '+(m.done?'Médaille obtenue':Math.min(m.value,m.target)+' / '+m.target+(m.suffix||''));}}));
+    const selectMedal97=id=>{
+      selectedMedal=id;root.querySelectorAll('[data-medal]').forEach(x=>x.classList.toggle('is-selected',x.dataset.medal===id));
+      root.querySelectorAll('[data-piece]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.piece===id)));
+      const m=list.find(x=>x.id===id),d=root.querySelector('.op75-detail'),p=root.querySelector('.op97-puzzle-status');
+      if(m&&d){d.querySelector('strong').textContent=m.title;d.querySelector('span').textContent=m.text+' · '+(m.done?'Médaille obtenue':Math.min(m.value,m.target)+' / '+m.target+(m.suffix||''));}
+      if(m&&p&&!list.every(x=>x.done)){p.querySelector('.op97-puzzle-status-icon').textContent=m.icon;p.querySelector('strong').textContent=m.title;p.querySelector('div>span').textContent=m.text+' · '+(m.done?'Obtenue':Math.min(m.value,m.target)+' / '+m.target+(m.suffix||''));}
+    };
+    root.querySelectorAll('[data-medal]').forEach(b=>b.addEventListener('click',()=>selectMedal97(b.dataset.medal)));
+    root.querySelectorAll('[data-piece]').forEach(b=>b.addEventListener('click',()=>selectMedal97(b.dataset.piece)));
   }
   function openXpRules81(){
     let dialog=$('opXpRules81');
@@ -240,12 +358,13 @@
   function render(force=false){
     scheduled=false;ensureStyles();const screen=$('rewards');if(!screen)return;
     purgeLegacyRewards(screen);
-    const s=stats(),list=states(s),activeScreen=document.querySelector('.app > .screen.active,body > .screen.active')?.id||'',nextSignature=JSON.stringify({s,activeTab,selectedMedal,activeScreen});
+    const s=stats(),list=states(s);updatePuzzleProgress97(list);const activeScreen=document.querySelector('.app > .screen.active,body > .screen.active')?.id||'',nextSignature=JSON.stringify({s,activeTab,selectedMedal,activeScreen});
     if(!force&&nextSignature===signature)return;signature=nextSignature;
     let root=$('opRewardsFun75');if(!root){root=document.createElement('div');root.id='opRewardsFun75';screen.appendChild(root);}
-    root.innerHTML=shellHTML(s,list);bind(root,s,list);celebrate(list,s);
+    root.innerHTML=shellHTML(s,list);bind(root,s,list);try{drawPuzzle97(root,list);}catch(error){console.warn("[Ostéo Pratik] Illustration de la coupe indisponible",error);}celebrate(list,s);
   }
   function schedule(){if(scheduled)return;scheduled=true;setTimeout(render,80);}
   function install(){ensureStyles();render(true);new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class']});[300,900,1800].forEach(ms=>setTimeout(()=>render(true),ms));}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();
 })();
+
