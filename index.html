@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="osteo-pratik-version" content="112">
+<meta name="osteo-pratik-version" content="113">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!-- APP108 : écran de lancement indépendant de l'interface et chargement déterministe. -->
 <style id="op-startup-style108">
@@ -36887,6 +36887,11 @@ html body #opWheelAudioOverlay.is-open #opWheelAudioSpeed.op-audio-option-active
 html body #opWheelAudioOverlay.is-open #opWheelAudioShuffle.op-audio-option-active{
   color:#082e2b !important;border-color:#a4f5dc !important;
   background:linear-gradient(145deg,#a4f5dc,#53d5c0) !important;
+}
+/* APP113 : uniquement les commandes audio. Les deux contrôles historiques restent
+   dans le DOM pour leurs gestionnaires existants mais sont retirés de la présentation. */
+html body #opWheelAudioOverlay.is-open .op-audio-actions{
+  display:none !important;
 }
 /* À hauteur limitée, la sélection reste sur une ligne et la photo se compresse,
    sans jamais rogner l'image. Le scroll vertical reste disponible. */
