@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>Ostéo Pratik — Diagnostic iPhone</title>
+<style>
+:root{color-scheme:dark;font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,sans-serif;background:#09151c;color:#e5f7fa}*{box-sizing:border-box}body{margin:0;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom);min-height:100vh;min-height:100dvh;background:radial-gradient(ellipse at 50% 0,#15363d,#09151c 65%)}main{max-width:620px;margin:0 auto;padding:24px 0 32px}h1{font-size:clamp(23px,6vw,32px);line-height:1.15;margin:0 0 8px}h2{font-size:18px;margin:0 0 10px}p{margin:8px 0 14px;color:#b8cbd0}.box{padding:18px;border:1px solid #406970;border-radius:20px;background:#10242c;margin:18px 0}.label{font-size:13px;color:#8fbcc3}.status{font-weight:700;color:#9be7e9}button{font:inherit;font-weight:700;border-radius:14px;border:1px solid #5b969e;padding:12px 15px;min-height:48px;color:#eaffff;background:#183c46;cursor:pointer;width:100%;margin:6px 0}button.primary{background:#75d7dc;color:#09262b;border-color:#abf2f4}button[hidden],section[hidden],div[hidden]{display:none!important}button:disabled{opacity:.55;cursor:default}.small{font-size:13px;color:#a6c2c7}.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}.result{padding:12px;border:1px solid #365a64;border-radius:14px;background:#0c1a21}.value{font-size:23px;font-weight:800;display:block;color:#a9f3f5}textarea{width:100%;min-height:170px;border:1px solid #466a72;border-radius:14px;background:#09151c;color:#e3f7f9;font:13px/1.5 ui-monospace,monospace;padding:12px;resize:vertical}#stage{position:fixed;inset:0;z-index:20;background:#09151c}#stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}#stage.testing iframe{pointer-events:none}#meter{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);left:50%;transform:translateX(-50%);z-index:21;min-width:220px;max-width:95vw;background:#09151cf2;border:1px solid #75d7dc;border-radius:14px;padding:8px 12px;text-align:center;box-shadow:0 2px 15px #0009;font-size:13px;pointer-events:none}#meter strong{color:#aff0f1}#endManual{width:auto;min-height:38px;margin:5px 0 0;font-size:13px;pointer-events:auto}.warn{color:#ffd69b}a{color:#94e6ed}.brand{width:120px;height:auto;max-height:70px;object-fit:contain;display:block;margin:0 0 20px}
+</style></head>
+<body><main id="main"><img class="brand" src="assets/images/logo-osteo-pratik-title-transparent.webp" alt="Ostéo Pratik"><h1>Diagnostic iPhone</h1><p>Vérification réelle sur cet appareil, sans modifier l'application ni les données utilisateur.</p>
+<div class="box"><h2>1. Rapidité du lancement</h2><p>Deux ouvertures successives de l’APP110. Le test relève la durée jusqu'à la fin du démarrage, les scripts et la présence de la présentation. Compter jusqu'à 90 secondes si le réseau est lent.</p><div id="device" class="small"></div><button id="start" class="primary">Lancer les deux tests</button><div id="state" class="status" role="status" aria-live="polite"></div><div id="results" class="results" hidden></div></div>
+<div class="box"><h2>2. Stabilité des pages</h2><p>Optionnel : ouvrir l’application, passer l’introduction, puis naviguer normalement entre Accueil, Catalogue, Tester, Mon suivi et Retour. Si tu es déjà connecté dans ce navigateur, utilise « Commencer ». Aucun clic n’est simulé.</p><button id="manual">Tester la navigation</button><p class="small">Le test mesure uniquement les délais d’activation des pages et les erreurs détectées. Il ne lit aucun champ de connexion, contenu du compte ni résultat de quiz.</p></div>
+<section id="report" class="box" hidden><h2>Résultat à transmettre</h2><p>Copie le rapport et colle-le dans la conversation. Aucune mesure n’est envoyée automatiquement.</p><textarea id="reportText" readonly aria-label="Rapport de diagnostic"></textarea><button id="copy" class="primary">Copier le rapport</button><div id="copied" role="status" class="small"></div></section><p class="small">Cette page fonctionne dans Safari ou un navigateur iPhone, mais ne reproduit pas parfaitement le mode installé sur l’écran d’accueil. Les durées varient avec le réseau, le cache et le compte connecté.</p></main>
+<div id="stage" hidden aria-label="Application en cours de test"><div id="meter" role="status"><strong id="meterTitle"></strong><div id="elapsed"></div><button id="endManual" hidden>Terminer et afficher le rapport</button></div></div>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const appUrl=new URL('index.html',location.href);
+appUrl.searchParams.set('op_version','110');
+appUrl.searchParams.set('diagnostic-run',String(Date.now()));
+const stage=$('stage'), meterTitle=$('meterTitle'), elapsed=$('elapsed');
+let busy=false, runs=[], nav=null, frame=null, ticker=null, manualCleanup=null;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const sec=n=>n==null?'—':(n/1000).toFixed(2)+' s';
+const device={type:/iPhone|iPod/i.test(navigator.userAgent)?'iPhone':/iPad/i.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1?'iPad':/Android/i.test(navigator.userAgent)?'Android':'ordinateur/autre',viewport:innerWidth+' × '+innerHeight,dpr:devicePixelRatio||1,standalone:!!navigator.standalone||!!window.matchMedia?.('(display-mode: standalone)').matches};
+$('device').textContent=device.type+' · '+device.viewport+' px · DPR '+device.dpr+(device.standalone?' · installé':' · navigateur');
+function appDoc(f){try{const w=f.contentWindow,d=f.contentDocument;if(!w||!d||!d.querySelector('meta[name="osteo-pratik-version"]'))return null;return {w,d};}catch(_){return null;}}
+function clearStage(){if(ticker){clearInterval(ticker);ticker=null;}if(manualCleanup){manualCleanup();manualCleanup=null;}if(frame){frame.remove();frame=null;}stage.hidden=true;stage.classList.remove('testing');$('endManual').hidden=true;}
+function showStage(label,automatic){
+ stage.hidden=false;stage.classList.toggle('testing',automatic);meterTitle.textContent=label;elapsed.textContent='0 s';$('endManual').hidden=automatic;
+ frame=document.createElement('iframe');frame.title='Ostéo Pratik — test local';
+ if(automatic)frame.setAttribute('allow',"autoplay 'none'");
+ stage.prepend(frame);
+}
+function getMetrics(f,start,round,timeout){
+ const a=appDoc(f),total=Math.round(performance.now()-start);
+ const result={round,total_ms:total,ready:false,version:null,navigation_ms:null,dom_ms:null,presentation:false,signup:false,login:false,language:false,script_count:null,duplicate_scripts:null,catalogue_requests:null,quiz_questions_requests:null,quiz_sets_requests:null,timed_out:timeout};
+ if(!a)return result;
+ try{
+  const {w,d}=a;const state=w.OSTEO_BOOT108?.state;
+  result.ready=state?.released===true;result.version=d.querySelector('meta[name="osteo-pratik-version"]')?.content||null;result.presentation=!!d.querySelector('#welcome .welcome-poster-img');result.signup=!!d.querySelector('#welcome .welcome-signup');result.login=!!d.querySelector('#welcome .welcome-login');result.language=!!d.getElementById('opLanguagePicker50');
+  const p=w.performance, n=p.getEntriesByType('navigation')[0];if(n){result.navigation_ms=Math.round(n.responseStart||0);result.dom_ms=n.domContentLoadedEventEnd?Math.round(n.domContentLoadedEventEnd):null;}
+  const resources=p.getEntriesByType('resource'),scripts=resources.filter(e=>{try{return e.initiatorType==='script'||new URL(e.name).pathname.endsWith('.js')}catch(_){return false;}});
+  // Les URL complètes ne sortent jamais du navigateur : seules des quantités sont relevées.
+  const paths=scripts.map(e=>{try{return new URL(e.name).pathname.split('/').pop()}catch(_){return '';}}).filter(Boolean);
+  result.script_count=paths.length;result.duplicate_scripts=paths.length-new Set(paths).size;
+  const count=path=>resources.filter(e=>{try{return new URL(e.name).pathname.endsWith('/'+path)}catch(_){return false;}}).length;
+  result.catalogue_requests=count('osteo_techniques');result.quiz_questions_requests=count('osteo_quiz_questions');result.quiz_sets_requests=count('osteo_quiz_sets');
+ }catch(_){}
+ return result;
+}
+async function runOne(round){
+ showStage(round===1?'Première ouverture':'Réouverture — même adresse',true);
+ const f=frame,start=performance.now();f.src=appUrl.href;
+ ticker=setInterval(()=>{elapsed.textContent=sec(performance.now()-start);},100);
+ const deadline=start+45000;
+ let complete=false;
+ while(performance.now()<deadline){
+  await sleep(100);
+  if(!busy||frame!==f)break;
+  const a=appDoc(f);
+  if(a&&a.w.OSTEO_BOOT108?.state.released===true){complete=true;break;}
+ }
+ const metrics=getMetrics(f,start,round,!complete);
+ clearStage();
+ return metrics;
+}
+function render(){
+ const out=$('results');out.replaceChildren();out.hidden=!runs.length;
+ for(const r of runs){
+  const box=document.createElement('div');box.className='result';
+  const label=document.createElement('span');label.className='label';label.textContent=r.round===1?'Première ouverture':'Réouverture';
+  const value=document.createElement('span');value.className='value'+(r.ready?'':' warn');value.textContent=r.ready?sec(r.total_ms):'Non abouti';
+  const txt=document.createElement('span');txt.className='small';txt.textContent=r.ready?'APP'+r.version:'Version '+(r.version||'non détectée')+' · '+sec(r.total_ms);
+  box.append(label,value,txt);out.append(box);
+ }
+ const lines=['DIAGNOSTIC OSTÉO PRATIK','Appareil : '+device.type+' | '+device.viewport+' | DPR '+device.dpr+' | '+(device.standalone?'mode installé':'navigateur')];
+ for(const r of runs){
+  lines.push('',(r.round===1?'Premier lancement':'Réouverture')+' : '+(r.ready?sec(r.total_ms):'échec / délai '+sec(r.total_ms))+' — APP'+(r.version||'?'));
+  lines.push('Première réponse : '+sec(r.navigation_ms)+' | DOM prêt : '+sec(r.dom_ms));
+  lines.push('Présentation '+(r.presentation?'OK':'absente')+' · Inscription '+(r.signup?'OK':'absente')+' · Connexion '+(r.login?'OK':'absente')+' · Langues '+(r.language?'OK':'absentes'));
+  lines.push('Scripts observés : '+(r.script_count??'—')+' ; doublons par nom : '+(r.duplicate_scripts??'—')+' ; catalogue / questions / listes quiz : '+[r.catalogue_requests,r.quiz_questions_requests,r.quiz_sets_requests].map(x=>x??'—').join(' / '));
+ }
+ if(nav){
+  lines.push('','NAVIGATION MANUELLE : '+nav.count+' changements ; '+nav.errors+' erreurs JS observées ; '+nav.invalid+' états avec plusieurs pages actives.');
+  if(nav.delays.length){const ordered=nav.delays.slice().sort((a,b)=>a-b);lines.push('Activation après clic : médiane '+Math.round(ordered[Math.floor(ordered.length/2)])+' ms ; maximum '+Math.max(...ordered)+' ms (hors fin des animations).');}
+  else lines.push('Aucun délai mesurable après un clic.');
+  lines.push('Pages : '+(nav.routes.join(' → ')||'non détectées'));
+ }
+ lines.push('','Mesures locales, sans envoi automatique. Les doubles noms indiquent des ressources observées, pas nécessairement des téléchargements réseau.');
+ $('reportText').value=lines.join('\n');$('report').hidden=!(runs.length||nav);
+}
+$('start').onclick=async()=>{
+ if(busy)return;busy=true;runs=[];$('start').disabled=true;$('manual').disabled=true;$('state').textContent='Test en cours…';
+ try{
+  runs.push(await runOne(1));render();
+  if(runs[0].ready&&runs[0].version==='110'){await sleep(600);runs.push(await runOne(2));render();}
+  $('state').textContent=runs.every(r=>r.ready&&r.version==='110')?(runs.length===2?'Deux lancements mesurés.':'Lancement mesuré.'):'Un lancement n’a pas abouti ou la version est différente.';
+ }catch(_){$('state').textContent='Le diagnostic n’a pas pu se terminer.';}
+ finally{clearStage();busy=false;$('start').disabled=false;$('manual').disabled=false;render();}
+};
+$('manual').onclick=()=>{
+ if(busy)return;busy=true;$('start').disabled=true;$('manual').disabled=true;nav={count:0,errors:0,invalid:0,delays:[],routes:[]};
+ showStage('Navigation — utilise les menus puis termine',false);
+ const f=frame;let connected=null,last=null,invalid=false,lastClick=null;
+ const error=()=>{nav.errors++;},click=()=>{lastClick=performance.now();};
+ const detach=()=>{if(connected){connected.d.removeEventListener('click',click,true);connected.w.removeEventListener('error',error);connected.w.removeEventListener('unhandledrejection',error);connected=null;}};
+ manualCleanup=detach;
+ ticker=setInterval(()=>{
+  const a=appDoc(f);if(!a)return;
+  if(!connected||connected.d!==a.d){detach();connected=a;last=null;lastClick=null;a.d.addEventListener('click',click,true);a.w.addEventListener('error',error);a.w.addEventListener('unhandledrejection',error);}
+  const active=a.d.querySelectorAll('.screen.active');
+  if(active.length>1){if(!invalid)nav.invalid++;invalid=true;}else invalid=false;
+  const id=active[0]?.id||null;
+  if(id&&id!==last){if(last!==null){nav.count++;if(lastClick!==null&&performance.now()-lastClick<5000)nav.delays.push(Math.round(performance.now()-lastClick));}nav.routes.push(id);if(nav.routes.length>50)nav.routes.shift();last=id;lastClick=null;}
+  elapsed.textContent=nav.count+' changement'+(nav.count===1?'':'s')+' · '+nav.errors+' erreur'+(nav.errors===1?'':'s');
+ },50);
+ f.src=appUrl.href;
+};
+$('endManual').onclick=()=>{if(!busy)return;clearStage();busy=false;$('start').disabled=false;$('manual').disabled=false;render();$('report').scrollIntoView({block:'start'});};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('reportText').value);$('copied').textContent='Rapport copié. Colle-le dans la conversation.';}catch(_){$('reportText').focus();$('reportText').select();$('copied').textContent='Sélectionne et copie le texte affiché.';}};
+})();
+</script></body></html>
