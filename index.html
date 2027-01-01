@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="osteo-pratik-version" content="92">
+<meta name="osteo-pratik-version" content="93">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!-- APP74 : accueil rapide et ajusté ; menus APP73 et audit APP72 conservés -->
 <link rel="preload" as="image" type="image/webp" href="osteo-mineral-bg.webp?v=71" fetchpriority="high">
@@ -36122,10 +36122,17 @@ html body main.app > .screen.op92-standard-screen:not(#home) .op92-retired-title
 html body main.app > .screen.op92-standard-screen:not(#home) .op92-title-note {margin:0 0 10px!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;text-align:center!important;min-height:0!important;}
 html body main.app > .screen.op92-standard-screen:not(#home) .op92-title-note p {margin:0!important;color:#b5c9cc!important;font-size:12px!important;line-height:1.3!important;}
 
+/* APP93 — neutraliser uniquement le logo décoratif automatiquement
+   injecté par le bridge dans les en-têtes déjà normalisés. L'accueil
+   et les pages de présentation ne sont pas concernés. */
+html body main.app > .screen.op92-standard-screen:not(#home) > header.top.op92-standard > .op92-heading > :is(img.op-app-logo60,.brand-title-webp,.brand-title-fallback) {
+  display:none !important;
+}
+
 /* En portrait: la vidéo elle-même reste au centre géométrique de l'écran.
    Les deux espaces avant la vidéo se recalculent à chaque changement
    de taille du cartouche, jamais à partir du texte ni de la durée vidéo. */
-@media (orientation:portrait) {
+@media (orientation:portrait), (min-height:521px) {
   html:not(.op-video-fullscreen-open) body:not(.video-fullscreen-open) main.app > #player.screen:not(:has(> #videoBox:is(.app-fullscreen-video,.op-mobile-video-fullscreen))) {
     --op92-title-size:clamp(17px,4.9vw,20px);
     --op92-inset:8px;
@@ -36195,7 +36202,7 @@ html body main.app > .screen.op92-standard-screen:not(#home) .op92-title-note p 
     min-height:46px!important;font-size:clamp(12px,3.8vw,15px)!important;font-weight:750!important;
   }
 }
-@media (orientation:portrait) and (max-height:690px) {
+@media (orientation:portrait) and (max-height:690px), (min-height:521px) and (max-height:690px) {
   html:not(.op-video-fullscreen-open) body:not(.video-fullscreen-open) main.app > #player.screen:not(:has(> #videoBox:is(.app-fullscreen-video,.op-mobile-video-fullscreen))) {
     --op92-inset:7px;padding-left:12px!important;padding-right:12px!important;
     grid-template-rows:auto var(--op92-gap-top,8px) auto var(--op92-gap-status,12px) auto auto 10px auto minmax(0,1fr)!important;
@@ -36273,7 +36280,7 @@ html body main.app > .screen.op92-standard-screen:not(#home) .op92-title-note p 
   if(status&&status!==observedStatus){if(observedStatus)observer?.unobserve(observedStatus);observedStatus=status;observer?.observe(status);}
   // Preserve the buttons and all existing click listeners; order the DOM as well as the grid.
   if(status&&header&&header.nextElementSibling!==status)header.insertAdjacentElement('afterend',status);
-  if(!player.classList.contains('active')||!window.matchMedia('(orientation:portrait)').matches||
+  if(!player.classList.contains('active')||(player.clientHeight<=520&&window.matchMedia('(orientation:landscape)').matches)||
      document.documentElement.classList.contains('op-video-fullscreen-open')||document.body.classList.contains('video-fullscreen-open')||
      video?.matches('.app-fullscreen-video,.op-mobile-video-fullscreen'))return;
   if(!header||!video||!controls||!actions)return;
