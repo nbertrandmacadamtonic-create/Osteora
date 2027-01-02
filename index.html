@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="osteo-pratik-version" content="123">
+<meta name="osteo-pratik-version" content="124">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!-- APP108 : écran de lancement indépendant de l'interface et chargement déterministe. -->
 <style id="op-startup-style108">
@@ -7837,7 +7837,7 @@ assets/icons/icon-profil.webp
 <section id="player" class="screen player-premium-screen">
   <header class="top op89-player-header">
     <button class="icon round" onclick="backFromPlayer()" aria-label="Retour">‹</button>
-    <span class="op90-video-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg>Vidéo</span>
+    <span class="op90-video-label"><img class="op124-video-title-logo" src="assets/icons/titles-app124/videos.webp" alt="" decoding="async">Vidéo</span>
     <div class="player-title-frame">
       <small id="playerTitleKicker" hidden aria-hidden="true"></small>
       <h2 id="playerTitle" class="tech-title player-title-highlight">Technique</h2>
@@ -27982,24 +27982,30 @@ if(originalOpenTechniqueForCompletion && !window.__completionOpenTechniquePatche
 <script>
 /* === TITRES HOMOGÈNES : style Statistiques + rond logo à droite === */
 const OSTEO_TITLE_LOGOS = [
-  {screen:"videoMap", file:"icon-videos.webp", fallback:"▶"},
-  {screen:"techniqueDetail", file:"icon-fiches.webp", fallback:"F"},
-  {screen:"revision", file:"icon-revision.webp", fallback:"↻"},
-  {screen:"revisionWheel", file:"icon-revision.webp", fallback:"↻"},
-  {screen:"revisionCard", file:"icon-revision.webp", fallback:"↻"},
-  {screen:"seenCollections", file:"icon-mes-acquis.webp", fallback:"✓"},
-  {screen:"seenCards", file:"icon-mes-acquis.webp", fallback:"✓"},
-  {screen:"quiz", file:"icon-mes-acquis.webp", fallback:"✓"},
-  {screen:"progress", file:"icon-statistiques.webp", fallback:"▥"},
-  {screen:"zones", file:"icon-fiches.webp", fallback:"☰"},
-  {screen:"rachis", file:"icon-rachis.webp", fallback:"R"},
-  {screen:"rachisMenu", file:"icon-rachis.webp", fallback:"R"},
-  {screen:"bassinMenu", file:"icon-bassin.webp", fallback:"B"},
-  {screen:"msupMenu", file:"icon-membres-superieurs.webp", fallback:"MS"},
-  {screen:"minfMenu", file:"icon-membres-inferieurs.webp", fallback:"MI"},
-  {screen:"player", file:"icon-videos.webp", fallback:"▶"},
-  {screen:"favorites", file:"icon-favoris.webp", fallback:"♡"},
-  {screen:"profile", file:"icon-profil.webp", fallback:"⚙"}
+  {screen:"videoMap", file:"titles-app124/videos.webp", fallback:"▶"},
+  {screen:"techniqueDetail", file:"titles-app124/fiche.webp", fallback:"F"},
+  {screen:"revision", file:"titles-app124/reviser.webp", fallback:"↻"},
+  {screen:"revisionWheel", file:"titles-app124/roue.webp", fallback:"↻"},
+  {screen:"revisionVoice", file:"titles-app124/audio.webp", fallback:"♪"},
+  {screen:"revisionCard", file:"titles-app124/reviser.webp", fallback:"↻"},
+  {screen:"seenCollections", file:"titles-app124/deja-vues.webp", fallback:"✓"},
+  {screen:"seenCards", file:"titles-app124/deja-vues.webp", fallback:"✓"},
+  {screen:"quiz", file:"titles-app124/quiz.webp", fallback:"?"},
+  {screen:"quizMenu", file:"titles-app124/quiz.webp", fallback:"?"},
+  {screen:"progress", file:"titles-app124/suivi.webp", fallback:"▥"},
+  {screen:"rewards", file:"titles-app124/medailles.webp", fallback:"★"},
+  {screen:"zones", file:"titles-app124/catalogue.webp", fallback:"☰"},
+  {screen:"catalogue", file:"titles-app124/catalogue.webp", fallback:"☰"},
+  {screen:"rachis", file:"titles-app124/rachis.webp", fallback:"R"},
+  {screen:"rachisMenu", file:"titles-app124/rachis.webp", fallback:"R"},
+  {screen:"bassinMenu", file:"titles-app124/bassin.webp", fallback:"B"},
+  {screen:"msupMenu", file:"titles-app124/membres-superieurs.webp", fallback:"MS"},
+  {screen:"minfMenu", file:"titles-app124/membres-inferieurs.webp", fallback:"MI"},
+  {screen:"player", file:"titles-app124/videos.webp", fallback:"▶"},
+  {screen:"favorites", file:"titles-app124/favoris.webp", fallback:"♡"},
+  {screen:"profile", file:"titles-app124/profil.webp", fallback:"⚙"},
+  {screen:"techniques", file:"titles-app124/fiche.webp", fallback:"F"},
+  {screen:"osteoTechniqueWorld", file:"titles-app124/fiche.webp", fallback:"F"}
 ];
 
 function normalizeTitleBlock(block){
@@ -33233,7 +33239,7 @@ if(!window.__osteoVimeoEventsPatched){
 <script defer src="user-data-v19.js?v=108"></script>
 <script defer src="content-pages-app108.js?v=108"></script>
 <script defer src="languages-app50.js?v=108"></script>
-<script defer src="navigation-app110.js?v=110"></script>
+<script defer src="navigation-app124.js?v=124"></script>
 <script defer src="cgu-acceptance-app108.js?v=108"></script>
 <script defer src="audio-back-app74.js?v=108"></script>
 <script defer src="medailles-fun-app82.js?v=108"></script>
@@ -37296,5 +37302,67 @@ html body main.app > #zones.screen .op99-search-hub .catalogue-zone-mini:is(.msu
  new MutationObserver(()=>{if(screen.classList.contains('active'))sync();}).observe(screen,{attributes:true,attributeFilter:['class']});
 })();
 </script>
+<style id="app124-title-logos">
+/* APP124 — logos validés, sans modifier la marque ni les commandes. */
+html body main.app .page-title-logo.op-title-logo124 {
+  border:0!important;background:transparent!important;box-shadow:none!important;
+  border-radius:50%!important;overflow:hidden!important;padding:0!important;
+}
+html body main.app .page-title-logo.op-title-logo124 > img {
+  display:block!important;width:100%!important;height:100%!important;
+  max-width:none!important;max-height:none!important;
+  object-fit:contain!important;object-position:center!important;
+  margin:0!important;padding:0!important;transform:none!important;
+}
+html body main.app > #revisionWheel.screen > .wheel-knowledge-title {
+  display:grid!important;grid-template-columns:36px minmax(0,1fr) 36px!important;column-gap:5px!important;
+  align-items:center!important;
+}
+html body main.app > #revisionWheel.screen > .wheel-knowledge-title > .page-title-logo.op-title-logo124 {
+  display:grid!important;width:36px!important;height:36px!important;
+  grid-column:3!important;grid-row:1!important;justify-self:end!important;
+}
+/* Titres spéciaux : colonnes symétriques, titre toujours centré. */
+html body main.app > #progress.screen > .op85-followup > .op85-heading.op-title-extra124,
+html body main.app > #quizMenu.screen > .op105-quiz-title.op-title-extra124,
+html body main.app > #osteoTechniqueWorld.screen .osteo-v157-title.op-title-extra124 {
+  display:grid!important;grid-template-columns:36px minmax(0,1fr) 36px!important;
+  column-gap:6px!important;row-gap:0!important;align-items:center!important;
+}
+html body main.app > #progress.screen .op85-heading.op-title-extra124 > :is(h1,p),
+html body main.app > #osteoTechniqueWorld.screen .osteo-v157-title.op-title-extra124 > :is(strong,small) {
+  grid-column:2!important;
+}
+html body main.app > #progress.screen .op85-heading.op-title-extra124 > h1,
+html body main.app > #osteoTechniqueWorld.screen .osteo-v157-title.op-title-extra124 > strong {grid-row:1!important;}
+html body main.app > #progress.screen .op85-heading.op-title-extra124 > p,
+html body main.app > #osteoTechniqueWorld.screen .osteo-v157-title.op-title-extra124 > small {grid-row:2!important;}
+html body main.app > #quizMenu.screen .op105-quiz-title.op-title-extra124 > .op-title-content58 {
+  grid-column:2!important;grid-row:1!important;
+}
+html body main.app .op-title-extra124 > .page-title-logo.op-title-logo124 {
+  display:grid!important;place-items:center!important;width:36px!important;height:36px!important;
+  grid-column:3!important;grid-row:1 / 3!important;margin:0!important;justify-self:end!important;align-self:center!important;
+}
+html body main.app > #quizMenu.screen .op105-quiz-title.op-title-extra124 > .page-title-logo {grid-row:1!important;}
+#player .op90-video-label .op124-video-title-logo {
+  width:26px;height:26px;object-fit:contain;display:block;flex:none;border-radius:50%;
+}
+/* Audio : le même pictogramme dans le cartouche de titre. */
+html body #opWheelAudioOverlay.is-open .op-audio-head.op-title-extra124 {
+  display:grid!important;grid-template-columns:32px minmax(0,1fr) 32px!important;
+  column-gap:5px!important;align-items:center!important;
+}
+html body #opWheelAudioOverlay.is-open .op-audio-head.op-title-extra124 > div {
+  grid-column:2!important;grid-row:1!important;
+}
+html body #opWheelAudioOverlay.is-open .op-audio-head.op-title-extra124 > .op-title-logo124 {
+  grid-column:3!important;grid-row:1!important;width:32px!important;height:32px!important;
+  display:grid!important;border:0!important;border-radius:50%!important;background:transparent!important;overflow:hidden!important;
+}
+html body #opWheelAudioOverlay.is-open .op-audio-head.op-title-extra124 > .op-title-logo124 img {
+  width:100%!important;height:100%!important;object-fit:contain!important;display:block!important;
+}
+</style>
 </body>
 </html>
