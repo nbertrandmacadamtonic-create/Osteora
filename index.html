@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="osteo-pratik-version" content="116">
+<meta name="osteo-pratik-version" content="117">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!-- APP108 : écran de lancement indépendant de l'interface et chargement déterministe. -->
 <style id="op-startup-style108">
@@ -36963,36 +36963,27 @@ html body main.app > #progress.stats-screen.active #op85Pending:not([hidden]) {
   margin-inline:auto !important;
 }
 </style>
-<style id="app116-suivi-visuels-zones">
-/* APP116 — agrandissement d'environ 30 % des trois illustrations
-   quasi carrées par rapport à APP115 (largeur +15 %, zoom +13 %).
-   Le cadre s'élargit également, pour préserver au mieux l'anatomie.
-   Aucun changement du rachis. */
+<style id="app117-suivi-visuels-zones">
+/* APP117 — réduction visuelle d'environ 30 % par rapport à APP116.
+   Rachis et toutes les autres pages inchangés. */
 #progress .op85-anatomy:has(#op85AnatomyImage[data-op103-region]:not([data-op103-region="Rachis"])) {
-  grid-template-columns:minmax(0,54%) minmax(0,1fr);
-}
-#progress .op85-anatomy:has(#op85AnatomyImage[data-op103-region]:not([data-op103-region="Rachis"])) .op85-anatomy-image {
-  height:252px;
-  height:clamp(220px,32svh,274px);
+  grid-template-columns:minmax(0,47%) minmax(0,1fr);
 }
 #progress #op85AnatomyImage[data-op103-region="Membres supérieurs"] {
-  transform:scale(1.28);
+  transform:scale(1.03);
   transform-origin:65% 50%;
 }
 #progress #op85AnatomyImage[data-op103-region="Membres inférieurs"] {
-  transform:scale(1.60);
+  transform:scale(1.29);
   transform-origin:68% 50%;
 }
 #progress #op85AnatomyImage[data-op103-region="Bassin"] {
-  transform:scale(1.47);
+  transform:scale(1.18);
   transform-origin:50% 50%;
 }
 @media (max-width:365px) {
   #progress .op85-anatomy:has(#op85AnatomyImage[data-op103-region]:not([data-op103-region="Rachis"])) {
-    grid-template-columns:minmax(0,51.5%) minmax(0,1fr);
-  }
-  #progress .op85-anatomy:has(#op85AnatomyImage[data-op103-region]:not([data-op103-region="Rachis"])) .op85-anatomy-image {
-    height:clamp(204px,31svh,247px);
+    grid-template-columns:minmax(0,45%) minmax(0,1fr);
   }
 }
 </style>
