@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="osteo-pratik-version" content="119">
+<meta name="osteo-pratik-version" content="120">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!-- APP108 : écran de lancement indépendant de l'interface et chargement déterministe. -->
 <style id="op-startup-style108">
@@ -36999,9 +36999,21 @@ html body main.app > #progress.stats-screen.active #op85Pending:not([hidden]) {
   text-shadow:0 1px 0 #fff1cd,0 3px 0 #ba7d31,0 4px 0 #8e571e,0 0 16px #f4bc6580,0 0 35px #ef9b3340;
   backface-visibility:hidden;-webkit-backface-visibility:hidden;
 }
-#quizMenu .op119-question-front {transform:translateZ(4px)}
-#quizMenu .op119-question-back {transform:rotateY(180deg) translateZ(4px)}
-@keyframes op119-question-turn {from{transform:rotateY(0)} to{transform:rotateY(360deg)}}
+/* APP120 — une seule face visible des deux côtés : le caractère
+   apparaît naturellement en miroir à 180° avant de revenir à 360°. */
+#quizMenu .op119-question-front {
+  transform:translateZ(0);
+  backface-visibility:visible;
+  -webkit-backface-visibility:visible;
+}
+#quizMenu .op119-question-back {display:none!important}
+@keyframes op119-question-turn {
+  0% {transform:rotateY(0deg)}
+  25% {transform:rotateY(90deg)}
+  50% {transform:rotateY(180deg)}
+  75% {transform:rotateY(270deg)}
+  100% {transform:rotateY(360deg)}
+}
 
 /* Quiz Techniques vues : même géométrie de vignette et même cadrage
    anatomique que Mon suivi, sans déplacer les commandes de quiz. */
