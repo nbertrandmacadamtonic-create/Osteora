@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="osteo-pratik-version" content="120">
+<meta name="osteo-pratik-version" content="121">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!-- APP108 : écran de lancement indépendant de l'interface et chargement déterministe. -->
 <style id="op-startup-style108">
@@ -33225,7 +33225,7 @@ if(!window.__osteoVimeoEventsPatched){
 </style>
 
 <script src="backoffice-bridge-app109.js?v=109"></script>
-<script src="revision-cards-v22_2-integration-app119.js?v=119"></script>
+<script src="revision-cards-v22_2-integration-app121.js?v=121"></script>
 <!-- Ordre explicite, sans cache-busting aléatoire ni chargeur récursif. -->
 <script defer src="supabase-config.js?v=108"></script>
 <script defer src="auth-app-v18-app108.js?v=108"></script>
@@ -34944,16 +34944,18 @@ html body main.app > #home.screen #lastPracticeCard #homeCount{display:none!impo
   'Membres inférieurs':{selector:'#minfMenu .module-side-image img',fallback:'assets/icons/icon-membres-inferieurs.webp'},
   'Bassin':{selector:'#bassinMenu .module-side-image img',fallback:'assets/icons/icon-bassin.webp'}
  };
- function updateRegionIllustration(name){
+ function updateRegionIllustration(name,animate=false){
   const target=$('op85AnatomyImage'),visual=regionVisuals[name];if(!target||!visual)return;
   const source=document.querySelector(visual.selector);
   const original=source?.getAttribute('src')||source?.dataset.lazySrc||source?.currentSrc;
   const url=original&&!original.startsWith('data:image/gif')?original:visual.fallback;
   target.alt='Illustration anatomique : '+name;
   if(target.dataset.op103Region===name&&target.getAttribute('src'))return;
+  const fx=animate?window.OSTEO_REGION_MORPH_APP121?.before(target,regions.find(r=>r.name===name)?.color):null;
   target.dataset.op103Region=name;
   target.onerror=()=>{if(target.dataset.op103Region===name&&target.getAttribute('src')!==visual.fallback)target.setAttribute('src',visual.fallback);};
   target.setAttribute('src',url);
+  if(fx)window.OSTEO_REGION_MORPH_APP121?.after(fx,target);
  }
  function selectView(id){
   if(!['global','techniques','quiz'].includes(id))id='global';
@@ -34969,7 +34971,7 @@ html body main.app > #home.screen #lastPracticeCard #homeCount{display:none!impo
   $('op85RegionChoices').innerHTML=rows.map(r=>`<button class="op85-region-choice" type="button" data-op85-region="${esc(r.name)}" aria-pressed="${activeRegion===r.name}" style="--zone:${r.color}"><i class="op85-zone-dot"></i><span class="op85-region-name">${esc(r.name)}</span><b>${r.pct}%</b></button>`).join('');
   drawRegion(rows);
  }
- function selectRegion(name){if(!regions.some(r=>r.name===name))return;activeRegion=name;updateRegionIllustration(name);if(snapshot)drawRegion(getRegions(snapshot));}
+ function selectRegion(name){if(!regions.some(r=>r.name===name))return;const changed=activeRegion!==name;activeRegion=name;updateRegionIllustration(name,changed);if(snapshot)drawRegion(getRegions(snapshot));}
  function drawRegion(rows){const r=rows.find(x=>x.name===activeRegion)||rows[0];if(!r)return;activeRegion=r.name;updateRegionIllustration(r.name);root.querySelectorAll('[data-op85-region]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.op85Region===r.name)));setText('op85RegionName',r.name);setText('op85RegionPercent',r.pct+'%');setText('op85RegionSeen',r.seen);setText('op85RegionRemain',r.total-r.seen);setText('op85RegionTotal',r.total);setText('op85RegionSheets',r.sheets);setText('op85RegionMastered',r.mastered);setText('op85RegionReview',r.review);$('op85RegionTrack')?.style.setProperty('--zone',r.color);$('op85RegionTrack')?.style.setProperty('--w',r.pct+'%');}
  function dateLabel(value){if(!value)return '';const d=new Date(value);return Number.isNaN(d.getTime())?'':d.toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit',year:'numeric'});}
  function quizRows(data){return (Array.isArray(data.quizzes)?data.quizzes:[]).filter(q=>num(q.total)>0).map(q=>{const total=num(q.total),score=Math.min(total,num(q.score));return {title:String(q.title||'Quiz Ostéo Pratik'),total,score,percent:pct(score,total),date:q.date||null};});}
@@ -37056,5 +37058,179 @@ html body main.app > #progress.stats-screen.active #op85Pending:not([hidden]) {
   #quizMenu .op105-anat img.op105-switch {animation:none!important;}
 }
 </style>
+
+<style id="app121-region-morph-style">
+/* APP121 — effet strictement local aux deux vignettes anatomiques.
+   La grille, le cadre, la sélection et les compteurs restent immobiles. */
+#progress .op85-anatomy-image, #quizMenu .op105-anat {position:relative;}
+#progress .op85-anatomy-image.op121-morph-active > img,
+#quizMenu .op105-anat.op121-morph-active > img {
+  visibility:hidden!important;animation:none!important;transition:none!important;
+}
+.op121-anatomy-canvas {
+  position:absolute;inset:0;width:100%;height:100%;
+  display:block;z-index:3;pointer-events:none!important;
+}
+@media(prefers-reduced-motion:reduce){.op121-anatomy-canvas{display:none!important}}
+</style>
+<script id="app121-region-morph-script">
+/* Dissolution et recomposition sur le principe APP84, dans la vignette seule.
+   Les données et le changement de région ne dépendent jamais de cet effet. */
+(()=>{
+ 'use strict';
+ if(window.OSTEO_REGION_MORPH_APP121)return;
+ const active=new Map();
+ const clamp=x=>Math.max(0,Math.min(1,x));
+ const smooth=x=>{x=clamp(x);return x*x*(3-2*x);};
+ const ease=(x,a,b)=>smooth((x-a)/(b-a));
+ const lerp=(a,b,t)=>a+(b-a)*t;
+ const rng=seed=>()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
+ const reduced=()=>document.hidden||document.documentElement.classList.contains('op-reduce-motion46')||
+   document.body.classList.contains('op-reduce-motion46')||
+   window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+ const imageReady=img=>img?.complete&&img.naturalWidth>0&&img.naturalHeight>0;
+ const visible=figure=>figure.isConnected&&figure.closest('.screen')?.classList.contains('active')&&figure.getClientRects().length>0;
+ function canvas(w,h){
+   const el=document.createElement('canvas');el.width=w;el.height=h;return el;
+ }
+ function snapshot(img,figure,w,h){
+   if(!imageReady(img))return null;
+   const box=figure.getBoundingClientRect(),r=img.getBoundingClientRect();
+   if(box.width<8||box.height<8||r.width<8||r.height<8)return null;
+   const el=canvas(w,h),ctx=el.getContext('2d',{alpha:true,willReadFrequently:true});if(!ctx)return null;
+   const fit=getComputedStyle(img).objectFit;
+   let iw=r.width,ih=r.height;
+   if(fit==='contain'||fit==='cover'||fit==='scale-down'){
+     let scale=(fit==='cover'?Math.max:Math.min)(r.width/img.naturalWidth,r.height/img.naturalHeight);
+     if(fit==='scale-down')scale=Math.min(1,scale);
+     iw=img.naturalWidth*scale;ih=img.naturalHeight*scale;
+   }
+   ctx.scale(w/box.width,h/box.height);
+   ctx.drawImage(img,r.left-box.left+(r.width-iw)/2,r.top-box.top+(r.height-ih)/2,iw,ih);
+   return el;
+ }
+ function clean(token){
+   if(!token||active.get(token.figure)!==token)return;
+   active.delete(token.figure);
+   if(token.raf)cancelAnimationFrame(token.raf);
+   clearTimeout(token.timer);
+   if(token.onLoad)token.img.removeEventListener('load',token.onLoad);
+   token.figure.classList.remove('op121-morph-active');
+   token.layer.remove();
+ }
+ function before(img,color){
+   const figure=img?.closest('.op85-anatomy-image,.op105-anat');
+   if(!figure)return null;
+   clean(active.get(figure));
+   if(reduced()||!visible(figure)||!imageReady(img))return null;
+   let token=null;
+   try{
+     const box=figure.getBoundingClientRect(),w=Math.round(box.width),h=Math.round(box.height);
+     if(w<8||h<8)return null;
+     const old=snapshot(img,figure,w,h);if(!old)return null;
+     const layer=canvas(w,h),ctx=layer.getContext('2d',{alpha:true});
+     if(!ctx)return null;
+     layer.className='op121-anatomy-canvas';layer.setAttribute('aria-hidden','true');
+     token={figure,img,old,layer,ctx,w,h,color:color||'#6fdbec',raf:0,timer:0,onLoad:null};
+     active.set(figure,token);
+     ctx.drawImage(old,0,0);
+     figure.append(layer);figure.classList.add('op121-morph-active');
+     token.timer=setTimeout(()=>clean(token),1800);
+     return token;
+   }catch(_){clean(token);return null;}
+ }
+ function sample(el,seed){
+   const ctx=el.getContext('2d',{willReadFrequently:true}),w=el.width,h=el.height;
+   const pixels=ctx.getImageData(0,0,w,h).data,random=rng(seed),points=[];
+   for(let y=1;y<h;y+=2)for(let x=1;x<w;x+=2){
+     const i=(y*w+x)*4,r=pixels[i],g=pixels[i+1],b=pixels[i+2],a=pixels[i+3];
+     const strength=Math.max(r,g,b);
+     if(a<35||strength<33||random()>Math.min(.9,.12+strength/275)*a/255)continue;
+     points.push({x,y,c:[r,g,b],order:random()});
+   }
+   points.sort((a,b)=>a.order-b.order);
+   return points.slice(0,950).sort((a,b)=>Math.floor(a.y/8)-Math.floor(b.y/8)||a.x-b.x);
+ }
+ function pairs(old,next){
+   try{
+     const a=sample(old,1210),b=sample(next,1211),random=rng(1212);
+     if(a.length<15||b.length<15)return [];
+     const n=Math.min((navigator.hardwareConcurrency||6)<=4?500:760,Math.max(a.length,b.length));
+     return Array.from({length:n},(_,i)=>({
+       a:a[Math.floor(i*a.length/n)],b:b[Math.floor(i*b.length/n)],
+       dx:(random()-.5)*Math.min(old.width*.65,75),dy:(random()-.5)*Math.min(old.height*.4,75),
+       delay:random()*.13,s:.55+random()*1.05,tw:random()
+     }));
+   }catch(_){return [];}
+ }
+ function animate(token,next){
+   if(active.get(token.figure)!==token)return;
+   clearTimeout(token.timer);
+   if(token.onLoad){token.img.removeEventListener('load',token.onLoad);token.onLoad=null;}
+   const {ctx,w,h,old,color}=token,particles=pairs(old,next);
+   const accent=/^#[0-9a-f]{6}$/i.test(color)?[1,3,5].map(i=>parseInt(color.slice(i,i+2),16)):[111,219,236];
+   const start=performance.now(),duration=1050;
+   function frame(now){
+     if(active.get(token.figure)!==token)return;
+     try{
+       if(reduced()||!visible(token.figure))return clean(token);
+       const p=clamp((now-start)/duration);
+       if(p>=1)return clean(token);
+       ctx.clearRect(0,0,w,h);
+       ctx.globalCompositeOperation='source-over';
+       ctx.globalAlpha=1-ease(p,.02,.36);ctx.drawImage(old,0,0);
+       ctx.globalAlpha=ease(p,.49,.93);ctx.drawImage(next,0,0);
+       const env=ease(p,.03,.24)*(1-ease(p,.66,1));
+       ctx.globalCompositeOperation='lighter';
+       if(particles.length){
+         for(const v of particles){
+           const t=ease(p,.12+v.delay,.79+v.delay*.4),arc=Math.sin(Math.PI*t);
+           const x=lerp(v.a.x,v.b.x,t)+v.dx*arc,y=lerp(v.a.y,v.b.y,t)+v.dy*arc;
+           const c=v.a.c.map((q,i)=>Math.round(Math.min(255,lerp(lerp(q,v.b.c[i],t),accent[i],.45)+30*arc)));
+           ctx.fillStyle='rgb('+c.join(',')+')';
+           ctx.globalAlpha=env*(.2+.22*v.tw);ctx.beginPath();ctx.arc(x,y,v.s*2.15,0,Math.PI*2);ctx.fill();
+           ctx.globalAlpha=env*(.35+.6*v.tw);ctx.beginPath();ctx.arc(x,y,v.s,0,Math.PI*2);ctx.fill();
+         }
+       }
+       // Bref balayage lumineux qui achève la reconstitution.
+       const sy=h*ease(p,.38,.93),glow=ease(p,.35,.55)*(1-ease(p,.80,.98));
+       if(glow>.01){
+         const g=ctx.createLinearGradient(0,sy-13,0,sy+13);
+         const rgb=accent.join(',');
+         g.addColorStop(0,'rgba('+rgb+',0)');g.addColorStop(.5,'rgba('+rgb+',.30)');g.addColorStop(1,'rgba('+rgb+',0)');
+         ctx.globalAlpha=glow;ctx.fillStyle=g;ctx.fillRect(0,sy-13,w,26);
+       }
+       ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
+       token.raf=requestAnimationFrame(frame);
+     }catch(_){clean(token);}
+   }
+   token.timer=setTimeout(()=>clean(token),duration+250);
+   token.raf=requestAnimationFrame(frame);
+ }
+ function after(token,img){
+   if(!token||active.get(token.figure)!==token)return;
+   let started=false;
+   const ready=()=>{
+     if(started||active.get(token.figure)!==token)return;
+     if(!imageReady(img)||img.currentSrc&&img.currentSrc!==img.src)return;
+     try{
+       if(!visible(token.figure)||reduced())return clean(token);
+       const next=snapshot(img,token.figure,token.w,token.h);
+       if(!next)return clean(token);
+       started=true;animate(token,next);
+     }catch(_){clean(token);}
+   };
+   token.onLoad=ready;img.addEventListener('load',ready);
+   token.raf=requestAnimationFrame(ready);
+   if(typeof img.decode==='function')img.decode().then(ready,()=>{});
+ }
+ const cancelAll=()=>{for(const t of [...active.values()])clean(t);};
+ window.addEventListener('resize',cancelAll,{passive:true});
+ window.addEventListener('pagehide',cancelAll);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAll();});
+ window.matchMedia?.('(prefers-reduced-motion: reduce)').addEventListener?.('change',()=>{if(reduced())cancelAll();});
+ window.OSTEO_REGION_MORPH_APP121=Object.freeze({before,after,cancelAll});
+})();
+</script>
 </body>
 </html>
