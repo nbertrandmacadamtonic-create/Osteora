@@ -36963,28 +36963,36 @@ html body main.app > #progress.stats-screen.active #op85Pending:not([hidden]) {
   margin-inline:auto !important;
 }
 </style>
-<style id="app115-suivi-visuels-zones">
-/* APP115 — cadrage par région : rachis APP104 inchangé.
-   Les trois illustrations quasi carrées occupent davantage la vignette,
-   en conservant les structures anatomiques et la liste des régions. */
+<style id="app116-suivi-visuels-zones">
+/* APP116 — agrandissement d'environ 30 % des trois illustrations
+   quasi carrées par rapport à APP115 (largeur +15 %, zoom +13 %).
+   Le cadre s'élargit également, pour préserver au mieux l'anatomie.
+   Aucun changement du rachis. */
 #progress .op85-anatomy:has(#op85AnatomyImage[data-op103-region]:not([data-op103-region="Rachis"])) {
-  grid-template-columns:minmax(0,47%) minmax(0,1fr);
+  grid-template-columns:minmax(0,54%) minmax(0,1fr);
+}
+#progress .op85-anatomy:has(#op85AnatomyImage[data-op103-region]:not([data-op103-region="Rachis"])) .op85-anatomy-image {
+  height:252px;
+  height:clamp(220px,32svh,274px);
 }
 #progress #op85AnatomyImage[data-op103-region="Membres supérieurs"] {
-  transform:scale(1.13);
+  transform:scale(1.28);
   transform-origin:65% 50%;
 }
 #progress #op85AnatomyImage[data-op103-region="Membres inférieurs"] {
-  transform:scale(1.42);
+  transform:scale(1.60);
   transform-origin:68% 50%;
 }
 #progress #op85AnatomyImage[data-op103-region="Bassin"] {
-  transform:scale(1.30);
+  transform:scale(1.47);
   transform-origin:50% 50%;
 }
 @media (max-width:365px) {
   #progress .op85-anatomy:has(#op85AnatomyImage[data-op103-region]:not([data-op103-region="Rachis"])) {
-    grid-template-columns:minmax(0,45%) minmax(0,1fr);
+    grid-template-columns:minmax(0,51.5%) minmax(0,1fr);
+  }
+  #progress .op85-anatomy:has(#op85AnatomyImage[data-op103-region]:not([data-op103-region="Rachis"])) .op85-anatomy-image {
+    height:clamp(204px,31svh,247px);
   }
 }
 </style>
