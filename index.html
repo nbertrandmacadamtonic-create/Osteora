@@ -36917,5 +36917,51 @@ html body #opWheelAudioOverlay.is-open .op-audio-actions{
   html body #opWheelAudioOverlay.is-open #opWheelAudioPlay{min-height:42px !important}
 }
 </style>
+<style id="app114-suivi-centrage">
+/* APP114 — Mon suivi : les trois onglets partagent le même axe et
+   centrent leur contenu entre les onglets et la navigation basse.
+   Lorsque le contenu est trop haut, le défilement normal est conservé. */
+html body main.app > #progress.stats-screen.active {
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  width:100% !important;
+  max-width:430px !important;
+  margin-inline:auto !important;
+  overflow-x:hidden !important;
+  overflow-y:auto !important;
+}
+html body main.app > #progress.stats-screen.active > .top {
+  flex:0 0 auto !important;
+  width:100% !important;
+}
+html body main.app > #progress.stats-screen.active > #op85Followup {
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:stretch !important;
+  flex:1 0 auto !important;
+  width:100% !important;
+  min-width:0 !important;
+}
+html body main.app > #progress.stats-screen.active > #op85Followup > :is(.op85-heading,.op85-tabs) {
+  flex:0 0 auto !important;
+}
+html body main.app > #progress.stats-screen.active #op85Views:not([hidden]) {
+  display:flex !important;
+  flex-direction:column !important;
+  flex:1 0 auto !important;
+  min-width:0 !important;
+  width:100% !important;
+}
+html body main.app > #progress.stats-screen.active #op85Views > .op85-view:not([hidden]),
+html body main.app > #progress.stats-screen.active #op85Pending:not([hidden]) {
+  flex:0 0 auto !important;
+  width:100% !important;
+  min-width:0 !important;
+  margin-block:auto !important;
+  margin-inline:auto !important;
+}
+</style>
 </body>
 </html>
