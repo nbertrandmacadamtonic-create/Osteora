@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="osteo-pratik-version" content="118">
+<meta name="osteo-pratik-version" content="119">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!-- APP108 : écran de lancement indépendant de l'interface et chargement déterministe. -->
 <style id="op-startup-style108">
@@ -33225,7 +33225,7 @@ if(!window.__osteoVimeoEventsPatched){
 </style>
 
 <script src="backoffice-bridge-app109.js?v=109"></script>
-<script src="revision-cards-v22_2-integration-app110.js?v=110"></script>
+<script src="revision-cards-v22_2-integration-app119.js?v=119"></script>
 <!-- Ordre explicite, sans cache-busting aléatoire ni chargeur récursif. -->
 <script defer src="supabase-config.js?v=108"></script>
 <script defer src="auth-app-v18-app108.js?v=108"></script>
@@ -36978,6 +36978,70 @@ html body main.app > #progress.stats-screen.active #op85Pending:not([hidden]) {
 #progress #op85AnatomyImage[data-op103-region="Bassin"] {
   transform:scale(1.39);
   transform-origin:50% 50%;
+}
+</style>
+<style id="app119-quiz-visuals">
+/* APP119 — Quiz général : point d'interrogation doré tournant sur
+   son axe, avec deux faces lisibles. */
+#quizMenu .op105-general-panel .op119-question {
+  width:150px;height:150px;flex:none;position:relative;
+  perspective:460px;display:grid;place-items:center;
+}
+#quizMenu .op119-question-rotor {
+  width:100%;height:100%;position:relative;transform-style:preserve-3d;
+  animation:op119-question-turn 5s linear infinite paused;
+}
+#quizMenu.active .op105-quizcard.op105-general .op119-question-rotor {animation-play-state:running}
+#quizMenu .op119-question-face {
+  position:absolute;inset:0;display:grid;place-items:center;
+  font-size:clamp(112px,32vw,138px);font-weight:850;font-family:inherit;
+  line-height:1;color:#ffe0a4;
+  text-shadow:0 1px 0 #fff1cd,0 3px 0 #ba7d31,0 4px 0 #8e571e,0 0 16px #f4bc6580,0 0 35px #ef9b3340;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+}
+#quizMenu .op119-question-front {transform:translateZ(4px)}
+#quizMenu .op119-question-back {transform:rotateY(180deg) translateZ(4px)}
+@keyframes op119-question-turn {from{transform:rotateY(0)} to{transform:rotateY(360deg)}}
+
+/* Quiz Techniques vues : même géométrie de vignette et même cadrage
+   anatomique que Mon suivi, sans déplacer les commandes de quiz. */
+#quizMenu .op105-bodypicker {
+  grid-template-columns:minmax(0,40%) minmax(0,1fr);gap:9px;
+}
+#quizMenu .op105-anat {
+  height:224px;height:clamp(195px,28svh,240px);
+}
+#quizMenu .op105-anat:has(img[data-op119-region]:not([data-op119-region=""])) {
+  border-radius:14px;background:radial-gradient(ellipse at center,#7a99a41b,transparent 75%);
+}
+#quizMenu .op105-anat:has(img[data-op119-region]:not([data-op119-region=""]))::before,
+#quizMenu .op105-anat:has(img[data-op119-region]:not([data-op119-region=""]))::after {display:none}
+#quizMenu .op105-anat img[data-op119-region]:not([data-op119-region=""]) {
+  display:block;object-fit:contain;object-position:center;filter:none;
+}
+#quizMenu .op105-anat img[data-op119-region="Rachis"] {transform:none;}
+#quizMenu .op105-anat img[data-op119-region="Membres supérieurs"] {
+  transform:scale(1.21);transform-origin:65% 50%;
+}
+#quizMenu .op105-anat img[data-op119-region="Membres inférieurs"] {
+  transform:scale(1.52);transform-origin:68% 50%;
+}
+#quizMenu .op105-anat img[data-op119-region="Bassin"] {
+  transform:scale(1.39);transform-origin:50% 50%;
+}
+#quizMenu .op105-anat img.op105-switch {animation:op119-quiz-img-in .25s ease-out}
+@keyframes op119-quiz-img-in {from{opacity:.3}to{opacity:1}}
+@media(max-width:365px) {
+  #quizMenu .op105-bodypicker {grid-template-columns:minmax(0,37%) minmax(0,1fr);gap:7px;}
+  #quizMenu .op105-anat {height:206px;height:clamp(180px,27svh,218px);}
+}
+@media(max-height:780px) {
+  #quizMenu .op105-general-panel .op119-question {width:128px;height:128px;}
+  #quizMenu .op119-question-face {font-size:clamp(100px,30vw,118px);}
+}
+@media(prefers-reduced-motion:reduce) {
+  #quizMenu .op119-question-rotor {animation:none!important;transform:none!important;}
+  #quizMenu .op105-anat img.op105-switch {animation:none!important;}
 }
 </style>
 </body>
