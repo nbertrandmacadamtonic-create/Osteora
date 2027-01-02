@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="osteo-pratik-version" content="122">
+<meta name="osteo-pratik-version" content="123">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!-- APP108 : écran de lancement indépendant de l'interface et chargement déterministe. -->
 <style id="op-startup-style108">
@@ -37232,34 +37232,38 @@ html body main.app > #progress.stats-screen.active #op85Pending:not([hidden]) {
  window.OSTEO_REGION_MORPH_APP121=Object.freeze({before,after,cancelAll});
 })();
 </script>
-<style id="app122-catalogue-anatomy">
-/* APP122 — Les cartes du catalogue réemploient les quatre anatomies
-   de Mon suivi/Quiz, dans la grille, la recherche et les routes existantes. */
+<style id="app123-catalogue-anatomy">
+/* APP123 — illustrations du catalogue ~30 % plus grandes,
+   mieux éclairées, sans modifier les quatre zones ni leurs actions. */
 html body main.app > #zones.screen .op99-search-hub .catalogue-zone-mini.rachis {--op122-zone:#6fdbec}
 html body main.app > #zones.screen .op99-search-hub .catalogue-zone-mini.msup {--op122-zone:#b8a2f0}
 html body main.app > #zones.screen .op99-search-hub .catalogue-zone-mini.minf {--op122-zone:#f2b779}
 html body main.app > #zones.screen .op99-search-hub .catalogue-zone-mini.bassin {--op122-zone:#79d9be}
 html body main.app > #zones.screen .op99-search-hub .catalogue-zone-mini {
-  grid-template-rows:94px 31px 26px!important;
+  --op123-art-height:122px;
+  grid-template-rows:var(--op123-art-height) 31px 26px!important;
   min-height:0!important;height:auto!important;
   color:var(--op122-zone)!important;
-  border-color:color-mix(in srgb,var(--op122-zone),transparent 53%)!important;
+  border-color:color-mix(in srgb,var(--op122-zone),transparent 42%)!important;
 }
 html body main.app > #zones.screen .op99-search-hub .catalogue-zone-mini > .mini-zone-icon {
-  width:100%!important;max-width:128px!important;height:94px!important;
+  width:100%!important;max-width:none!important;height:var(--op123-art-height)!important;
   border:0!important;border-radius:14px!important;
-  background:radial-gradient(ellipse at center,#7a99a41b,transparent 75%)!important;
+  background:radial-gradient(ellipse at center,color-mix(in srgb,var(--op122-zone),transparent 86%),transparent 74%)!important;
   box-shadow:none!important;overflow:hidden!important;
 }
 html body main.app > #zones.screen .op99-search-hub .catalogue-zone-mini > .mini-zone-icon > img {
   width:100%!important;height:100%!important;
   max-width:none!important;max-height:none!important;
   object-fit:contain!important;object-position:center!important;
-  transform:translate(-50%,-50%)!important;filter:none!important;
+  transform:translate(-50%,-50%)!important;
+  filter:brightness(1.18) saturate(1.10) drop-shadow(0 0 6px color-mix(in srgb,var(--op122-zone),transparent 72%))!important;
+}
+html body main.app > #zones.screen .op99-search-hub .catalogue-zone-mini:is(.msup,.minf,.bassin) > .mini-zone-icon > img {
+  transform:translate(-50%,-50%) scale(1.07)!important;
 }
 @media(max-height:720px) {
-  html body main.app > #zones.screen .op99-search-hub .catalogue-zone-mini {grid-template-rows:78px 31px 26px!important;}
-  html body main.app > #zones.screen .op99-search-hub .catalogue-zone-mini > .mini-zone-icon {height:78px!important;}
+  html body main.app > #zones.screen .op99-search-hub .catalogue-zone-mini {--op123-art-height:100px;}
 }
 </style>
 <script id="app122-catalogue-anatomy-script">
