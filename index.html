@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="osteo-pratik-version" content="125">
+<meta name="osteo-pratik-version" content="126">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!-- APP108 : écran de lancement indépendant de l'interface et chargement déterministe. -->
 <style id="op-startup-style108">
@@ -7521,7 +7521,7 @@ assets/icons/icon-profil.webp
     <button class="orbit-card revision" onclick="go('revision')"><div class="orbit-icon home-icon-revision op125-logo-holder"><img class="op125-menu-logo" src="assets/icons/titles-app124/reviser.webp" alt="" aria-hidden="true" decoding="async"></div><strong><span class="main-word">Réviser</span></strong><em class="orbit-arrow">›</em></button>
     <button class="orbit-card quiz" onclick="go('quiz')"><div class="orbit-icon home-icon-acquis op125-logo-holder"><img class="op125-menu-logo" src="assets/icons/titles-app124/quiz.webp" alt="" aria-hidden="true" decoding="async"></div><strong><span class="main-word">Tester</span><span class="sub-word">mes acquis</span></strong><em class="orbit-arrow">›</em></button>
     <button class="orbit-card progress" onclick="go('progress')"><div class="orbit-icon home-icon-stats op125-logo-holder"><img class="op125-menu-logo" src="assets/icons/titles-app124/suivi.webp" alt="" aria-hidden="true" decoding="async"></div><strong><span class="main-word">Mon suivi</span></strong><em class="orbit-arrow">›</em></button>
-    <button class="center-button op-home-trophy-centered" type="button" aria-label="Ouvrir mes trophées" title="Mes trophées" onclick="if(window.OSTEO_HOME_REWARDS83?.open){window.OSTEO_HOME_REWARDS83.open();}else{const entry=document.getElementById('opRewardsEntryApp43');if(entry){entry.click();}else if(window.OSTEO_REWARDS_APP43?.open){window.OSTEO_REWARDS_APP43.open();}else{toast('Les trophées se chargent…');}}"><img class="op125-menu-logo op-home-trophy-icon82" src="assets/icons/titles-app124/medailles.webp" alt="" aria-hidden="true" decoding="async"></button>
+    <button class="center-button op-home-trophy-centered" type="button" aria-label="Ouvrir mes trophées" title="Mes trophées" onclick="if(window.OSTEO_HOME_REWARDS83?.open){window.OSTEO_HOME_REWARDS83.open();}else{const entry=document.getElementById('opRewardsEntryApp43');if(entry){entry.click();}else if(window.OSTEO_REWARDS_APP43?.open){window.OSTEO_REWARDS_APP43.open();}else{toast('Les trophées se chargent…');}}"><img class="op125-menu-logo op-home-trophy-icon82" src="assets/icons/titles-app124/trophees.webp" alt="" aria-hidden="true" decoding="async"></button>
   </section>
   <article id="lastPracticeCard" class="last-card last-practice-active" role="button" tabindex="0" onclick="openLastPractice()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLastPractice();}">
     <div class="pill-icon">↺</div>
@@ -27993,7 +27993,7 @@ const OSTEO_TITLE_LOGOS = [
   {screen:"quiz", file:"titles-app124/quiz.webp", fallback:"?"},
   {screen:"quizMenu", file:"titles-app124/quiz.webp", fallback:"?"},
   {screen:"progress", file:"titles-app124/suivi.webp", fallback:"▥"},
-  {screen:"rewards", file:"titles-app124/medailles.webp", fallback:"★"},
+  {screen:"rewards", file:"titles-app124/trophees.webp", fallback:"★"},
   {screen:"zones", file:"titles-app124/catalogue.webp", fallback:"☰"},
   {screen:"catalogue", file:"titles-app124/catalogue.webp", fallback:"☰"},
   {screen:"rachis", file:"titles-app124/rachis.webp", fallback:"R"},
@@ -33239,7 +33239,7 @@ if(!window.__osteoVimeoEventsPatched){
 <script defer src="user-data-v19.js?v=108"></script>
 <script defer src="content-pages-app108.js?v=108"></script>
 <script defer src="languages-app50.js?v=108"></script>
-<script defer src="navigation-app125.js?v=125"></script>
+<script defer src="navigation-app126.js?v=126"></script>
 <script defer src="cgu-acceptance-app108.js?v=108"></script>
 <script defer src="audio-back-app74.js?v=108"></script>
 <script defer src="medailles-fun-app82.js?v=108"></script>
@@ -37385,8 +37385,9 @@ html body main.app > #home.screen > .home-orbit > .center-button.op-home-trophy-
   object-fit:contain!important;object-position:center!important;border-radius:50%!important;
   margin:0!important;padding:0!important;transform:none!important;filter:none!important;pointer-events:none!important;
 }
-html body main.app > #home.screen > .home-orbit > .center-button.op-home-trophy-centered {
-  background:#061e29!important;border:1px solid rgba(255,211,109,.88)!important;
+html body main.app > #home.screen > .home-orbit > .center-button.op-home-trophy-centered:has(> img.op125-menu-logo) {
+  background:#061e29!important;border:1px solid rgba(111,185,188,.40)!important;
+  box-shadow:0 0 0 3px #07101f,0 0 10px rgba(67,190,192,.13)!important;
 }
 html body .bottom button > img.op125-bottom-logo,
 html body .bottom button > svg.op125-bottom-home {
