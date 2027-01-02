@@ -36963,5 +36963,30 @@ html body main.app > #progress.stats-screen.active #op85Pending:not([hidden]) {
   margin-inline:auto !important;
 }
 </style>
+<style id="app115-suivi-visuels-zones">
+/* APP115 — cadrage par région : rachis APP104 inchangé.
+   Les trois illustrations quasi carrées occupent davantage la vignette,
+   en conservant les structures anatomiques et la liste des régions. */
+#progress .op85-anatomy:has(#op85AnatomyImage[data-op103-region]:not([data-op103-region="Rachis"])) {
+  grid-template-columns:minmax(0,47%) minmax(0,1fr);
+}
+#progress #op85AnatomyImage[data-op103-region="Membres supérieurs"] {
+  transform:scale(1.13);
+  transform-origin:65% 50%;
+}
+#progress #op85AnatomyImage[data-op103-region="Membres inférieurs"] {
+  transform:scale(1.42);
+  transform-origin:68% 50%;
+}
+#progress #op85AnatomyImage[data-op103-region="Bassin"] {
+  transform:scale(1.30);
+  transform-origin:50% 50%;
+}
+@media (max-width:365px) {
+  #progress .op85-anatomy:has(#op85AnatomyImage[data-op103-region]:not([data-op103-region="Rachis"])) {
+    grid-template-columns:minmax(0,45%) minmax(0,1fr);
+  }
+}
+</style>
 </body>
 </html>
